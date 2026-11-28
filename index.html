@@ -135,6 +135,34 @@
   .del{color:var(--ink-3);font-size:13px;padding:2px 6px;border-radius:6px}
   .del:hover{color:var(--red);background:var(--red-bg)}
 
+  /* ===== 高级感数据表 ===== */
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .data-table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .data-table thead th{
+    text-align:left;font-size:11px;letter-spacing:1.2px;color:var(--ink-3);font-weight:600;
+    padding:13px 18px;border-bottom:1px solid var(--line);background:#FBF8F7;white-space:nowrap
+  }
+  .data-table tbody td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .data-table tbody tr:last-child td{border-bottom:none}
+  .data-table tbody tr{transition:background .15s}
+  .data-table tbody tr:hover{background:#FBF6F6}
+  .t-row-done{opacity:.58}
+  .t-row-done .t-title{text-decoration:line-through}
+  .t-title{font-weight:600;color:var(--ink);line-height:1.45}
+  .t-note{font-size:12px;color:var(--ink-2);margin-top:3px;max-width:440px;line-height:1.5}
+  .t-owner{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);white-space:nowrap}
+  .t-owner .dot{width:23px;height:23px;border-radius:50%;background:var(--red-bg);color:var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:0 0 23px}
+  .t-unit{color:var(--ink-2);font-size:12px;white-space:nowrap}
+  .t-prio{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .t-due{font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+  .t-status{display:inline-flex;gap:4px}
+  .t-status button{font-size:11px;padding:3px 9px;border-radius:8px;color:var(--ink-3);border:1px solid var(--line);background:none}
+  .t-status button.on.todo{background:#F1EEEE;color:var(--ink-2);border-color:var(--line)}
+  .t-status button.on.doing{background:#EAF2FB;color:var(--doing);border-color:#CFE2F4}
+  .t-status button.on.done{background:#EAF5EF;color:var(--done);border-color:#CBE8D7}
+  .t-ops{display:flex;gap:4px;justify-content:flex-end}
+  @media (max-width:860px){.table-wrap{overflow-x:auto}.data-table{min-width:760px}}
+
   /* ===== 日程看板 ===== */
   .board{grid-template-columns:repeat(5,1fr);align-items:start}
   .board-col{background:#FBF8F7;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
@@ -496,7 +524,7 @@ function viewDashboard(){
     <div class="card"><div class="col-chart">${unitCols}</div></div>
 
     <div class="section-title">今日事项</div>
-    <div>${todayTasks.length?todayTasks.map(taskCard).join(''):'<div class="empty">今日暂无安排，可在左侧职责或板块下新增事项</div>'}</div>
+    ${taskTable(todayTasks)}
   `;
 }
 
@@ -527,7 +555,7 @@ function viewDutyDetail(did){
       </div>
     </div>
     <div class="section-title">本职责工作事项</div>
-    <div>${items.length?items.map(taskCard).join(''):'<div class="empty">该职责暂无事项，点击右上角新增</div>'}</div>
+    ${taskTable(items)}
   `;
 }
 
@@ -558,7 +586,7 @@ function viewUnitDetail(uid){
       </div>
     </div>
     <div class="section-title">本板块工作事项</div>
-    <div>${items.length?items.map(taskCard).join(''):'<div class="empty">该板块暂无事项，点击右上角新增</div>'}</div>
+    ${taskTable(items)}
   `;
 }
 
@@ -647,6 +675,31 @@ function taskCard(t){
       </div>
     </div>
   </div>`;
+}
+
+/* ================= 数据表（高级感事项表格） ================= */
+function taskTable(items){
+  if(!items.length) return '<div class="empty">暂无事项，可在左侧职责或板块下新增事项</div>';
+  const rows=items.map(t=>{
+    const p=PRIORITY[t.priority];
+    const due=dueInfo(t);
+    const statusBtns=Object.keys(STATUS).map(k=>
+      `<button class="${k} ${t.status===k?'on':''}" onclick="setStatus(${t.id},'${k}')">${STATUS[k].name}</button>`).join('');
+    const ownerInitial=(t.owner||'?').trim().charAt(0);
+    return `<tr class="${t.status==='done'?'t-row-done':''}">
+      <td><div class="t-title">${esc(t.title)}</div>${t.note?`<div class="t-note">${esc(t.note)}</div>`:''}</td>
+      <td><span class="t-owner"><span class="dot">${esc(ownerInitial)}</span>${esc(t.owner||'负责人待补')}</span></td>
+      <td><span class="t-unit">${UNITS[t.unit]?UNITS[t.unit].name:'跨板块'}</span></td>
+      <td><span class="t-prio ${p.cls}">${p.name}</span></td>
+      <td><span class="t-due pill ${due.cls}">🗓 ${due.text}</span></td>
+      <td><span class="t-status">${statusBtns}</span></td>
+      <td><div class="t-ops"><button class="del" onclick="openTaskModal(${t.id})">编辑</button><button class="del" onclick="delTask(${t.id})">删除</button></div></td>
+    </tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table class="data-table">
+    <thead><tr><th>工作事项</th><th>负责人</th><th>板块</th><th>优先级</th><th>时间节点</th><th>状态</th><th style="text-align:right">操作</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
 }
 
 /* ================= 周报 / 月度汇报 ================= */
