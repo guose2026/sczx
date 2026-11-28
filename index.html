@@ -167,13 +167,14 @@
   .t-row-done .t-title{text-decoration:line-through}
   .t-title{font-weight:600;color:var(--ink);line-height:1.45;white-space:normal;word-break:break-word}
   .t-note{font-size:12px;color:var(--ink-2);margin-top:3px;max-width:100%;line-height:1.5}
-  .data-table .col-owner{width:124px}
-  .data-table .col-unit{width:96px}
-  .data-table .col-prio{width:84px}
-  .data-table .col-plan{width:108px}
-  .data-table .col-actual{width:96px}
-  .data-table .col-status{width:120px}
-  .data-table .col-ops{width:76px}
+  .data-table .col-title{width:201px}
+  .data-table .col-owner{width:133px}
+  .data-table .col-unit{width:103px}
+  .data-table .col-prio{width:90px}
+  .data-table .col-plan{width:116px}
+  .data-table .col-actual{width:103px}
+  .data-table .col-status{width:128px}
+  .data-table .col-ops{width:81px}
   .t-done{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
   .t-owner{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);white-space:nowrap}
   .t-owner .dot{width:23px;height:23px;border-radius:50%;background:var(--red-bg);color:var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:0 0 23px}
@@ -792,7 +793,7 @@ function taskTable(items){
   }).join('');
   return `${toolbar}<div class="table-wrap"><table class="data-table">
     <colgroup>
-      <col><col class="col-owner"><col class="col-unit"><col class="col-prio"><col class="col-plan"><col class="col-actual"><col class="col-status"><col class="col-ops">
+      <col class="col-title"><col class="col-owner"><col class="col-unit"><col class="col-prio"><col class="col-plan"><col class="col-actual"><col class="col-status"><col class="col-ops">
     </colgroup>
     <thead><tr>
       <th><div class="th-label">工作事项</div><input class="th-filter" placeholder="搜索事项…" value="${esc(tableFilter.kw)}" onchange="applyFilter('kw',this.value)"></th>
