@@ -22,4 +22,4 @@
 
 ## 部署
 
-本仓库通过 GitHub Pages 发布，站点地址：`https://guose2026.github.io/prod-center-workbench/`。
+本仓库通过 GitHub Pages 发布，站点地址：`https://guose2026.github.io/sczx/`。
