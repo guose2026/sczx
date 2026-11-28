@@ -221,7 +221,7 @@
   .field{margin-bottom:14px}
   .field label{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:6px;font-weight:600}
   .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none}
-  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red-2)}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red-2)} .field input:disabled{background:#f5f6f7;color:#a8abb2;cursor:not-allowed}
   .field textarea{resize:vertical;min-height:64px}
   .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .modal-ops{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
@@ -279,7 +279,7 @@
       <div class="field"><label>计划完成时间</label><input id="fDue" type="date"></div>
     </div>
     <div class="form-row">
-      <div class="field"><label>状态</label><select id="fStatus"></select></div>
+      <div class="field"><label>状态</label><select id="fStatus" onchange="syncDoneField()"></select></div><div class="field"><label>实际完成时间</label><input id="fDone" type="date"></div>
     </div>
     <div class="field"><label>补充说明（可选）</label><textarea id="fNote" placeholder="背景、要求、协同方等"></textarea></div>
     <div class="modal-ops">
@@ -685,7 +685,7 @@ function setCaseFilter(k){ caseFilter=k; route(); }
 
 /* ================= 任务卡片 ================= */
 function fmtMDshort(iso){ if(!iso) return ''; const d=new Date(iso+'T00:00:00'); return `${d.getMonth()+1}/${d.getDate()}`; }
-function fmtDone(iso){ if(!iso) return ''; const d=new Date(iso); return `${d.getMonth()+1}/${d.getDate()}`; }
+function fmtDone(iso){ if(!iso) return ''; const d=new Date(iso); return `${d.getMonth()+1}/${d.getDate()}`; } function fmtDateLocal(iso){ if(!iso) return ''; const d=new Date(iso); if(isNaN(d)) return ''; const m=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0'); return `${d.getFullYear()}-${m}-${dd}`; }
 function dueInfo(t){
   if(!t.dueDate) return {text:'待补', cls:'gray'};
   if(t.status==='done') return {text:fmtMDshort(t.dueDate), cls:'gray'};
@@ -934,29 +934,29 @@ function openTaskModal(id,presetDuty,presetUnit){
   document.getElementById('fPriority').value=t?t.priority:'mid';
   document.getElementById('fOwner').value=t?t.owner||'':'';
   document.getElementById('fDue').value=t?t.dueDate||'':'';
-  document.getElementById('fStatus').value=t?t.status:'todo';
+  document.getElementById('fStatus').value=t?t.status:'todo'; document.getElementById('fDone').value=t&&t.doneAt?fmtDateLocal(t.doneAt):'';
   document.getElementById('fNote').value=t?t.note:'';
-  document.getElementById('taskMask').classList.add('show');
+  syncDoneField(); document.getElementById('taskMask').classList.add('show');
 }
-function closeTaskModal(){ document.getElementById('taskMask').classList.remove('show'); }
+function syncDoneField(){ const st=document.getElementById('fStatus').value; document.getElementById('fDone').disabled=(st!=='done'); } function closeTaskModal(){ document.getElementById('taskMask').classList.remove('show'); }
 function saveTask(){
   const title=document.getElementById('fTitle').value.trim();
   const owner=document.getElementById('fOwner').value.trim();
-  const dueDate=document.getElementById('fDue').value;
+  const dueDate=document.getElementById('fDue').value; const status=document.getElementById('fStatus').value; const doneVal=document.getElementById('fDone').value; const doneAtFromForm=doneVal?new Date(doneVal+'T00:00:00').toISOString():null;
   if(!title){ toast('请填写事项标题'); return; }
   if(!owner){ toast('请填写负责人'); return; }
   if(!dueDate){ toast('请选择计划完成时间'); return; }
   const data={
     title, duty:document.getElementById('fDuty').value, unit:document.getElementById('fUnit').value,
     period:document.getElementById('fPeriod').value, priority:document.getElementById('fPriority').value,
-    owner, dueDate, status:document.getElementById('fStatus').value, note:document.getElementById('fNote').value.trim()
+    owner, dueDate, status, note:document.getElementById('fNote').value.trim()
   };
   if(editingTaskId){
     const t=tasks.find(x=>x.id===editingTaskId);
-    t.doneAt = data.status==='done' ? (t.doneAt||new Date().toISOString()) : null;
+    t.doneAt = status==='done' ? (doneAtFromForm||t.doneAt||new Date().toISOString()) : null;
     Object.assign(t,data);
   }else{
-    tasks.push({id:uid(),createdAt:new Date().toISOString(),doneAt:data.status==='done'?new Date().toISOString():null,...data});
+    const doneAt=status==='done'?(doneAtFromForm||new Date().toISOString()):null; tasks.push({id:uid(),createdAt:new Date().toISOString(),doneAt,...data});
   }
   saveAll(); closeTaskModal(); route(); toast('已保存');
 }
