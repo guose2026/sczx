@@ -209,6 +209,10 @@
       <div class="field"><label>时间维度</label><select id="fPeriod"></select></div>
       <div class="field"><label>优先级</label><select id="fPriority"></select></div>
     </div>
+    <div class="form-row">
+      <div class="field"><label>负责人</label><input id="fOwner" placeholder="如：织物组主管 / 张三"></div>
+      <div class="field"><label>时间节点（截止日期）</label><input id="fDue" type="date"></div>
+    </div>
     <div class="field"><label>补充说明（可选）</label><textarea id="fNote" placeholder="背景、要求、协同方等"></textarea></div>
     <div class="modal-ops">
       <button class="btn ghost" onclick="closeTaskModal()">取消</button>
@@ -266,18 +270,18 @@ const CASE_CATS = {rescue:{name:'事故救治'},craft:{name:'工艺实验'},trai
 
 /* ================= 默认示例数据 ================= */
 const DEFAULT_TASKS = [
-  {id:1,title:'跟进标洗组当日产能与交期核对',duty:'delivery',unit:'fabricStd',period:'today',priority:'high',status:'doing',note:'核对当日收件、在制、交付与客诉情况'},
-  {id:2,title:'奢洗高端织物洗护质量复检',duty:'delivery',unit:'fabricLux',period:'today',priority:'high',status:'todo',note:'重点检查色泽、缩水、损伤与包装'},
-  {id:3,title:'皮革品控组出厂检验抽检',duty:'delivery',unit:'leatherQc',period:'today',priority:'mid',status:'doing',note:'按批次抽检，不合格品回炉并记录'},
-  {id:4,title:'鞋组新品护理工艺打样确认',duty:'tech',unit:'leatherShoe',period:'today',priority:'low',status:'todo',note:''},
-  {id:5,title:'疑难染色 / 串色救治案例攻关',duty:'tech',unit:'leatherColor',period:'week',priority:'high',status:'todo',note:'汇总本周疑难件，制定救治方案并跟踪结果'},
-  {id:6,title:'洗护理化料与工艺对比实验记录',duty:'tech',unit:'fabricStd',period:'week',priority:'mid',status:'todo',note:'记录配比、效果、成本与安全性结论'},
-  {id:7,title:'洗衣师进阶技能培训与实操带教',duty:'empower',unit:'audit',period:'week',priority:'mid',status:'doing',note:'面向带生产功能门店的骨干洗衣师'},
-  {id:8,title:'重庆超级店生产交付与工艺执行复盘',duty:'delivery',unit:'cq',period:'week',priority:'mid',status:'todo',note:'交期、质量、工艺执行与人员安排'},
-  {id:9,title:'门店生产环节督导检查与带教巡店',duty:'empower',unit:'audit',period:'month',priority:'mid',status:'todo',note:'按督导清单检查现场操作、安全与店态'},
-  {id:10,title:'生产技术储备人才招募与培养计划',duty:'talent',unit:'fabricStd',period:'month',priority:'high',status:'todo',note:'应对人员老龄化，成建制储备各工种骨干'},
-  {id:11,title:'沉淀生产作业 SOP 与质量管控方法论',duty:'mgmt',unit:'leatherQc',period:'quarter',priority:'low',status:'todo',note:'把验证过的做法固化为标准流程'},
-  {id:12,title:'搭建生产技术人才孵化基地梯队体系',duty:'talent',unit:'cq',period:'long',priority:'low',status:'todo',note:'岗位分级、培养路径与晋升标准设计'}
+  {id:1,title:'跟进标洗组当日产能与交期核对',duty:'delivery',unit:'fabricStd',period:'today',priority:'high',status:'doing',owner:'织物组标洗主管',dueDate:'2026-11-28',note:'核对当日收件、在制、交付与客诉情况'},
+  {id:2,title:'奢洗高端织物洗护质量复检',duty:'delivery',unit:'fabricLux',period:'today',priority:'high',status:'todo',owner:'奢洗主管',dueDate:'2026-11-28',note:'重点检查色泽、缩水、损伤与包装'},
+  {id:3,title:'皮革品控组出厂检验抽检',duty:'delivery',unit:'leatherQc',period:'today',priority:'mid',status:'doing',owner:'品控组长',dueDate:'2026-11-28',note:'按批次抽检，不合格品回炉并记录'},
+  {id:4,title:'鞋组新品护理工艺打样确认',duty:'tech',unit:'leatherShoe',period:'today',priority:'low',status:'todo',owner:'鞋组技师',dueDate:'2026-11-28',note:''},
+  {id:5,title:'疑难染色 / 串色救治案例攻关',duty:'tech',unit:'leatherColor',period:'week',priority:'high',status:'todo',owner:'颜色组主管',dueDate:'2026-11-30',note:'汇总本周疑难件，制定救治方案并跟踪结果'},
+  {id:6,title:'洗护理化料与工艺对比实验记录',duty:'tech',unit:'fabricStd',period:'week',priority:'mid',status:'todo',owner:'技术研发专员',dueDate:'2026-11-30',note:'记录配比、效果、成本与安全性结论'},
+  {id:7,title:'洗衣师进阶技能培训与实操带教',duty:'empower',unit:'audit',period:'week',priority:'mid',status:'doing',owner:'培训带教专员',dueDate:'2026-11-30',note:'面向带生产功能门店的骨干洗衣师'},
+  {id:8,title:'重庆超级店生产交付与工艺执行复盘',duty:'delivery',unit:'cq',period:'week',priority:'mid',status:'todo',owner:'超级店生产主管',dueDate:'2026-11-30',note:'交期、质量、工艺执行与人员安排'},
+  {id:9,title:'门店生产环节督导检查与带教巡店',duty:'empower',unit:'audit',period:'month',priority:'mid',status:'todo',owner:'督导专员',dueDate:'2026-12-05',note:'按督导清单检查现场操作、安全与店态'},
+  {id:10,title:'生产技术储备人才招募与培养计划',duty:'talent',unit:'fabricStd',period:'month',priority:'high',status:'todo',owner:'生产中心 · 人事协同',dueDate:'2026-12-15',note:'应对人员老龄化，成建制储备各工种骨干'},
+  {id:11,title:'沉淀生产作业 SOP 与质量管控方法论',duty:'mgmt',unit:'leatherQc',period:'quarter',priority:'low',status:'todo',owner:'生产中心负责人',dueDate:'2026-12-31',note:'把验证过的做法固化为标准流程'},
+  {id:12,title:'搭建生产技术人才孵化基地梯队体系',duty:'talent',unit:'cq',period:'long',priority:'low',status:'todo',owner:'生产中心负责人',dueDate:'2027-03-31',note:'岗位分级、培养路径与晋升标准设计'}
 ];
 const DEFAULT_CASES = [
   {id:1,title:'某奢侈品包串色救治成功',cat:'rescue',date:'2026-11-25',desc:'颜色组配合皮革组完成串色分离与补色，记录用料配比、作用时间与风险提示，形成可复用救治流程。'},
@@ -290,7 +294,7 @@ const DEFAULT_CASES = [
 const TKEY='guose_prod_tasks_v1', CKEY='guose_prod_cases_v1';
 let tasks = load(TKEY, DEFAULT_TASKS);
 let cases = load(CKEY, DEFAULT_CASES);
-tasks.forEach(t=>{ t.createdAt=t.createdAt||null; t.doneAt=t.doneAt||null; });
+tasks.forEach(t=>{ t.createdAt=t.createdAt||null; t.doneAt=t.doneAt||null; t.owner=t.owner||''; t.dueDate=t.dueDate||''; });
 let editingTaskId = null;
 let caseFilter = 'all';
 
@@ -545,8 +549,21 @@ function viewCases(){
 function setCaseFilter(k){ caseFilter=k; route(); }
 
 /* ================= 任务卡片 ================= */
+function fmtMDshort(iso){ if(!iso) return ''; const d=new Date(iso+'T00:00:00'); return `${d.getMonth()+1}/${d.getDate()}`; }
+function dueInfo(t){
+  if(!t.dueDate) return {text:'节点待补', cls:'gray'};
+  if(t.status==='done') return {text:'节点 '+fmtMDshort(t.dueDate), cls:'gray'};
+  const today=startOfDay(new Date());
+  const due=startOfDay(new Date(t.dueDate+'T00:00:00'));
+  const diff=Math.round((due-today)/86400000);
+  if(diff<0) return {text:'已逾期 '+fmtMDshort(t.dueDate), cls:'red'};
+  if(diff===0) return {text:'今天截止', cls:'warn'};
+  if(diff<=3) return {text:'临期 '+fmtMDshort(t.dueDate), cls:'warn'};
+  return {text:'节点 '+fmtMDshort(t.dueDate), cls:'blue'};
+}
 function taskCard(t){
   const p=PRIORITY[t.priority];
+  const due=dueInfo(t);
   const statusBtns=Object.keys(STATUS).map(k=>
     `<button class="${k} ${t.status===k?'on':''}" onclick="setStatus(${t.id},'${k}')">${STATUS[k].name}</button>`).join('');
   return `<div class="task ${t.status==='done'?'done':''}">
@@ -558,6 +575,8 @@ function taskCard(t){
         <span class="pill gray">${UNITS[t.unit].name}</span>
         <span class="pill blue">${PERIODS[t.period].name}</span>
         <span class="pill ${p.cls}">优先级·${p.name}</span>
+        <span class="pill gray">👤 ${esc(t.owner||'负责人待补')}</span>
+        <span class="pill ${due.cls}">🗓 ${due.text}</span>
       </div>
     </div>
     <div class="t-ops">
@@ -612,9 +631,10 @@ function buildReport(kind){
     const dTodo=todoRelevant.filter(t=>t.duty===dk);
     lines.push(`【${DUTIES[dk].no} ${DUTIES[dk].name} · ${DUTIES[dk].tag}】`);
     if(!dDone.length&&!dDoing.length&&!dTodo.length){ lines.push('本周期该职责暂无事项记录。'); lines.push(''); return; }
-    if(dDone.length){ lines.push('✅ 本周期完成：'); dDone.forEach(t=>lines.push(`- ${t.title}（${UNITS[t.unit].name}）`)); }
-    if(dDoing.length){ lines.push('🔄 推进中：'); dDoing.forEach(t=>lines.push(`- ${t.title}（${UNITS[t.unit].name}）`)); }
-    if(dTodo.length){ lines.push('📌 待办跟进：'); dTodo.forEach(t=>lines.push(`- ${t.title}（${UNITS[t.unit].name}）`)); }
+    const lineOf=t=>`- ${t.title}（${UNITS[t.unit].name}）｜负责人：${t.owner||'待补'}｜节点：${t.dueDate?fmtMDshort(t.dueDate):'待补'}`;
+    if(dDone.length){ lines.push('✅ 本周期完成：'); dDone.forEach(t=>lines.push(lineOf(t))); }
+    if(dDoing.length){ lines.push('🔄 推进中：'); dDoing.forEach(t=>lines.push(lineOf(t))); }
+    if(dTodo.length){ lines.push('📌 待办跟进：'); dTodo.forEach(t=>lines.push(lineOf(t))); }
     lines.push('');
   });
   lines.push('二、经验与案例沉淀');
@@ -688,17 +708,23 @@ function openTaskModal(id,presetDuty,presetUnit){
   document.getElementById('fUnit').value=t?t.unit:(presetUnit||'fabricStd');
   document.getElementById('fPeriod').value=t?t.period:'today';
   document.getElementById('fPriority').value=t?t.priority:'mid';
+  document.getElementById('fOwner').value=t?t.owner||'':'';
+  document.getElementById('fDue').value=t?t.dueDate||'':'';
   document.getElementById('fNote').value=t?t.note:'';
   document.getElementById('taskMask').classList.add('show');
 }
 function closeTaskModal(){ document.getElementById('taskMask').classList.remove('show'); }
 function saveTask(){
   const title=document.getElementById('fTitle').value.trim();
+  const owner=document.getElementById('fOwner').value.trim();
+  const dueDate=document.getElementById('fDue').value;
   if(!title){ toast('请填写事项标题'); return; }
+  if(!owner){ toast('请填写负责人'); return; }
+  if(!dueDate){ toast('请选择时间节点（截止日期）'); return; }
   const data={
     title, duty:document.getElementById('fDuty').value, unit:document.getElementById('fUnit').value,
     period:document.getElementById('fPeriod').value, priority:document.getElementById('fPriority').value,
-    note:document.getElementById('fNote').value.trim()
+    owner, dueDate, note:document.getElementById('fNote').value.trim()
   };
   if(editingTaskId){
     const t=tasks.find(x=>x.id===editingTaskId); Object.assign(t,data);
