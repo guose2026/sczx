@@ -168,7 +168,15 @@
   .t-status button.on.doing{background:#EAF2FB;color:var(--doing);border-color:#CFE2F4}
   .t-status button.on.done{background:#EAF5EF;color:var(--done);border-color:#CBE8D7}
   .t-ops{display:flex;gap:4px;justify-content:flex-end}
-  @media (max-width:860px){.table-wrap{overflow-x:auto}.data-table{min-width:760px}}
+  .table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .tf-count{font-size:12.5px;color:var(--ink-2)}
+  .tf-count b{color:var(--ink)}
+  .th-label{font-size:11px;letter-spacing:1.2px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+  .th-filter{width:100%;margin-top:6px;padding:5px 8px;font-size:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit}
+  .th-filter:focus{outline:none;border-color:var(--doing)}
+  .th-filter option{color:var(--ink)}
+  .th-static{margin-top:6px;font-size:12px;color:var(--ink-3)}
+  @media (max-width:860px){.table-wrap{overflow-x:auto}.data-table{min-width:860px}}
 
   /* ===== 日程看板 ===== */
   .board{grid-template-columns:repeat(5,1fr);align-items:start}
@@ -685,9 +693,41 @@ function taskCard(t){
 }
 
 /* ================= 数据表（高级感事项表格） ================= */
+const tableFilter={kw:'',owner:'',unit:'',priority:'',status:''};
+function applyFilter(k,v){ tableFilter[k]=v; route(); }
+function resetFilter(){ for(const k in tableFilter) tableFilter[k]=''; route(); }
+function matchFilter(t){
+  const f=tableFilter;
+  if(f.kw){ const q=f.kw.toLowerCase(); if(!(t.title||'').toLowerCase().includes(q)&&!(t.note||'').toLowerCase().includes(q)) return false; }
+  if(f.owner && !(t.owner||'负责人待补').includes(f.owner)) return false;
+  if(f.unit && t.unit!==f.unit) return false;
+  if(f.priority && t.priority!==f.priority) return false;
+  if(f.status){
+    if(f.status==='overdue'){ if(dueInfo(t).cls!=='red') return false; }
+    else if(t.status!==f.status) return false;
+  }
+  return true;
+}
 function taskTable(items){
-  if(!items.length) return '<div class="empty">暂无事项，可在左侧职责或板块下新增事项</div>';
-  const rows=items.map(t=>{
+  const filtered=items.filter(matchFilter);
+  const hasFilter=Object.values(tableFilter).some(v=>v!=='');
+  const ownerSet=[...new Set(items.map(t=>t.owner||'负责人待补'))];
+  const ownerOpts=[{v:'',name:'全部负责人'},...ownerSet.map(o=>({v:o,name:o}))];
+  const unitSet=[...new Set(items.map(t=>t.unit))];
+  const unitOpts=[{v:'',name:'全部板块'},...unitSet.map(u=>({v:u,name:UNITS[u]?UNITS[u].name:u}))];
+  const prioOpts=[{v:'',name:'全部'},...Object.keys(PRIORITY).map(k=>({v:k,name:PRIORITY[k].name}))];
+  const statusOpts=[{v:'',name:'全部状态'},{v:'todo',name:'待办'},{v:'doing',name:'进行中'},{v:'done',name:'已完成'},{v:'overdue',name:'已逾期'}];
+  const sel=(key,opts,cur)=>`<select class="th-filter" onchange="applyFilter('${key}',this.value)">${opts.map(o=>`<option value="${esc(o.v)}" ${cur===o.v?'selected':''}>${esc(o.name)}</option>`).join('')}</select>`;
+  const toolbar=`<div class="table-toolbar">
+      <span class="tf-count">筛选出 <b>${filtered.length}</b> / ${items.length} 项</span>
+      ${hasFilter?`<button class="del" onclick="resetFilter()">清除筛选</button>`:''}
+    </div>`;
+  if(!filtered.length){
+    return toolbar+(items.length
+      ? '<div class="empty">没有符合当前筛选条件的事项</div>'
+      : '<div class="empty">暂无事项，可在左侧职责或板块下新增事项</div>');
+  }
+  const rows=filtered.map(t=>{
     const p=PRIORITY[t.priority];
     const due=dueInfo(t);
     const statusBtns=Object.keys(STATUS).map(k=>
@@ -709,8 +749,16 @@ function taskTable(items){
       <td><div class="t-ops"><button class="del" onclick="openTaskModal(${t.id})">编辑</button><button class="del" onclick="delTask(${t.id})">删除</button></div></td>
     </tr>`;
   }).join('');
-  return `<div class="table-wrap"><table class="data-table">
-    <thead><tr><th>工作事项</th><th>负责人</th><th>板块</th><th>优先级</th><th>时间节点</th><th>状态</th><th style="text-align:right">操作</th></tr></thead>
+  return `${toolbar}<div class="table-wrap"><table class="data-table">
+    <thead><tr>
+      <th><div class="th-label">工作事项</div><input class="th-filter" placeholder="搜索事项…" value="${esc(tableFilter.kw)}" onchange="applyFilter('kw',this.value)"></th>
+      <th><div class="th-label">负责人</div>${sel('owner',ownerOpts,tableFilter.owner)}</th>
+      <th><div class="th-label">板块</div>${sel('unit',unitOpts,tableFilter.unit)}</th>
+      <th><div class="th-label">优先级</div>${sel('priority',prioOpts,tableFilter.priority)}</th>
+      <th><div class="th-label">时间节点</div><div class="th-static">—</div></th>
+      <th><div class="th-label">状态</div>${sel('status',statusOpts,tableFilter.status)}</th>
+      <th style="text-align:right"><div class="th-label">操作</div></th>
+    </tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
 }
