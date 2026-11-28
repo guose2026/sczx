@@ -742,6 +742,22 @@ function dueInfo(t){
   if(diff<=3) return {text:'临期 '+fmtMDshort(t.dueDate), cls:'warn'};
   return {text:fmtMDshort(t.dueDate), cls:'blue'};
 }
+/* 紧急度排序：逾期 → 临期 → 待办 → 进行中 → 已完成 */
+function urgencyRank(t){
+  if(t.status==='done') return 4;
+  const due=dueInfo(t);
+  if(due.cls==='red') return 0;
+  if(due.cls==='warn') return 1;
+  if(t.status==='doing') return 3;
+  return 2;
+}
+function urgencySort(a,b){
+  const ra=urgencyRank(a), rb=urgencyRank(b);
+  if(ra!==rb) return ra-rb;
+  if(ra===4){ const da=a.doneAt||'', db=b.doneAt||''; return db.localeCompare(da); }
+  const da=a.dueDate||'9999-12-31', db=b.dueDate||'9999-12-31';
+  return da.localeCompare(db);
+}
 function taskCard(t){
   const p=PRIORITY[t.priority];
   const due=dueInfo(t);
@@ -772,6 +788,7 @@ function taskCard(t){
 
 /* ================= 数据表（高级感事项表格） ================= */
 const tableFilter={kw:'',owner:'',unit:'',priority:'',status:''};
+let exportScope=[];
 function applyFilter(k,v){ tableFilter[k]=v; route(); }
 function resetFilter(){ for(const k in tableFilter) tableFilter[k]=''; route(); }
 function splitOwners(owner){
@@ -794,7 +811,8 @@ function matchFilter(t){
   return true;
 }
 function taskTable(items){
-  const filtered=items.filter(matchFilter);
+  const filtered=items.filter(matchFilter).slice().sort(urgencySort);
+  exportScope=filtered;
   const hasFilter=Object.values(tableFilter).some(v=>v!=='');
   const ownerAll=[]; let hasUnassigned=false;
   items.forEach(t=>{ const os=splitOwners(t.owner); if(os.length) ownerAll.push(...os); else hasUnassigned=true; });
@@ -808,7 +826,10 @@ function taskTable(items){
   const sel=(key,opts,cur)=>`<select class="th-filter" onchange="applyFilter('${key}',this.value)">${opts.map(o=>`<option value="${esc(o.v)}" ${cur===o.v?'selected':''}>${esc(o.name)}</option>`).join('')}</select>`;
   const toolbar=`<div class="table-toolbar">
       <span class="tf-count">筛选出 <b>${filtered.length}</b> / ${items.length} 项</span>
-      ${hasFilter?`<button class="del" onclick="resetFilter()">清除筛选</button>`:''}
+      <div style="display:flex;gap:8px;align-items:center">
+        ${hasFilter?`<button class="del" onclick="resetFilter()">清除筛选</button>`:''}
+        ${filtered.length?`<button class="btn ghost sm" onclick="exportTasks()">导出表格</button>`:''}
+      </div>
     </div>`;
   if(!filtered.length){
     return toolbar+(items.length
@@ -855,6 +876,38 @@ function taskTable(items){
     </tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
+}
+
+/* ================= 事项导出 CSV ================= */
+function csvCell(v){ const s=String(v==null?'':v); return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+function exportTasks(){
+  const rows=exportScope||[];
+  if(!rows.length){ toast('当前无可导出事项'); return; }
+  const head=['工作事项','负责人','板块','职责','优先级','计划完成时间','实际完成时间','状态','补充说明'];
+  const lines=[head.map(csvCell).join(',')];
+  rows.forEach(t=>{
+    lines.push([
+      t.title,
+      t.owner||'负责人待补',
+      UNITS[t.unit]?UNITS[t.unit].name:'跨板块',
+      DUTIES[t.duty]?DUTIES[t.duty].name:'',
+      PRIORITY[t.priority].name,
+      t.dueDate||'待补',
+      t.doneAt?fmtDone(t.doneAt):'',
+      STATUS[t.status].name,
+      t.note||''
+    ].map(csvCell).join(','));
+  });
+  const csv='\uFEFF'+lines.join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const d=new Date();
+  const stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const a=document.createElement('a');
+  a.href=url; a.download=`国色生产中心事项_${stamp}.csv`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('已导出 CSV 文件');
 }
 
 /* ================= 周报 / 月度汇报 ================= */
