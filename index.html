@@ -199,7 +199,7 @@
     <h3 id="taskModalTitle">新增工作事项</h3>
     <div class="field">
       <label>事项标题</label>
-      <input id="fTitle" placeholder="例：跟进标洗组当日产能与交期">
+      <input id="fTitle" placeholder="例：跟进织物组当日产能与交期">
     </div>
     <div class="form-row">
       <div class="field"><label>归属职责</label><select id="fDuty"></select></div>
@@ -249,19 +249,20 @@ const DUTIES = {
   talent:{no:'04',name:'人才培养',tag:'人才梯队',desc:'应对后端人员老龄化，以生产技术人才孵化基地定位，成建制储备人才'},
   mgmt:{no:'05',name:'管理提效',tag:'管理方法论',desc:'通过实践验证，沉淀具国色特色的生产管理模式与方法论'}
 };
+const UNIT_MAIN = ['fabricStd','leatherQc','leatherShoe','leatherColor','cq','audit'];
 const UNIT_GROUPS = [
-  {g:'总部小型工厂',units:['fabricStd','fabricLux','leatherQc','leatherShoe','leatherColor']},
+  {g:'总部小型工厂',units:['fabricStd','leatherQc','leatherShoe','leatherColor']},
   {g:'区域生产中心',units:['cq']},
   {g:'跨门店职能',units:['audit']}
 ];
 const UNITS = {
-  fabricStd:{name:'织物组 · 标洗',group:'小型工厂 / 织物组'},
-  fabricLux:{name:'织物组 · 奢洗',group:'小型工厂 / 织物组'},
-  leatherQc:{name:'皮革护理 · 品控组',group:'友友皮革护理中心'},
-  leatherShoe:{name:'皮革护理 · 鞋组',group:'友友皮革护理中心'},
-  leatherColor:{name:'皮革护理 · 颜色组',group:'友友皮革护理中心'},
-  cq:{name:'重庆超级店（洗护生产工厂）',group:'区域生产中心'},
-  audit:{name:'带生产功能门店 · 督导检查带教',group:'跨门店职能'}
+  fabricStd:{name:'织物组',group:'小型工厂 / 织物组'},
+  fabricLux:{name:'织物组',group:'小型工厂 / 织物组'}, // 旧数据兼容（原标洗/奢洗已合并）
+  leatherQc:{name:'友友 · 品控组',group:'友友'},
+  leatherShoe:{name:'友友 · 鞋组',group:'友友'},
+  leatherColor:{name:'友友 · 颜色组',group:'友友'},
+  cq:{name:'重庆超级店',group:'区域生产中心'},
+  audit:{name:'生产门店',group:'跨门店职能'}
 };
 const PERIODS = {today:{name:'今日'},week:{name:'本周'},month:{name:'本月'},quarter:{name:'季度'},long:{name:'长期'}};
 const PRIORITY = {high:{name:'高',cls:'warn',color:'#A81E2B'},mid:{name:'中',cls:'gray',color:'#C98A2B'},low:{name:'低',cls:'gray',color:'#9A8F8F'}};
@@ -270,13 +271,13 @@ const CASE_CATS = {rescue:{name:'事故救治'},craft:{name:'工艺实验'},trai
 
 /* ================= 默认示例数据 ================= */
 const DEFAULT_TASKS = [
-  {id:1,title:'跟进标洗组当日产能与交期核对',duty:'delivery',unit:'fabricStd',period:'today',priority:'high',status:'doing',owner:'织物组标洗主管',dueDate:'2026-11-28',note:'核对当日收件、在制、交付与客诉情况'},
-  {id:2,title:'奢洗高端织物洗护质量复检',duty:'delivery',unit:'fabricLux',period:'today',priority:'high',status:'todo',owner:'奢洗主管',dueDate:'2026-11-28',note:'重点检查色泽、缩水、损伤与包装'},
+  {id:1,title:'跟进织物组当日产能与交期核对',duty:'delivery',unit:'fabricStd',period:'today',priority:'high',status:'doing',owner:'织物组主管',dueDate:'2026-11-28',note:'核对当日收件、在制、交付与客诉情况'},
+  {id:2,title:'高端织物洗护质量复检',duty:'delivery',unit:'fabricStd',period:'today',priority:'high',status:'todo',owner:'织物组主管',dueDate:'2026-11-28',note:'重点检查色泽、缩水、损伤与包装'},
   {id:3,title:'皮革品控组出厂检验抽检',duty:'delivery',unit:'leatherQc',period:'today',priority:'mid',status:'doing',owner:'品控组长',dueDate:'2026-11-28',note:'按批次抽检，不合格品回炉并记录'},
   {id:4,title:'鞋组新品护理工艺打样确认',duty:'tech',unit:'leatherShoe',period:'today',priority:'low',status:'todo',owner:'鞋组技师',dueDate:'2026-11-28',note:''},
   {id:5,title:'疑难染色 / 串色救治案例攻关',duty:'tech',unit:'leatherColor',period:'week',priority:'high',status:'todo',owner:'颜色组主管',dueDate:'2026-11-30',note:'汇总本周疑难件，制定救治方案并跟踪结果'},
   {id:6,title:'洗护理化料与工艺对比实验记录',duty:'tech',unit:'fabricStd',period:'week',priority:'mid',status:'todo',owner:'技术研发专员',dueDate:'2026-11-30',note:'记录配比、效果、成本与安全性结论'},
-  {id:7,title:'洗衣师进阶技能培训与实操带教',duty:'empower',unit:'audit',period:'week',priority:'mid',status:'doing',owner:'培训带教专员',dueDate:'2026-11-30',note:'面向带生产功能门店的骨干洗衣师'},
+  {id:7,title:'洗衣师进阶技能培训与实操带教',duty:'empower',unit:'audit',period:'week',priority:'mid',status:'doing',owner:'培训带教专员',dueDate:'2026-11-30',note:'面向生产门店的骨干洗衣师'},
   {id:8,title:'重庆超级店生产交付与工艺执行复盘',duty:'delivery',unit:'cq',period:'week',priority:'mid',status:'todo',owner:'超级店生产主管',dueDate:'2026-11-30',note:'交期、质量、工艺执行与人员安排'},
   {id:9,title:'门店生产环节督导检查与带教巡店',duty:'empower',unit:'audit',period:'month',priority:'mid',status:'todo',owner:'督导专员',dueDate:'2026-12-05',note:'按督导清单检查现场操作、安全与店态'},
   {id:10,title:'生产技术储备人才招募与培养计划',duty:'talent',unit:'fabricStd',period:'month',priority:'high',status:'todo',owner:'生产中心 · 人事协同',dueDate:'2026-12-15',note:'应对人员老龄化，成建制储备各工种骨干'},
@@ -404,8 +405,8 @@ function viewDashboard(){
     </a>`;
   }).join('');
 
-  const maxUnit=Math.max(1,...Object.keys(UNITS).map(x=>tasks.filter(t=>t.unit===x).length));
-  const unitCols=Object.keys(UNITS).map(u=>{
+  const maxUnit=Math.max(1,...UNIT_MAIN.map(x=>tasks.filter(t=>t.unit===x).length));
+  const unitCols=UNIT_MAIN.map(u=>{
     const n=tasks.filter(t=>t.unit===u).length;
     const h=Math.max(8,Math.round(n/maxUnit*130));
     const short=UNITS[u].name.length>8?UNITS[u].name.slice(0,7)+'…':UNITS[u].name;
@@ -691,7 +692,7 @@ function fillSelects(){
   const duty=document.getElementById('fDuty'), unit=document.getElementById('fUnit'),
         period=document.getElementById('fPeriod'), pr=document.getElementById('fPriority');
   duty.innerHTML=Object.keys(DUTIES).map(k=>`<option value="${k}">${DUTIES[k].name} · ${DUTIES[k].tag}</option>`).join('');
-  unit.innerHTML=Object.keys(UNITS).map(k=>`<option value="${k}">${UNITS[k].name}</option>`).join('');
+  unit.innerHTML=UNIT_MAIN.map(k=>`<option value="${k}">${UNITS[k].name}</option>`).join('');
   period.innerHTML=Object.keys(PERIODS).map(k=>`<option value="${k}">${PERIODS[k].name}</option>`).join('');
   pr.innerHTML=Object.keys(PRIORITY).map(k=>`<option value="${k}">${PRIORITY[k].name}</option>`).join('');
   const cat=document.getElementById('cCat');
