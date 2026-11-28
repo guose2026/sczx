@@ -51,6 +51,7 @@
 
   /* ===== 通用 ===== */
   .grid{display:grid;gap:16px}
+  .two-col{grid-template-columns:1fr 1fr;align-items:start}
   .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
   .pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-size:12px}
   .pill.red{background:var(--red-bg);color:var(--red)}
@@ -80,7 +81,7 @@
   .stat .hint{font-size:11px;color:var(--ink-3);margin-top:4px}
 
   /* ===== 条形图（职责完成率） ===== */
-  .bar-row{display:grid;grid-template-columns:140px 1fr 100px;gap:14px;align-items:center;padding:11px 0;text-decoration:none;color:var(--ink)}
+  .bar-row{display:grid;grid-template-columns:110px 1fr 88px;gap:12px;align-items:center;padding:11px 0;text-decoration:none;color:var(--ink)}
   .bar-row + .bar-row{border-top:1px solid var(--line)}
   .bar-name{font-size:13px;font-weight:600}
   .bar-name small{display:block;font-size:11px;color:var(--ink-3);font-weight:400}
@@ -226,6 +227,7 @@
   @media (max-width:1180px){
     .stats{grid-template-columns:repeat(2,1fr)}
     .board{grid-template-columns:repeat(2,1fr)}
+    .two-col{grid-template-columns:1fr}
   }
   @media (max-width:860px){
     .layout{flex-direction:column}
@@ -547,11 +549,16 @@ function viewDashboard(){
       <div class="card stat"><div class="stat-ico" style="background:#fef0f0;color:#ff4d4f">✅</div><div class="stat-body"><div class="num">${s.done}/${s.total}</div><div class="lbl">累计已完成</div><div class="hint">全部事项完成情况</div></div></div>
     </div>
 
-    <div class="section-title">五项职责完成率</div>
-    <div class="card">${dutyBars}</div>
-
-    <div class="section-title">下辖板块事项分布</div>
-    <div class="card"><div class="col-chart">${unitCols}</div></div>
+    <div class="grid two-col">
+      <div>
+        <div class="section-title">五项职责完成率</div>
+        <div class="card">${dutyBars}</div>
+      </div>
+      <div>
+        <div class="section-title">下辖板块事项分布</div>
+        <div class="card"><div class="col-chart">${unitCols}</div></div>
+      </div>
+    </div>
 
     <div class="section-title">今日事项</div>
     ${taskTable(todayTasks)}
