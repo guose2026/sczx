@@ -249,18 +249,18 @@ const DUTIES = {
   talent:{no:'04',name:'人才培养',tag:'人才梯队',desc:'应对后端人员老龄化，以生产技术人才孵化基地定位，成建制储备人才'},
   mgmt:{no:'05',name:'管理提效',tag:'管理方法论',desc:'通过实践验证，沉淀具国色特色的生产管理模式与方法论'}
 };
-const UNIT_MAIN = ['fabricStd','leatherQc','leatherShoe','leatherColor','cq','audit'];
+const UNIT_MAIN = ['fabricStd','leatherQc','cq','audit'];
 const UNIT_GROUPS = [
-  {g:'总部小型工厂',units:['fabricStd','leatherQc','leatherShoe','leatherColor']},
+  {g:'总部小型工厂',units:['fabricStd','leatherQc']},
   {g:'区域生产中心',units:['cq']},
   {g:'跨门店职能',units:['audit']}
 ];
 const UNITS = {
   fabricStd:{name:'织物组',group:'小型工厂 / 织物组'},
   fabricLux:{name:'织物组',group:'小型工厂 / 织物组'}, // 旧数据兼容（原标洗/奢洗已合并）
-  leatherQc:{name:'友友 · 品控组',group:'友友'},
-  leatherShoe:{name:'友友 · 鞋组',group:'友友'},
-  leatherColor:{name:'友友 · 颜色组',group:'友友'},
+  leatherQc:{name:'友友',group:'友友'},
+  leatherShoe:{name:'友友',group:'友友'}, // 旧数据兼容（原鞋组已并入）
+  leatherColor:{name:'友友',group:'友友'}, // 旧数据兼容（原颜色组已并入）
   cq:{name:'重庆超级店',group:'区域生产中心'},
   audit:{name:'生产门店',group:'跨门店职能'}
 };
@@ -273,9 +273,9 @@ const CASE_CATS = {rescue:{name:'事故救治'},craft:{name:'工艺实验'},trai
 const DEFAULT_TASKS = [
   {id:1,title:'跟进织物组当日产能与交期核对',duty:'delivery',unit:'fabricStd',period:'today',priority:'high',status:'doing',owner:'织物组主管',dueDate:'2026-11-28',note:'核对当日收件、在制、交付与客诉情况'},
   {id:2,title:'高端织物洗护质量复检',duty:'delivery',unit:'fabricStd',period:'today',priority:'high',status:'todo',owner:'织物组主管',dueDate:'2026-11-28',note:'重点检查色泽、缩水、损伤与包装'},
-  {id:3,title:'皮革品控组出厂检验抽检',duty:'delivery',unit:'leatherQc',period:'today',priority:'mid',status:'doing',owner:'品控组长',dueDate:'2026-11-28',note:'按批次抽检，不合格品回炉并记录'},
-  {id:4,title:'鞋组新品护理工艺打样确认',duty:'tech',unit:'leatherShoe',period:'today',priority:'low',status:'todo',owner:'鞋组技师',dueDate:'2026-11-28',note:''},
-  {id:5,title:'疑难染色 / 串色救治案例攻关',duty:'tech',unit:'leatherColor',period:'week',priority:'high',status:'todo',owner:'颜色组主管',dueDate:'2026-11-30',note:'汇总本周疑难件，制定救治方案并跟踪结果'},
+  {id:3,title:'友友出厂检验抽检',duty:'delivery',unit:'leatherQc',period:'today',priority:'mid',status:'doing',owner:'友友主管',dueDate:'2026-11-28',note:'按批次抽检，不合格品回炉并记录'},
+  {id:4,title:'新品护理工艺打样确认',duty:'tech',unit:'leatherQc',period:'today',priority:'low',status:'todo',owner:'友友技师',dueDate:'2026-11-28',note:''},
+  {id:5,title:'疑难染色 / 串色救治案例攻关',duty:'tech',unit:'leatherQc',period:'week',priority:'high',status:'todo',owner:'友友主管',dueDate:'2026-11-30',note:'汇总本周疑难件，制定救治方案并跟踪结果'},
   {id:6,title:'洗护理化料与工艺对比实验记录',duty:'tech',unit:'fabricStd',period:'week',priority:'mid',status:'todo',owner:'技术研发专员',dueDate:'2026-11-30',note:'记录配比、效果、成本与安全性结论'},
   {id:7,title:'洗衣师进阶技能培训与实操带教',duty:'empower',unit:'audit',period:'week',priority:'mid',status:'doing',owner:'培训带教专员',dueDate:'2026-11-30',note:'面向生产门店的骨干洗衣师'},
   {id:8,title:'重庆超级店生产交付与工艺执行复盘',duty:'delivery',unit:'cq',period:'week',priority:'mid',status:'todo',owner:'超级店生产主管',dueDate:'2026-11-30',note:'交期、质量、工艺执行与人员安排'},
