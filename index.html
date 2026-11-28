@@ -292,7 +292,7 @@
 <!-- 案例模态 -->
 <div class="mask" id="caseMask">
   <div class="modal">
-    <h3>新增管理沉淀记录</h3>
+    <h3 id="caseModalTitle">新增管理沉淀记录</h3>
     <div class="field"><label>标题</label><input id="cTitle" placeholder="例：工位工具改造方案 / 工序优化结论 / 产品研发进展"></div>
     <div class="form-row">
       <div class="field"><label>分类</label><select id="cCat"></select></div>
@@ -424,6 +424,7 @@ let tasks = load(TKEY, DEFAULT_TASKS);
 let cases = load(CKEY, DEFAULT_CASES);
 tasks.forEach(t=>{ t.createdAt=t.createdAt||null; t.doneAt=t.doneAt||null; t.owner=t.owner||''; t.dueDate=t.dueDate||''; });
 let editingTaskId = null;
+let editingCaseId = null;
 let caseFilter = 'all';
 
 function load(key, def){
@@ -670,7 +671,7 @@ function viewCases(){
       </div>
       <h3>${esc(c.title)}</h3>
       <p>${esc(c.desc)}</p>
-      <div style="margin-top:12px;text-align:right"><button class="del" onclick="delCase(${c.id})">删除记录</button></div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px"><button class="del" onclick="openCaseModal(${c.id})">编辑</button><button class="del" onclick="delCase(${c.id})">删除记录</button></div>
     </div>`).join(''):'<div class="empty">暂无沉淀记录</div>';
   return `
     <div class="topbar">
@@ -961,18 +962,28 @@ function saveTask(){
   saveAll(); closeTaskModal(); route(); toast('已保存');
 }
 
-function openCaseModal(){
+function openCaseModal(id){
   fillSelects();
-  document.getElementById('cTitle').value='';
-  document.getElementById('cDesc').value='';
-  document.getElementById('cDate').value=new Date().toISOString().slice(0,10);
+  editingCaseId=id||null;
+  const c=id?cases.find(x=>x.id===id):null;
+  document.getElementById('caseModalTitle').textContent=c?'编辑管理沉淀记录':'新增管理沉淀记录';
+  document.getElementById('cTitle').value=c?c.title:'';
+  document.getElementById('cCat').value=c?c.cat:'tool';
+  document.getElementById('cDesc').value=c?c.desc:'';
+  document.getElementById('cDate').value=c&&c.date?c.date:new Date().toISOString().slice(0,10);
   document.getElementById('caseMask').classList.add('show');
 }
 function closeCaseModal(){ document.getElementById('caseMask').classList.remove('show'); }
 function saveCase(){
   const title=document.getElementById('cTitle').value.trim();
   if(!title){ toast('请填写记录标题'); return; }
-  cases.push({id:uid(),title,cat:document.getElementById('cCat').value,date:document.getElementById('cDate').value,desc:document.getElementById('cDesc').value.trim()});
+  const data={title,cat:document.getElementById('cCat').value,date:document.getElementById('cDate').value,desc:document.getElementById('cDesc').value.trim()};
+  if(editingCaseId){
+    const c=cases.find(x=>x.id===editingCaseId);
+    Object.assign(c,data);
+  }else{
+    cases.push({id:uid(),...data});
+  }
   saveAll(); closeCaseModal(); route(); toast('已保存');
 }
 
