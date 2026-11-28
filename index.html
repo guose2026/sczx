@@ -146,7 +146,14 @@
   .data-table tbody tr:last-child td{border-bottom:none}
   .data-table tbody tr{transition:background .15s}
   .data-table tbody tr:hover{background:#FBF6F6}
-  .t-row-done{opacity:.58}
+  /* 行状态底色：进行中蓝 / 已完成绿 / 逾期红，待办保持白底 */
+  .data-table tbody tr.row-doing{background:#EAF2FB}
+  .data-table tbody tr.row-doing:hover{background:#DFEBF8}
+  .data-table tbody tr.row-done{background:#EAF5EF}
+  .data-table tbody tr.row-done:hover{background:#DCEFE3}
+  .data-table tbody tr.row-overdue{background:#FBECEC}
+  .data-table tbody tr.row-overdue:hover{background:#F7DEDE}
+  .t-row-done{opacity:.9}
   .t-row-done .t-title{text-decoration:line-through}
   .t-title{font-weight:600;color:var(--ink);line-height:1.45}
   .t-note{font-size:12px;color:var(--ink-2);margin-top:3px;max-width:440px;line-height:1.5}
@@ -686,7 +693,13 @@ function taskTable(items){
     const statusBtns=Object.keys(STATUS).map(k=>
       `<button class="${k} ${t.status===k?'on':''}" onclick="setStatus(${t.id},'${k}')">${STATUS[k].name}</button>`).join('');
     const ownerInitial=(t.owner||'?').trim().charAt(0);
-    return `<tr class="${t.status==='done'?'t-row-done':''}">
+    const overdue=due.cls==='red';
+    let rowCls;
+    if(overdue) rowCls='row-overdue';
+    else if(t.status==='done') rowCls='t-row-done row-done';
+    else if(t.status==='doing') rowCls='row-doing';
+    else rowCls='';
+    return `<tr class="${rowCls}">
       <td><div class="t-title">${esc(t.title)}</div>${t.note?`<div class="t-note">${esc(t.note)}</div>`:''}</td>
       <td><span class="t-owner"><span class="dot">${esc(ownerInitial)}</span>${esc(t.owner||'负责人待补')}</span></td>
       <td><span class="t-unit">${UNITS[t.unit]?UNITS[t.unit].name:'跨板块'}</span></td>
