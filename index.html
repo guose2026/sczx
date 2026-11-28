@@ -687,15 +687,15 @@ function setCaseFilter(k){ caseFilter=k; route(); }
 function fmtMDshort(iso){ if(!iso) return ''; const d=new Date(iso+'T00:00:00'); return `${d.getMonth()+1}/${d.getDate()}`; }
 function fmtDone(iso){ if(!iso) return ''; const d=new Date(iso); return `${d.getMonth()+1}/${d.getDate()}`; }
 function dueInfo(t){
-  if(!t.dueDate) return {text:'节点待补', cls:'gray'};
-  if(t.status==='done') return {text:'节点 '+fmtMDshort(t.dueDate), cls:'gray'};
+  if(!t.dueDate) return {text:'待补', cls:'gray'};
+  if(t.status==='done') return {text:fmtMDshort(t.dueDate), cls:'gray'};
   const today=startOfDay(new Date());
   const due=startOfDay(new Date(t.dueDate+'T00:00:00'));
   const diff=Math.round((due-today)/86400000);
   if(diff<0) return {text:'已逾期 '+fmtMDshort(t.dueDate), cls:'red'};
-  if(diff===0) return {text:'今天截止', cls:'warn'};
+  if(diff===0) return {text:'今天到期', cls:'warn'};
   if(diff<=3) return {text:'临期 '+fmtMDshort(t.dueDate), cls:'warn'};
-  return {text:'节点 '+fmtMDshort(t.dueDate), cls:'blue'};
+  return {text:fmtMDshort(t.dueDate), cls:'blue'};
 }
 function taskCard(t){
   const p=PRIORITY[t.priority];
@@ -854,7 +854,7 @@ function buildReport(kind){
     const dTodo=todoRelevant.filter(t=>t.duty===dk);
     lines.push(`【${DUTIES[dk].no} ${DUTIES[dk].name} · ${DUTIES[dk].tag}】`);
     if(!dDone.length&&!dDoing.length&&!dTodo.length){ lines.push('本周期该职责暂无事项记录。'); lines.push(''); return; }
-    const lineOf=t=>`- ${t.title}（${UNITS[t.unit]?UNITS[t.unit].name:'跨板块'}）｜负责人：${t.owner||'待补'}｜节点：${t.dueDate?fmtMDshort(t.dueDate):'待补'}`;
+    const lineOf=t=>`- ${t.title}（${UNITS[t.unit]?UNITS[t.unit].name:'跨板块'}）｜负责人：${t.owner||'待补'}｜计划完成时间：${t.dueDate?fmtMDshort(t.dueDate):'待补'}`;
     if(dDone.length){ lines.push('✅ 本周期完成：'); dDone.forEach(t=>lines.push(lineOf(t))); }
     if(dDoing.length){ lines.push('🔄 推进中：'); dDoing.forEach(t=>lines.push(lineOf(t))); }
     if(dTodo.length){ lines.push('📌 待办跟进：'); dTodo.forEach(t=>lines.push(lineOf(t))); }
