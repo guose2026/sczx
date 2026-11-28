@@ -700,10 +700,17 @@ function taskCard(t){
 const tableFilter={kw:'',owner:'',unit:'',priority:'',status:''};
 function applyFilter(k,v){ tableFilter[k]=v; route(); }
 function resetFilter(){ for(const k in tableFilter) tableFilter[k]=''; route(); }
+function splitOwners(owner){
+  return (owner||'').split(/[/、，,；;\s]+/).map(s=>s.trim()).filter(Boolean);
+}
 function matchFilter(t){
   const f=tableFilter;
   if(f.kw){ const q=f.kw.toLowerCase(); if(!(t.title||'').toLowerCase().includes(q)&&!(t.note||'').toLowerCase().includes(q)) return false; }
-  if(f.owner && !(t.owner||'负责人待补').includes(f.owner)) return false;
+  if(f.owner){
+    const owners=splitOwners(t.owner);
+    if(f.owner==='__unassigned__'){ if(owners.length) return false; }
+    else if(!owners.includes(f.owner)) return false;
+  }
   if(f.unit && t.unit!==f.unit) return false;
   if(f.priority && t.priority!==f.priority) return false;
   if(f.status){
@@ -715,8 +722,11 @@ function matchFilter(t){
 function taskTable(items){
   const filtered=items.filter(matchFilter);
   const hasFilter=Object.values(tableFilter).some(v=>v!=='');
-  const ownerSet=[...new Set(items.map(t=>t.owner||'负责人待补'))];
-  const ownerOpts=[{v:'',name:'全部负责人'},...ownerSet.map(o=>({v:o,name:o}))];
+  const ownerAll=[]; let hasUnassigned=false;
+  items.forEach(t=>{ const os=splitOwners(t.owner); if(os.length) ownerAll.push(...os); else hasUnassigned=true; });
+  const ownerList=[...new Set(ownerAll)].sort((a,b)=>a.localeCompare(b,'zh'));
+  let ownerOpts=[{v:'',name:'全部负责人'},...ownerList.map(o=>({v:o,name:o}))];
+  if(hasUnassigned) ownerOpts.push({v:'__unassigned__',name:'负责人待补'});
   const unitSet=[...new Set(items.map(t=>t.unit))];
   const unitOpts=[{v:'',name:'全部板块'},...unitSet.map(u=>({v:u,name:UNITS[u]?UNITS[u].name:u}))];
   const prioOpts=[{v:'',name:'全部'},...Object.keys(PRIORITY).map(k=>({v:k,name:PRIORITY[k].name}))];
