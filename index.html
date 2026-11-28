@@ -292,8 +292,8 @@
 <!-- 案例模态 -->
 <div class="mask" id="caseMask">
   <div class="modal">
-    <h3>新增沉淀记录</h3>
-    <div class="field"><label>标题</label><input id="cTitle" placeholder="例：奢侈品包串色救治工艺流程"></div>
+    <h3>新增管理沉淀记录</h3>
+    <div class="field"><label>标题</label><input id="cTitle" placeholder="例：工位工具改造方案 / 工序优化结论 / 产品研发进展"></div>
     <div class="form-row">
       <div class="field"><label>分类</label><select id="cCat"></select></div>
       <div class="field"><label>日期</label><input id="cDate" type="date"></div>
@@ -338,7 +338,7 @@ const UNITS = {
 const PERIODS = {today:{name:'今日'},week:{name:'本周'},month:{name:'本月'},quarter:{name:'季度'},long:{name:'长期'}};
 const PRIORITY = {high:{name:'高',cls:'warn',color:'#ff4d4f'},mid:{name:'中',cls:'gray',color:'#ffae1f'},low:{name:'低',cls:'gray',color:'#909399'}};
 const STATUS = {todo:{name:'待办'},doing:{name:'进行中'},done:{name:'已完成'}};
-const CASE_CATS = {rescue:{name:'事故救治'},craft:{name:'工艺实验'},train:{name:'培训带教'},method:{name:'方法论沉淀'}};
+const CASE_CATS = {tool:{name:'工具创造'},process:{name:'工序迭代'},rd:{name:'产品研发'},method:{name:'管理方法'}};
 
 /* ================= 真实工作事项（源自企业微信三张表格：四季度待办 / 月度计划 / 待解决事项） ================= */
 const DEFAULT_TASKS = [
@@ -665,7 +665,7 @@ function viewCases(){
   const cards=list.length?list.map(c=>`
     <div class="card case-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="pill red">${CASE_CATS[c.cat].name}</span>
+        <span class="pill red">${CASE_CATS[c.cat]?CASE_CATS[c.cat].name:c.cat}</span>
         <span class="c-date">${esc(c.date)}</span>
       </div>
       <h3>${esc(c.title)}</h3>
@@ -674,7 +674,7 @@ function viewCases(){
     </div>`).join(''):'<div class="empty">暂无沉淀记录</div>';
   return `
     <div class="topbar">
-      <div><h2>案例与方法论沉淀</h2><div class="sub">救治经验、工艺结论、培训成果与管理方法，持续沉淀为国色特色生产管理体系</div></div>
+      <div><h2>管理沉淀</h2><div class="sub">工具创造、工序迭代、产品研发与管理方法，持续沉淀为国色特色生产管理体系</div></div>
       <button class="btn" onclick="openCaseModal()">+ 新增记录</button>
     </div>
     <div class="toolbar">${chips}</div>
@@ -860,12 +860,12 @@ function buildReport(kind){
     if(dTodo.length){ lines.push('📌 待办跟进：'); dTodo.forEach(t=>lines.push(lineOf(t))); }
     lines.push('');
   });
-  lines.push('二、经验与案例沉淀');
-  if(caseList.length){ caseList.forEach(c=>lines.push(`- [${CASE_CATS[c.cat].name}] ${c.title}（${c.date}）：${c.desc}`)); }
-  else{ lines.push('本周期暂无新增案例沉淀。'); }
+  lines.push('二、管理沉淀');
+  if(caseList.length){ caseList.forEach(c=>lines.push(`- [${CASE_CATS[c.cat]?CASE_CATS[c.cat].name:c.cat}] ${c.title}（${c.date}）：${c.desc}`)); }
+  else{ lines.push('本周期暂无新增管理沉淀。'); }
   lines.push('');
   lines.push('三、概览');
-  lines.push(`本周期完成 ${doneIn.length} 项，推进中 ${doing.length} 项，待办跟进 ${todoRelevant.length} 项；沉淀案例 ${caseList.length} 条。`);
+  lines.push(`本周期完成 ${doneIn.length} 项，推进中 ${doing.length} 项，待办跟进 ${todoRelevant.length} 项；管理沉淀 ${caseList.length} 条。`);
   return lines.join('\n');
 }
 function genReport(kind){ reportKind=kind; reportText=buildReport(kind); route(); }
@@ -893,7 +893,7 @@ function viewReport(){
       <button class="btn" onclick="copyReport()">📋 复制全文</button>
     </div>
     <div class="card">
-      <div style="font-size:12px;color:var(--ink-3);margin-bottom:12px">口径：已完成事项按完成时间归入对应周期；推进中、待办为当前在途与需跟进事项；案例按记录日期归集。</div>
+      <div style="font-size:12px;color:var(--ink-3);margin-bottom:12px">口径：已完成事项按完成时间归入对应周期；推进中、待办为当前在途与需跟进事项；管理沉淀按记录日期归集。</div>
       <pre style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.85;color:var(--ink)">${esc(reportText)}</pre>
     </div>
     <div style="font-size:12px;color:var(--ink-3);margin-top:12px">说明：本工作台为本地静态页面，无法在后台定时推送；建议每周五 18:00 后打开本页，进入此视图核对数据后一键生成并复制本周简报。月度汇报可在月末按需点击生成。</div>
@@ -983,7 +983,7 @@ const NAV_GROUPS=[
   {title:'下辖板块', items:UNIT_GROUPS.flatMap(g=>g.units.map(u=>({v:'unit',param:u,icon:'▣',name:UNITS[u].name})))},
   {title:'协同与沉淀', items:[
     {v:'schedule',icon:'⏱',name:'时间维度计划'},
-    {v:'cases',icon:'✦',name:'案例与方法论沉淀'},
+    {v:'cases',icon:'✦',name:'管理沉淀'},
     {v:'report',icon:'✎',name:'周报与月度汇报'}
   ]}
 ];
