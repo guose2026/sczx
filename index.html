@@ -66,6 +66,8 @@
   .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
   .chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--ink-2)}
   .chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+  .chip .cnt{font-size:11px;color:var(--ink-3);margin-left:5px}
+  .chip.on .cnt{color:rgba(255,255,255,.85)}
   .empty{padding:30px;text-align:center;color:var(--ink-3);font-size:13px}
 
   /* ===== 总览统计卡 ===== */
@@ -605,21 +607,23 @@ function viewUnitDetail(uid){
   `;
 }
 
-/* ================= 视图：日程看板 ================= */
+/* ================= 视图：时间维度计划（周期按钮 + 表格） ================= */
+let schedulePeriod='today';
+function setSchedulePeriod(p){ schedulePeriod=p; route(); }
 function viewSchedule(){
-  const cols=Object.keys(PERIODS).map(p=>{
-    const items=tasks.filter(t=>t.period===p);
-    return `<div class="board-col">
-      <h4>${PERIODS[p].name} <span class="cnt">${items.length} 项</span></h4>
-      ${items.length?items.map(taskCard).join(''):'<div class="empty">空</div>'}
-    </div>`;
+  const periods=['today','week','month','quarter','long'];
+  const btns=periods.map(p=>{
+    const n=tasks.filter(t=>t.period===p).length;
+    return `<button class="chip ${schedulePeriod===p?'on':''}" onclick="setSchedulePeriod('${p}')">${PERIODS[p].name}<span class="cnt">${n}</span></button>`;
   }).join('');
+  const items=tasks.filter(t=>t.period===schedulePeriod);
   return `
     <div class="topbar">
-      <div><h2>时间维度计划</h2><div class="sub">今日 → 本周 → 本月 → 季度 → 长期，逐层对齐交付与梯队建设</div></div>
+      <div><h2>时间维度计划</h2><div class="sub">按周期逐层对齐交付、工艺与梯队建设</div></div>
       <button class="btn" onclick="openTaskModal()">+ 新增事项</button>
     </div>
-    <div class="grid board">${cols}</div>
+    <div class="toolbar">${btns}</div>
+    ${taskTable(items)}
   `;
 }
 
