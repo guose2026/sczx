@@ -139,7 +139,7 @@
 
   /* ===== 高级感数据表 ===== */
   .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .data-table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .data-table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
   .data-table thead th{
     text-align:left;font-size:11px;letter-spacing:1.2px;color:var(--ink-3);font-weight:600;
     padding:13px 18px;border-bottom:1px solid var(--line);background:#FBF8F7;white-space:nowrap
@@ -157,19 +157,29 @@
   .data-table tbody tr.row-overdue:hover{background:#F7DEDE}
   .t-row-done{opacity:.9}
   .t-row-done .t-title{text-decoration:line-through}
-  .t-title{font-weight:600;color:var(--ink);line-height:1.45}
-  .t-note{font-size:12px;color:var(--ink-2);margin-top:3px;max-width:440px;line-height:1.5}
+  .t-title{font-weight:600;color:var(--ink);line-height:1.45;white-space:normal;word-break:break-word}
+  .t-note{font-size:12px;color:var(--ink-2);margin-top:3px;max-width:100%;line-height:1.5}
+  .data-table .col-owner{width:124px}
+  .data-table .col-unit{width:96px}
+  .data-table .col-prio{width:84px}
+  .data-table .col-plan{width:108px}
+  .data-table .col-actual{width:96px}
+  .data-table .col-status{width:120px}
+  .data-table .col-ops{width:76px}
+  .t-done{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
   .t-owner{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);white-space:nowrap}
   .t-owner .dot{width:23px;height:23px;border-radius:50%;background:var(--red-bg);color:var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:0 0 23px}
   .t-unit{color:var(--ink-2);font-size:12px;white-space:nowrap}
   .t-prio{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
   .t-due{font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
-  .t-status{display:inline-flex;gap:4px}
-  .t-status button{font-size:11px;padding:3px 9px;border-radius:8px;color:var(--ink-3);border:1px solid var(--line);background:none}
-  .t-status button.on.todo{background:#F1EEEE;color:var(--ink-2);border-color:var(--line)}
-  .t-status button.on.doing{background:#EAF2FB;color:var(--doing);border-color:#CFE2F4}
-  .t-status button.on.done{background:#EAF5EF;color:var(--done);border-color:#CBE8D7}
-  .t-ops{display:flex;gap:4px;justify-content:flex-end}
+  .t-status-select{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-family:inherit;white-space:nowrap;cursor:pointer}
+  .t-status-select.st-doing{color:var(--doing);border-color:#CFE2F4;background:#EAF2FB}
+  .t-status-select.st-done{color:var(--done);border-color:#CBE8D7;background:#EAF5EF}
+  .t-status-select:focus{outline:none;border-color:var(--doing)}
+  .t-ops{display:flex;gap:6px;justify-content:flex-end}
+  .op-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;transition:all .15s;cursor:pointer}
+  .op-edit:hover{color:var(--doing);border-color:#CFE2F4;background:#EAF2FB}
+  .op-del:hover{color:var(--red);border-color:var(--red-line);background:var(--red-bg)}
   .table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
   .tf-count{font-size:12.5px;color:var(--ink-2)}
   .tf-count b{color:var(--ink)}
@@ -657,6 +667,7 @@ function setCaseFilter(k){ caseFilter=k; route(); }
 
 /* ================= 任务卡片 ================= */
 function fmtMDshort(iso){ if(!iso) return ''; const d=new Date(iso+'T00:00:00'); return `${d.getMonth()+1}/${d.getDate()}`; }
+function fmtDone(iso){ if(!iso) return ''; const d=new Date(iso); return `${d.getMonth()+1}/${d.getDate()}`; }
 function dueInfo(t){
   if(!t.dueDate) return {text:'节点待补', cls:'gray'};
   if(t.status==='done') return {text:'节点 '+fmtMDshort(t.dueDate), cls:'gray'};
@@ -744,10 +755,11 @@ function taskTable(items){
   const rows=filtered.map(t=>{
     const p=PRIORITY[t.priority];
     const due=dueInfo(t);
-    const statusBtns=Object.keys(STATUS).map(k=>
-      `<button class="${k} ${t.status===k?'on':''}" onclick="setStatus(${t.id},'${k}')">${STATUS[k].name}</button>`).join('');
+    const statusSel=Object.keys(STATUS).map(k=>
+      `<option value="${k}" ${t.status===k?'selected':''}>${STATUS[k].name}</option>`).join('');
     const ownerInitial=(t.owner||'?').trim().charAt(0);
     const overdue=due.cls==='red';
+    const doneText=(t.status==='done'&&t.doneAt)?fmtDone(t.doneAt):'';
     let rowCls;
     if(overdue) rowCls='row-overdue';
     else if(t.status==='done') rowCls='t-row-done row-done';
@@ -759,17 +771,22 @@ function taskTable(items){
       <td><span class="t-unit">${UNITS[t.unit]?UNITS[t.unit].name:'跨板块'}</span></td>
       <td><span class="t-prio ${p.cls}">${p.name}</span></td>
       <td><span class="t-due pill ${due.cls}">🗓 ${due.text}</span></td>
-      <td><span class="t-status">${statusBtns}</span></td>
-      <td><div class="t-ops"><button class="del" onclick="openTaskModal(${t.id})">编辑</button><button class="del" onclick="delTask(${t.id})">删除</button></div></td>
+      <td><span class="t-done">${doneText||'—'}</span></td>
+      <td><select class="t-status-select st-${t.status}" onchange="setStatus(${t.id},this.value)">${statusSel}</select></td>
+      <td><div class="t-ops"><button class="op-btn op-edit" onclick="openTaskModal(${t.id})">改</button><button class="op-btn op-del" onclick="delTask(${t.id})">删</button></div></td>
     </tr>`;
   }).join('');
   return `${toolbar}<div class="table-wrap"><table class="data-table">
+    <colgroup>
+      <col><col class="col-owner"><col class="col-unit"><col class="col-prio"><col class="col-plan"><col class="col-actual"><col class="col-status"><col class="col-ops">
+    </colgroup>
     <thead><tr>
       <th><div class="th-label">工作事项</div><input class="th-filter" placeholder="搜索事项…" value="${esc(tableFilter.kw)}" onchange="applyFilter('kw',this.value)"></th>
       <th><div class="th-label">负责人</div>${sel('owner',ownerOpts,tableFilter.owner)}</th>
       <th><div class="th-label">板块</div>${sel('unit',unitOpts,tableFilter.unit)}</th>
       <th><div class="th-label">优先级</div>${sel('priority',prioOpts,tableFilter.priority)}</th>
-      <th><div class="th-label">时间节点</div><div class="th-static">—</div></th>
+      <th><div class="th-label">计划完成时间</div><div class="th-static">—</div></th>
+      <th><div class="th-label">实际完成时间</div><div class="th-static">—</div></th>
       <th><div class="th-label">状态</div>${sel('status',statusOpts,tableFilter.status)}</th>
       <th style="text-align:right"><div class="th-label">操作</div></th>
     </tr></thead>
