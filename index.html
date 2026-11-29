@@ -473,6 +473,8 @@ let caseFilter = 'all';
 let ghToken=localStorage.getItem(GH_KEY)||'';
 let ghStatus=ghToken?'connecting':'off';
 let ghBusy={tasks:false,cases:false};
+let dirty={tasks:false,cases:false};
+let writeChain={tasks:Promise.resolve(),cases:Promise.resolve()};
 
 function load(key, def){
   try{ const raw=localStorage.getItem(key); if(raw) return JSON.parse(raw); }catch(e){}
@@ -482,9 +484,12 @@ function saveLocal(){
   localStorage.setItem(TKEY, JSON.stringify(tasks));
   localStorage.setItem(CKEY, JSON.stringify(cases));
 }
-function saveAll(){
+function saveAll(kind){
   saveLocal();
-  if(ghToken){ persistRemote('tasks'); persistRemote('cases'); }
+  if(ghToken){
+    if(kind){ dirty[kind]=true; persistRemote(kind); }
+    else { dirty.tasks=true; dirty.cases=true; persistRemote('tasks'); persistRemote('cases'); }
+  }
 }
 
 /* ================= GitHub 仓库同步 ================= */
@@ -492,7 +497,7 @@ function ghHeaders(){ return {Authorization:'token '+ghToken, 'User-Agent':'sczx
 function ghDecode(s){ return JSON.parse(decodeURIComponent(escape(atob(s)))); }
 
 async function ghGet(path){
-  const res=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BRANCH}`,{headers:ghHeaders()});
+  const res=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BRANCH}&_=${Date.now()}`,{headers:ghHeaders(),cache:'no-store'});
   if(res.status===404) return null;
   if(!res.ok) throw new Error('GET '+res.status);
   const j=await res.json();
@@ -513,31 +518,39 @@ function mergeById(local, remote){
   local.forEach(x=>map.set(x.id,x));
   return [...map.values()];
 }
-function mergePull(local, remote){
+function mergePull(local, remote, localWins){
   const map=new Map((local||[]).map(x=>[x.id,x]));
-  (remote||[]).forEach(x=>map.set(x.id,x));
+  (remote||[]).forEach(x=>{ if(!map.has(x.id)) map.set(x.id,x); else if(!localWins) map.set(x.id,x); });
   return [...map.values()];
 }
 async function persistRemote(kind){
   if(!ghToken) return;
-  const path=GH_FILE[kind]; const arr=kind==='tasks'?tasks:cases;
-  if(ghBusy[kind]) return;
+  const run=writeChain[kind].then(()=>doPersist(kind),()=>doPersist(kind));
+  writeChain[kind]=run.catch(()=>{});
+  return run;
+}
+async function doPersist(kind){
+  const path=GH_FILE[kind];
   ghBusy[kind]=true;
   try{
-    let sha=null, cur=null;
-    try{ cur=await ghGet(path); if(cur) sha=cur.sha; }catch(e){}
-    try{
-      await ghPutRaw(path, arr, sha, `data: update ${kind}`);
-    }catch(e){
-      const fresh=await ghGet(path).catch(()=>null);
-      const merged=mergeById(arr, fresh?fresh.data.list:[]);
-      await ghPutRaw(path, merged, fresh?fresh.sha:null, `data: update ${kind}`);
-      if(kind==='tasks') tasks=merged; else cases=merged;
-      saveLocal();
+    let lastErr=null;
+    for(let attempt=0; attempt<3; attempt++){
+      const arr=kind==='tasks'?tasks:cases;
+      let fresh=null, sha=null;
+      try{ fresh=await ghGet(path); if(fresh) sha=fresh.sha; }catch(e){}
+      try{
+        const merged=fresh?mergeById(arr, fresh.data.list):arr;
+        await ghPutRaw(path, merged, sha, `data: update ${kind}`);
+        if(kind==='tasks') tasks=merged; else cases=merged;
+        dirty[kind]=false; saveLocal(); ghStatus='ok';
+        return;
+      }catch(e){
+        lastErr=e;
+        await new Promise(r=>setTimeout(r, 300*(attempt+1)));
+      }
     }
-    ghStatus='ok';
-  }catch(e){
-    ghStatus='error'; console.warn('repo sync failed', kind, e);
+    ghStatus='error'; console.warn('repo sync failed', kind, lastErr);
+    throw lastErr;
   }finally{
     ghBusy[kind]=false; renderGhStatus();
   }
@@ -547,8 +560,8 @@ async function syncFromRepo(){
   ghStatus='connecting'; renderGhStatus();
   try{
     const [t,c]=await Promise.all([ghGet(GH_FILE.tasks).catch(()=>null), ghGet(GH_FILE.cases).catch(()=>null)]);
-    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list); normalizeTasks(); saveLocal(); }
-    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list); saveLocal(); }
+    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list,dirty.tasks); normalizeTasks(); saveLocal(); }
+    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list,dirty.cases); saveLocal(); }
     ghStatus='ok';
   }catch(e){ ghStatus='error'; console.warn('repo load failed', e); }
   renderGhStatus();
@@ -1122,10 +1135,10 @@ function setStatus(id,st){
   const t=tasks.find(x=>x.id===id); if(!t) return;
   t.status=st;
   t.doneAt = st==='done' ? new Date().toISOString() : null;
-  saveAll(); route();
+  saveAll('tasks'); route();
 }
-function delTask(id){ if(!confirm('确认删除该事项？'))return; tasks=tasks.filter(x=>x.id!==id); saveAll(); route(); toast('已删除'); }
-function delCase(id){ if(!confirm('确认删除该记录？'))return; cases=cases.filter(x=>x.id!==id); saveAll(); route(); toast('已删除'); }
+function delTask(id){ if(!confirm('确认删除该事项？'))return; tasks=tasks.filter(x=>x.id!==id); saveAll('tasks'); route(); toast('已删除'); }
+function delCase(id){ if(!confirm('确认删除该记录？'))return; cases=cases.filter(x=>x.id!==id); saveAll('cases'); route(); toast('已删除'); }
 
 function fillSelects(){
   const duty=document.getElementById('fDuty'), unit=document.getElementById('fUnit'),
@@ -1175,7 +1188,7 @@ function saveTask(){
   }else{
     const doneAt=status==='done'?(doneAtFromForm||new Date().toISOString()):null; tasks.push({id:uid(),createdAt:new Date().toISOString(),doneAt,...data});
   }
-  saveAll(); closeTaskModal(); route(); toast('已保存');
+  saveAll('tasks'); closeTaskModal(); route(); toast('已保存');
 }
 
 function openCaseModal(id){
@@ -1200,7 +1213,7 @@ function saveCase(){
   }else{
     cases.push({id:uid(),...data});
   }
-  saveAll(); closeCaseModal(); route(); toast('已保存');
+  saveAll('cases'); closeCaseModal(); route(); toast('已保存');
 }
 
 /* ================= 侧边导航渲染 ================= */
