@@ -262,6 +262,132 @@
     .case-grid{grid-template-columns:1fr}
     .main{padding:18px 16px 50px}
   }
+#capRoot{--red:#409eff;--red-2:#79bbff;--red-bg:#ecf5ff;--red-line:#c6e2ff;--bg:#f2f3f5;--card:#fff;--ink:#303133;--ink-2:#606266;--ink-3:#909399;--line:#ebeef5;--doing:#409eff;--done:#13deb9;--warn:#ffae1f;--radius:12px;--shadow:0 1px 4px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--muted:#606266;--faint:#909399;--grid:#ebeef5;--DATA:#409eff;--DATA2:#79bbff;--HERO:#409eff;--FAINT:#c6e2ff;--gold:#ffae1f;--over:#f56c6c;--ok:#13deb9}
+#capRoot .wrap{max-width:1360px;margin:0 auto}
+#capRoot .head{padding:0 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+#capRoot .eyebrow{font-size:12px;color:var(--ink-3);letter-spacing:.5px}
+#capRoot h1{font-size:22px;line-height:1.4;margin:8px 0 6px;font-weight:700;color:var(--ink)}
+#capRoot .hairline{width:48px;height:3px;background:var(--red);border-radius:2px;margin:12px 0}
+#capRoot .stats{display:flex;gap:14px;justify-content:flex-start;flex-wrap:wrap;margin:12px 0 8px;font-size:13px;color:var(--ink-2)}
+#capRoot .stats b{font-size:18px;font-weight:700;color:var(--ink)}
+#capRoot .stats i{font-style:normal;color:var(--line)}
+#capRoot .note{font-size:12px;color:var(--ink-2);max-width:1000px;line-height:1.7}
+#capRoot h2{font-size:15px;font-weight:700;margin:26px 0 12px;padding-left:0;border:none;display:flex;align-items:center;gap:8px}
+#capRoot h2::before{content:'';width:4px;height:15px;background:var(--red);border-radius:2px;flex:none}
+#capRoot .sub{font-size:12.5px;color:var(--ink-2);margin:0 0 14px;padding-left:0}
+#capRoot .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+#capRoot .card h2{border:none;padding:0;margin:0 0 4px;font-size:14px}
+#capRoot .card h2::before{display:none}
+#capRoot .scope{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin:16px 0 4px}
+#capRoot .scope button,#capRoot .chip{font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+#capRoot .scope button:hover,#capRoot .chip:hover{background:#f5f7fa;border-color:var(--red-line);color:var(--red)}
+#capRoot .scope button.on,#capRoot .chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+#capRoot .btn{border:1px solid var(--red-line);background:var(--card);color:var(--red);font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;transition:.15s;font-family:inherit}
+#capRoot .btn:hover{background:var(--red-bg)}
+#capRoot .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+#capRoot .btn.pri:hover{background:#337ecc}
+#capRoot .btn.ghost{border-color:var(--line);color:var(--ink-2)}
+#capRoot .btn.ghost:hover{background:#f5f7fa;color:var(--red)}
+#capRoot .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+#capRoot .progress{margin-left:auto;font-size:12px;color:var(--ink-2);font-weight:600}
+#capRoot .progress b{color:var(--red);font-weight:700}
+#capRoot .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:18px 0 6px}
+#capRoot .kpi{border:1px solid var(--line);border-radius:var(--radius);padding:15px 12px;text-align:center;background:var(--card);box-shadow:var(--shadow)}
+#capRoot .kpi .t{font-size:12px;color:var(--ink-3)}
+#capRoot .kpi .v{font-size:24px;font-weight:700;color:var(--ink);margin:5px 0 2px;line-height:1.15}
+#capRoot .kpi .u{font-size:10.5px;color:var(--ink-3)}
+#capRoot .kpi.filled .v{color:var(--done)}
+#capRoot .kpi.hot .v{color:var(--over)}
+#capRoot .kpi.design .v{color:var(--red)}
+#capRoot .kpi2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+#capRoot .loadcard{border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;display:flex;align-items:center;gap:18px;background:var(--card);box-shadow:var(--shadow)}
+#capRoot .loadcard .lab{flex:0 0 158px}
+#capRoot .loadcard .lab .t{font-size:12px;font-weight:700;color:var(--ink)}
+#capRoot .loadcard .lab .d{font-size:10.5px;color:var(--ink-3);margin-top:2px}
+#capRoot .loadcard .track{flex:1;height:10px;background:#f0f2f5;border-radius:5px;overflow:hidden;position:relative}
+#capRoot .loadcard .fill{height:100%;border-radius:5px;transition:width .4s cubic-bezier(.2,.9,.3,1);width:0;background:linear-gradient(90deg,#79bbff,#409eff)}
+#capRoot .loadcard .pct{flex:0 0 74px;text-align:right;font-size:18px;font-weight:700}
+#capRoot .iron{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+#capRoot .iron div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:11.5px;line-height:1.6;background:#fafbfc}
+#capRoot .iron div b{display:block;font-size:12px;color:var(--red);margin-bottom:3px}
+#capRoot .tblwrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+#capRoot table{width:100%;border-collapse:collapse;font-size:12px;min-width:1180px;table-layout:auto}
+#capRoot th,#capRoot td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+#capRoot th{background:#f5f7fa;color:var(--ink-3);font-weight:600;font-size:11px;letter-spacing:.6px;position:sticky;top:0;z-index:2}
+#capRoot td.l{text-align:left}
+#capRoot td.nm{text-align:left;font-weight:600}
+#capRoot tbody tr{transition:background .15s}
+#capRoot tbody tr:hover td{background:#f5f7fa}
+#capRoot tr.cat-row td{background:var(--red-bg)!important;font-weight:700;color:var(--red);text-align:left;font-size:11.5px}
+#capRoot tr.sub-row td{background:#d9ecff!important;font-weight:700;color:var(--red)}
+#capRoot input.qty{width:72px;padding:6px 7px;border:1px solid var(--red-line);border-radius:6px;text-align:center;font-size:12.5px;font-weight:600;color:var(--red);font-family:inherit;background:#fff;transition:.15s}
+#capRoot input.qty:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 2px var(--red-bg)}
+#capRoot input.qty.na{border-color:var(--line);background:#f5f7fa;color:var(--ink-3)}
+#capRoot .rate{font-weight:700}
+#capRoot .rate.over{color:var(--over)}
+#capRoot .rate.good{color:var(--done)}
+#capRoot .idle{font-weight:700;color:var(--red)}
+#capRoot .na{color:var(--ink-3)}
+#capRoot .lv{display:inline-block;font-size:10px;padding:1px 7px;border-radius:999px;font-weight:600;white-space:nowrap;margin-left:4px;vertical-align:middle}
+#capRoot .lv-over{background:#fef0f0;color:#f56c6c}
+#capRoot .lv-full{background:#fdf6ec;color:#e6a23c}
+#capRoot .lv-mid{background:var(--red-bg);color:var(--red)}
+#capRoot .lv-low{background:#f4f4f5;color:#909399}
+#capRoot .recvcell{color:var(--red);font-weight:700}
+#capRoot .tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:999px;font-weight:600;margin:1px 2px}
+#capRoot .st-prod{background:#e8f8f3;color:#13deb9}
+#capRoot .st-sat{background:#fdf6ec;color:#e6a23c}
+#capRoot .st-sat0{background:#fef0f0;color:#f56c6c}
+#capRoot .st-center{background:var(--red-bg);color:var(--red)}
+#capRoot .t-cd{background:var(--red-bg);color:var(--red)}
+#capRoot .t-cq{background:#fef0f0;color:#f56c6c}
+#capRoot .t-self{background:#e8f8f3;color:#13deb9}
+#capRoot .t-out{background:#fdf6ec;color:#e6a23c}
+#capRoot .t-center{background:var(--red-bg);color:var(--red)}
+#capRoot .t-mult{background:#f4ecff;color:#8b5cf6}
+#capRoot .t-recv{background:#fef0f0;color:#f56c6c}
+#capRoot .t-idle{background:#fdf6ec;color:#e6a23c}
+#capRoot .nat-idle{color:#e6a23c;font-weight:700}
+#capRoot .nat-cq{color:#f56c6c;font-weight:700}
+#capRoot .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#capRoot .wide{grid-column:1/-1}
+#capRoot svg{display:block;width:100%;height:auto}
+#capRoot .legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:11px;color:var(--ink-2);margin-top:7px}
+#capRoot .legend span{display:inline-flex;align-items:center;gap:5px}
+#capRoot .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+#capRoot .sq{width:12px;height:8px;border-radius:2px;display:inline-block}
+#capRoot details{border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;background:var(--card);box-shadow:var(--shadow)}
+#capRoot summary{cursor:pointer;padding:13px 18px;font-weight:700;font-size:13px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+#capRoot summary::-webkit-details-marker{display:none}
+#capRoot summary::before{content:'▸';font-size:15px;transition:.2s;color:var(--red)}
+#capRoot details[open] summary::before{transform:rotate(90deg)}
+#capRoot .sum-note{font-weight:400;color:var(--ink-3);font-size:11px;margin-left:auto}
+#capRoot .dbody{padding:0 16px 16px}
+#capRoot .skill{font-weight:700;font-size:10px;padding:1px 6px;border-radius:4px}
+#capRoot .s-熟练{background:#fef0f0;color:#f56c6c}
+#capRoot .s-一般{background:#fdf6ec;color:#e6a23c}
+#capRoot .s-初学者{background:#e8f8f3;color:#13deb9}
+#capRoot .s-未学{background:#f4f4f5;color:#909399}
+#capRoot .s-协助{background:var(--red-bg);color:var(--red)}
+#capRoot .satfold{margin:14px 0}
+#capRoot .satfold>summary{font-size:12.5px;padding:11px 16px;background:#fafbfc;border-radius:10px}
+#capRoot .src{font-size:10.5px;color:var(--ink-3);text-align:right;margin-top:8px}
+#capRoot .foot{text-align:center;color:var(--ink-3);font-size:11px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+#capRoot .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+#capRoot .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#capRoot .pop{animation:capPop .5s cubic-bezier(.2,.9,.3,1.2) both}
+#capRoot .fade{animation:capFade .6s ease both}
+@keyframes capPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes capFade{from{opacity:.7;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:1180px){#capRoot .kpis{grid-template-columns:repeat(3,1fr)}#capRoot .iron{grid-template-columns:1fr 1fr}#capRoot .grid2{grid-template-columns:1fr}}
+@media(max-width:560px){#capRoot .kpis{grid-template-columns:repeat(2,1fr)}#capRoot .loadcard{flex-wrap:wrap}#capRoot .loadcard .lab{flex:0 0 100%}#capRoot .loadcard .pct{flex:0 0 60px}#capRoot .iron{grid-template-columns:1fr}#capRoot h1{font-size:18px}#capRoot .stats{font-size:12px;gap:10px}#capRoot .stats b{font-size:16px}}
+
+  /* ===== 产能看板 / 二级目录 ===== */
+  .nav-arrow{margin-left:auto;font-size:10px;color:var(--ink-3);flex:none}
+  .nav-sub{display:flex;flex-direction:column;padding-left:22px;margin:2px 0}
+  .nav-sub a{padding:7px 12px;font-size:13px;border-radius:10px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+  .nav-sub a .sub-dot{width:5px;height:5px;border-radius:50%;background:var(--ink-3);flex:none}
+  .nav-sub a.active .sub-dot{background:var(--red)}
 </style>
 </head>
 <body>
@@ -642,6 +768,9 @@ function prioStack(items){
   </div>`;
 }
 
+const CAP_VIEW="<div class=\"head fade\">\n<div class=\"eyebrow\">生产中心 · 产能盘点 · 数据基准 2026-11-29 · 概念厘清版</div>\n<h1>全公司产能负荷看板 · 设备 / 标准 / 实际产能<br>填入门店收件量，自动归集实际产能并实时测算负荷等级</h1>\n<div class=\"hairline\"></div>\n<div class=\"stats\">\n<span>生产单元 <b>30</b></span><i>·</i><span>设备产能 <b>10,346</b></span><i>·</i><span>标准产能 <b>4,840</b></span><i>·</i><span>收件门店 <b>78</b></span><i>·</i><span>卫星店 <b>59</b></span><i>·</i><span>生产门店 <b>19</b></span><i>·</i><span>承接单元 <b>3</b>（不收件）</span>\n</div>\n<div class=\"note\">核心参数：实际产能负荷 = 实际产能 ÷ 标准产能，剩余产能 = 标准产能 − 实际产能；应急参考：设备产能负荷 = 实际产能 ÷ 设备产能（增员可把设备产能转化为标准产能）。实际产能 = 本店收件 + 承接外店 + 卫星店归集。洗护中心 / 重庆超级店不对外收件、只承接生产，实际产能全部由归集生成。成都与重庆分开测算。</div>\n</div>\n\n<div class=\"scope\" id=\"scope\">\n<button class=\"on\" data-s=\"all\" onclick=\"CAP.setScope('all')\">全公司</button>\n<button data-s=\"成都\" onclick=\"CAP.setScope('成都')\">成都区域</button>\n<button data-s=\"重庆\" onclick=\"CAP.setScope('重庆')\">重庆区域</button>\n</div>\n\n<div class=\"kpis\" id=\"kpis\"></div>\n<div class=\"kpi2\">\n<div class=\"loadcard\"><div class=\"lab\"><div class=\"t\">实际产能负荷 <span class=\"lv lv-low\" id=\"gradeA\">—</span></div><div class=\"d\">实际产能÷标准产能·核心</div></div><div class=\"track\"><div class=\"fill\" id=\"barA\"></div></div><div class=\"pct\" id=\"pctA\">—</div></div>\n<div class=\"loadcard\"><div class=\"lab\"><div class=\"t\">设备产能负荷</div><div class=\"d\">实际产能÷设备产能·应急</div></div><div class=\"track\"><div class=\"fill\" id=\"barD\"></div></div><div class=\"pct\" id=\"pctD\">—</div></div>\n</div>\n\n<h2 id=\"s1\">一、概念厘清 + 四类生产单元 + 分区铁律</h2>\n<div class=\"iron\">\n<div><b>⓪ 三个产能概念</b>设备产能=设备理论上限（与人员无关）；标准产能=人员标准产出（人数×标准）；实际产能=由收件转化出的真实生产量。三者不可混用。</div>\n<div><b>① 生产门店·自收自产</b>本店收件、本店生产自己的衣物（有生产人员）。当前 19 家；若有其他门店的收件归属到本店（自动归集），即成为②。</div>\n<div><b>② 生产门店·自收+承接</b>本店收件 + 其他门店归属过来的收件，都在本店生产。判定：有生产人员 且 外店归集量&gt;0（全自动，无需填报）。</div>\n<div><b>③ 卫星店·收件外产</b>本店收件，但放到其他门店或洗护中心生产；有设备、无生产人员，共 8 家。标准产能留空，本店生产不计入。</div>\n<div><b>④ 承接单元·不收件只生产</b>本店不对外收件、不参与门店填报，只承接他店/卫星店送来的衣物生产：洗护中心（标洗、奢洗）+ 重庆超级店，共 3 个。实际产能 100% 由归集生成。</div>\n<div><b>⑤ 地理分区</b>成都、重庆两块必须分开。重庆超级店仅服务重庆区域，不与成都混算；实际有人但未填，归④「待补人员」。</div>\n<div><b>⑥ 核心关注参数</b>实际产能负荷=实际产能÷标准产能（真正有意义）；剩余产能=标准产能−实际产能；设备产能负荷=实际产能÷设备产能（应急参考：增员可把设备产能转化为标准产能，提升可调度产能上限）。</div>\n<div><b>⑦ 收件归集链</b>78 家对外收件门店（卫星店 59、生产门店 19）填本店收件量 → 按「生产归属」自动归集到承接单元 / 生产门店的实际产能；洗护中心、重庆超级店作为承接单元不填报、不收件。全公司收件量 = 78 家之和。</div>\n</div>\n<div><b>⑧ 负荷情况分级</b>按「实际产能÷标准产能」从大到小：超负荷≥120% ｜ 满负荷95%～120% ｜ 中负荷70%～95% ｜ 低负荷低于70%。无标准产能 / 未填报单列。</div>\n\n<h2 id=\"s2\">二、生产单元产能与负荷 · 两大类（生产门店 + 洗护中心）</h2>\n<div class=\"sub\">看板聚焦产能负荷，主表只展示<b>生产相关两大类单元</b>：<b>洗护中心 / 承接单元</b>（成都洗护中心标洗+奢洗、重庆超级店）与<b>生产门店</b>（①自收自产 / ②自收+承接）。所有单元实际产能由 78 家收件门店按「收件归属单元」自动归集，<b>无需手填承接量</b>，承接单元自身也不填报收件。卫星店为非生产单元（只收件外发、无标准产能/负荷），已默认折叠于表后。</div>\n<div class=\"toolbar\">\n<button class=\"btn pri\" onclick=\"CAP.exportCSV()\">导出 Excel(CSV)</button>\n<button class=\"btn\" onclick=\"CAP.loadDemo()\">填入示例数据</button>\n<button class=\"btn ghost\" onclick=\"CAP.clearAll()\">清空填报</button>\n<div class=\"progress\">填报进度 <b id=\"pg\">0 / 21</b></div>\n</div>\n<div class=\"tblwrap\"><table id=\"mainTable\">\n<thead><tr><th>生产单元</th><th>地理<br>分区</th><th>单元类型</th><th>单元性质</th><th>设备产能</th><th>标准产能</th><th>产能冗余<br>(设备−标准)</th><th>本店收件量<br>(自动)</th><th>实际产能<br>(收件转化·含归集)</th><th>剩余产能<br>(标准−实际)</th><th>实际产能负荷<br>(实际÷标准)</th><th>设备产能负荷<br>(实际÷设备)</th><th>负荷情况</th></tr></thead>\n<tbody id=\"tbody\"></tbody><tfoot id=\"tfoot\"></tfoot>\n</table></div>\n\n<details class=\"satfold\" id=\"satFold\">\n<summary><b>卫星店（8 家 · 非生产单元，只收件外发，无标准产能/负荷）</b><span class=\"sum-note\">默认折叠 · 点击展开查看</span></summary>\n<div class=\"tblwrap\"><table id=\"satTable\">\n<thead><tr><th>生产单元</th><th>地理<br>分区</th><th>单元类型</th><th>单元性质</th><th>设备产能</th><th>标准产能</th><th>产能冗余<br>(设备−标准)</th><th>本店收件量<br>(自动)</th><th>实际产能<br>(收件转化·含归集)</th><th>剩余产能<br>(标准−实际)</th><th>实际产能负荷<br>(实际÷标准)</th><th>设备产能负荷<br>(实际÷设备)</th><th>负荷情况</th></tr></thead>\n<tbody id=\"satbody\"></tbody>\n</table></div>\n</details>\n\n<h2 id=\"s3\">三、收件门店填报（78 家 · 归集到生产单元）</h2>\n<div class=\"sub\">只有<b>对外收件的门店</b>需要填报：<b>生产门店</b>（19 家）收件本店生产；<b>卫星店</b>（59 家，含 8 家有设备）只收件、按「生产归属」自动归集到承接单元。<b>洗护中心 / 重庆超级店是承接单元，不对外收件、只承接门店生产，故不在此填报</b>，其实际产能完全由归集生成。修改后上方生产负荷与图表即时更新。</div>\n<div class=\"toolbar\">\n<button class=\"btn pri\" onclick=\"CAP.exportCSV()\">导出 Excel(CSV)</button>\n<button class=\"btn\" onclick=\"CAP.loadDemo()\">填入示例数据</button>\n<button class=\"btn ghost\" onclick=\"CAP.clearAll()\">清空填报</button>\n<div class=\"progress\">门店填报 <b id=\"spg\">0 / 78</b></div>\n</div>\n<div class=\"scope\" id=\"storeScope\">\n<button class=\"on\" data-t=\"all\" onclick=\"CAP.setStoreType('all')\">全部 78</button>\n<button data-t=\"生产门店\" onclick=\"CAP.setStoreType('生产门店')\">生产门店 19</button>\n<button data-t=\"卫星店\" onclick=\"CAP.setStoreType('卫星店')\">卫星店 59</button>\n</div>\n<div class=\"tblwrap\"><table id=\"storeTable\">\n<thead><tr><th>序号</th><th>门店名称</th><th>门店类型</th><th>生产设备</th><th>生产归属</th><th>收件归属单元</th><th>实际日收件量<br>✎填报</th><th>纳入产能表</th></tr></thead>\n<tbody id=\"stbody\"></tbody><tfoot id=\"stfoot\"></tfoot>\n</table></div>\n\n<h2 id=\"s4\">四、标准产能与实际产能负荷可视化</h2>\n<div class=\"sub\">随填报实时重绘；聚焦标准产能与实际产能负荷，成都 / 重庆分区分列不混算。</div>\n<div class=\"grid2\">\n<div class=\"card\"><h2 style=\"font-size:15px;margin:0 0 4px;border:none;padding:0\">成都 / 重庆 标准产能与实际产能对比</h2>\n<div class=\"sub\" style=\"padding:0;margin-bottom:8px\">浅蓝 = 标准产能（人数 × 产能标准），深蓝 = 实际产能（按归属归集）；重庆超级店人员未填，标准产能留空</div>\n<svg id=\"c1\" viewBox=\"0 0 600 360\" preserveAspectRatio=\"xMidYMid meet\"></svg></div>\n<div class=\"card\"><h2 style=\"font-size:15px;margin:0 0 4px;border:none;padding:0\">实际产能负荷分级分布</h2>\n<div class=\"sub\" style=\"padding:0;margin-bottom:8px\">实际产能负荷 = 实际产能 ÷ 标准产能；按超 / 满 / 中 / 低负荷分组统计单元数</div>\n<svg id=\"c2\" viewBox=\"0 0 600 360\" preserveAspectRatio=\"xMidYMid meet\"></svg><div class=\"legend\" id=\"leg2\"></div></div>\n<div class=\"card wide\"><h2 style=\"font-size:15px;margin:0 0 4px;border:none;padding:0\">各单元实际产能负荷排行（已填报）</h2>\n<div class=\"sub\" style=\"padding:0;margin-bottom:8px\">每根横条代表一个单元的实际产能负荷：实际产能（全部门店按归属自动归集） ÷ 本单元标准产能；条越长负荷越高</div>\n<svg id=\"c3\" viewBox=\"0 0 1200 380\" preserveAspectRatio=\"xMidYMid meet\"></svg></div>\n</div>\n\n<h2 id=\"s5\">五、底层明细（只读核对）</h2>\n<div class=\"sub\">设备保留品牌与全部参数，人员保留四岗技能水平；与产能盘点表完全一致。</div>\n<details><summary>设备明细（品牌 + 参数）<span class=\"sum-note\" id=\"eqn\"></span></summary>\n<div class=\"dbody\"><div class=\"tblwrap\"><table><thead><tr><th>生产单元</th><th>品牌</th><th>设备名称</th><th>额定容量(kg)</th><th>台数</th><th>装载率</th><th>单缸件数</th><th>设备日产能</th><th>类型</th></tr></thead><tbody id=\"eqb\"></tbody></table></div></div></details>\n<details><summary>人员明细（岗位技能 + 产能人数）<span class=\"sum-note\" id=\"pen\"></span></summary>\n<div class=\"dbody\"><div class=\"tblwrap\"><table><thead><tr><th>生产单元</th><th>姓名</th><th>干洗</th><th>水洗</th><th>熨烫</th><th>质检</th><th>产能人数</th><th>标准产能</th></tr></thead><tbody id=\"peb\"></tbody></table></div></div></details>\n\n<div class=\"src\">PORCELAIN · 产能盘点 概念厘清版 · 2026-11-29 数据基准</div>\n<div class=\"foot\">数据来源：《公司产能盘点表-完整版-11.29》概念厘清版 · 填报数据仅保存在本机浏览器，不上传 · 单文件离线可开</div>\n<div class=\"toast\" id=\"capToast\"></div>\n";
+function viewCapacity(){ return `<div id="capRoot"><div class="wrap">${CAP_VIEW}</div></div>`; }
+
 /* ================= 路由 ================= */
 function parseHash(){
   const h=location.hash.replace('#/','')||'dashboard';
@@ -655,6 +784,7 @@ function route(){
     a.classList.toggle('active',on);
   });
   render(v,param);
+  if(v==='capacity'&&window.CAP) CAP.mount();
 }
 function render(v,param){
   const main=document.getElementById('main');
@@ -663,6 +793,7 @@ function render(v,param){
   else if(v==='unit') main.innerHTML=viewUnitDetail(param);
   else if(v==='schedule') main.innerHTML=viewSchedule();
   else if(v==='cases') main.innerHTML=viewCases();
+  else if(v==='capacity') main.innerHTML=viewCapacity();
   else if(v==='report') main.innerHTML=viewReport();
   else main.innerHTML=viewDashboard();
 }
@@ -1248,7 +1379,13 @@ function navIcon(it){
 }
 const NAV_GROUPS=[
   {title:'概览', items:[{v:'dashboard',icon:'▦',name:'总览驾驶舱'}]},
-  {title:'五项职责', items:Object.keys(DUTIES).map(k=>({v:'duty',param:k,icon:DUTIES[k].no,name:DUTIES[k].name}))},
+  {title:'五项职责', items:[
+    {v:'duty',param:'delivery',icon:DUTIES.delivery.no,name:'生产交付',children:[
+      {v:'duty',param:'delivery',name:'工作事项'},
+      {v:'capacity',name:'产能看板'}
+    ]},
+    ...['tech','empower','talent','mgmt'].map(k=>({v:'duty',param:k,icon:DUTIES[k].no,name:DUTIES[k].name}))
+  ]},
   {title:'下辖板块', items:UNIT_GROUPS.flatMap(g=>g.units.map(u=>({v:'unit',param:u,icon:'▣',name:UNITS[u].name})))},
   {title:'协同与沉淀', items:[
     {v:'schedule',icon:'⏱',name:'时间维度计划'},
@@ -1262,7 +1399,12 @@ function renderNav(){
     <div class="nav-group-title">${g.title}</div>
     ${g.items.map(it=>{
       const href=it.param?`#/${it.v}/${it.param}`:`#/${it.v}`;
-      return `<a href="${href}" data-v="${it.v}" data-param="${it.param||''}">${navIcon(it)}${it.name}</a>`;
+      const head=`<a href="${href}" data-v="${it.v}" data-param="${it.param||''}">${navIcon(it)}${it.name}${it.children?'<span class="nav-arrow">▾</span>':''}</a>`;
+      if(!it.children) return head;
+      return head+`<div class="nav-sub">${it.children.map(c=>{
+        const chref=c.param?`#/${c.v}/${c.param}`:`#/${c.v}`;
+        return `<a href="${chref}" data-v="${c.v}" data-param="${c.param||''}"><span class="sub-dot"></span>${c.name}</a>`;
+      }).join('')}</div>`;
     }).join('')}
   `).join('');
 }
@@ -1280,5 +1422,254 @@ reportText=buildReport('week');
 if(!location.hash) location.hash='#/dashboard';
 route();
 syncFromRepo().then(()=>route());</script>
+<script>
+/* ===== 产能看板模块（隔离自包含，数据基准 2026-11-29） ===== */
+window.CAP=(function(){
+const DATA={"units": [{"name": "第七分店", "dept": "第七分店", "cat": "门店", "equipCap": 294.0, "ppl": 5.0, "names": "肖明、方邦芝、余元琼、赵雪梅、罗素碧", "std": 60.0, "stdCap": 300.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "第七分店", "satCount": 2.0, "satNames": "润富国际店、九号公馆店"}, {"name": "新希望路店", "dept": "新希望路店", "cat": "门店", "equipCap": 231.0, "ppl": 4.0, "names": "杨晓燕、史德勇、罗桂兰、唐成林", "std": 60.0, "stdCap": 240.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "新希望路店", "satCount": 2.0, "satNames": "盛和路店、东苑店"}, {"name": "高攀路店", "dept": "高攀路店", "cat": "门店", "equipCap": 231.0, "ppl": 4.0, "names": "杨强碧、刘斗芬、胡相云、张佳菊", "std": 60.0, "stdCap": 240.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "高攀路店", "satCount": 1.0, "satNames": "东湖店"}, {"name": "晶蓝半岛店", "dept": "晶蓝半岛店", "cat": "门店", "equipCap": 231.0, "ppl": 4.0, "names": "姜桃兰、田云秀、朱林合、王霖", "std": 60.0, "stdCap": 240.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "晶蓝半岛店", "satCount": 3.0, "satNames": "牡丹街店、塔子山店、世茂52店"}, {"name": "杉板桥店", "dept": "杉板桥店", "cat": "门店", "equipCap": 294.0, "ppl": 4.0, "names": "徐秀蓉、陈建国、王久涛、杨华森", "std": 60.0, "stdCap": 240.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "杉板桥店", "satCount": 2.0, "satNames": "三千城店、二十四城店"}, {"name": "城南店", "dept": "城南店", "cat": "门店", "equipCap": 259.0, "ppl": 4.0, "names": "邱江、卢昌飞、卿小梅、吴丹丹", "std": 60.0, "stdCap": 240.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "城南店", "satCount": null, "satNames": null}, {"name": "麓镇店", "dept": "麓镇店", "cat": "门店", "equipCap": 322.0, "ppl": 4.0, "names": "成蓉、江新鹏、谢应莲、熊刚均", "std": 60.0, "stdCap": 240.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "麓镇店", "satCount": 4.0, "satNames": "麓山大道店、雅居乐店、中海天府里店、天府大悦城店"}, {"name": "1678麓湖店", "dept": "1678麓湖店", "cat": "门店", "equipCap": 483.0, "ppl": 4.0, "names": "王敏、赵波、李川、李雪", "std": 60.0, "stdCap": 240.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "1678麓湖店", "satCount": 6.0, "satNames": "1678湖滨城店、1678浔岭店、1678五彩林堤店、1678in99店、1678沄洲店、1678汀院店"}, {"name": "西派城店", "dept": "西派城店", "cat": "门店", "equipCap": 217.0, "ppl": 3.0, "names": "王芹勇、卢玮、李恩柱", "std": 60.0, "stdCap": 180.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "西派城店", "satCount": 1.0, "satNames": "中海锦城店"}, {"name": "鹭岛店", "dept": "鹭岛店", "cat": "门店", "equipCap": 231.0, "ppl": 3.0, "names": "李雪琼、彭春琼、宋兵", "std": 60.0, "stdCap": 180.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "鹭岛店", "satCount": null, "satNames": null}, {"name": "攀成钢店", "dept": "攀成钢店", "cat": "门店", "equipCap": 294.0, "ppl": 3.0, "names": "张甾平、罗直霞、张炼、周丽娟", "std": 60.0, "stdCap": 180.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "攀成钢店", "satCount": 2.0, "satNames": "华宇广场店、皇经楼店"}, {"name": "天府一街店", "dept": "天府一街店", "cat": "门店", "equipCap": 350.0, "ppl": 3.0, "names": "朱贤琼、邓奇、何飞宏", "std": 60.0, "stdCap": 180.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "天府一街店", "satCount": 1.0, "satNames": "地铁大厦店"}, {"name": "天府二街店", "dept": "天府二街店", "cat": "门店", "equipCap": 231.0, "ppl": 3.0, "names": "曹礼萍、张绍云、段夕茂", "std": 60.0, "stdCap": 180.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "天府二街店", "satCount": 4.0, "satNames": "世豪店、天府三街店、建发鹭洲店、天府四街店"}, {"name": "天府五街店", "dept": "天府五街店", "cat": "门店", "equipCap": 231.0, "ppl": 3.0, "names": "朱倪、李晓鸿、周坤江（店长）", "std": 60.0, "stdCap": 180.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "天府五街店", "satCount": 1.0, "satNames": "熙悦府店"}, {"name": "大源店", "dept": "大源店", "cat": "门店", "equipCap": 231.0, "ppl": 3.0, "names": "袁大友、张平、熊平", "std": 60.0, "stdCap": 180.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "大源店", "satCount": 2.0, "satNames": "香月湖店、雍湖湾店"}, {"name": "金沙店", "dept": "金沙店", "cat": "门店", "equipCap": 231.0, "ppl": 2.5, "names": "徐波、赵英、邹开", "std": 60.0, "stdCap": 150.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "金沙店", "satCount": null, "satNames": null}, {"name": "浣花溪店", "dept": "浣花溪店", "cat": "门店", "equipCap": 231.0, "ppl": 2.5, "names": "卿三碧、王元利、李家豪", "std": 60.0, "stdCap": 150.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "浣花溪店", "satCount": null, "satNames": null}, {"name": "世纪城店", "dept": "世纪城店", "cat": "门店", "equipCap": 350.0, "ppl": 2.5, "names": "曾宝君、张禄美、王娟", "std": 60.0, "stdCap": 150.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "世纪城店", "satCount": null, "satNames": null}, {"name": "怡心湖中心店", "dept": "怡心胡店", "cat": "门店", "equipCap": 322.0, "ppl": 2.5, "names": "全洪平、左雪蓉、王晓梅", "std": 60.0, "stdCap": 150.0, "note": "本店收件本店生产；若同时承接他店件，填入O列后即成为②生产门店·自收+承接", "region": "成都", "type": "①生产门店·自收自产", "nature": "生产单元", "key": "怡心湖中心店", "satCount": 5.0, "satNames": "西派国樾店、天府未来城店、秦皇寺店、麓湖天荟店、广汇店"}, {"name": "紫荆店", "dept": "紫荆店", "cat": "门店", "equipCap": 217.0, "ppl": null, "names": null, "std": 60.0, "stdCap": null, "note": "无人员名单，标准产能留空 本店收件放到其他门店/洗护中心生产，本店标准产能留空", "region": "成都", "type": "③卫星店·收件外产", "nature": "卫星店(有设备无生产人员)", "key": "紫荆店", "satCount": null, "satNames": null}, {"name": "丽都店", "dept": "丽都店", "cat": "门店", "equipCap": 217.0, "ppl": null, "names": null, "std": 60.0, "stdCap": null, "note": "无人员名单，标准产能留空 本店收件放到其他门店/洗护中心生产，本店标准产能留空", "region": "成都", "type": "③卫星店·收件外产", "nature": "卫星店(有设备无生产人员)", "key": "丽都店", "satCount": null, "satNames": null}, {"name": "盛和路店", "dept": "盛和路店", "cat": "门店", "equipCap": 231.0, "ppl": null, "names": null, "std": 60.0, "stdCap": null, "note": "无人员名单，标准产能留空 本店收件放到其他门店/洗护中心生产，本店标准产能留空", "region": "成都", "type": "③卫星店·收件外产", "nature": "卫星店(有设备无生产人员)", "key": "盛和路店", "satCount": null, "satNames": null}, {"name": "东湖店", "dept": "东湖店", "cat": "门店", "equipCap": 231.0, "ppl": null, "names": null, "std": 60.0, "stdCap": null, "note": "无人员名单，标准产能留空 本店收件放到其他门店/洗护中心生产，本店标准产能留空", "region": "成都", "type": "③卫星店·收件外产", "nature": "卫星店(有设备无生产人员)", "key": "东湖店", "satCount": null, "satNames": null}, {"name": "二十四城店", "dept": "二十四城店", "cat": "门店", "equipCap": 231.0, "ppl": null, "names": null, "std": 60.0, "stdCap": null, "note": "无人员名单，标准产能留空 本店收件放到其他门店/洗护中心生产，本店标准产能留空", "region": "成都", "type": "③卫星店·收件外产", "nature": "卫星店(有设备无生产人员)", "key": "二十四城店", "satCount": null, "satNames": null}, {"name": "天府长城店", "dept": "天府长城店", "cat": "门店", "equipCap": 231.0, "ppl": null, "names": null, "std": 60.0, "stdCap": null, "note": "无人员名单，标准产能留空 本店收件放到其他门店/洗护中心生产，本店标准产能留空", "region": "成都", "type": "③卫星店·收件外产", "nature": "卫星店(有设备无生产人员)", "key": "天府长城店", "satCount": null, "satNames": null}, {"name": "金融城店", "dept": "金融城店", "cat": "门店", "equipCap": 462.0, "ppl": null, "names": null, "std": 60.0, "stdCap": null, "note": "无人员名单，标准产能留空 本店收件放到其他门店/洗护中心生产，本店标准产能留空", "region": "成都", "type": "③卫星店·收件外产", "nature": "卫星店(有设备无生产人员)", "key": "金融城店", "satCount": null, "satNames": null}, {"name": "锦城大道店", "dept": "锦城大道店", "cat": "门店", "equipCap": 294.0, "ppl": null, "names": null, "std": 60.0, "stdCap": null, "note": "无人员名单，标准产能留空 本店收件放到其他门店/洗护中心生产，本店标准产能留空", "region": "成都", "type": "③卫星店·收件外产", "nature": "卫星店(有设备无生产人员)", "key": "锦城大道店", "satCount": null, "satNames": null}, {"name": "织物组-标洗", "dept": "洗护中心", "cat": "工厂", "equipCap": 1134.0, "ppl": 13.0, "names": "张甾艳、邓英、明世琼、张晓梅、罗再生、罗松涛、皮跃蓉、蒲芙蓉、应少帅、李秋香、李红霞、辜苏兰、韩万夫", "std": 70.0, "stdCap": 910.0, "note": "本店不收件，只承接卫星店/他店送来的衣物生产", "region": "成都", "type": "④承接单元·不收件只生产", "nature": "承接单元(洗护中心)", "key": "洗护中心", "satCount": 11.0, "satNames": "大魔方店、复地金融岛店、锦城大道店、金融城店、半岛城邦店、通盈街店、锦湖林语店、丽都店、天府长城店、南城都汇店、紫荆店"}, {"name": "织物组-奢洗", "dept": "洗护中心", "cat": "奢洗", "equipCap": null, "ppl": 3.0, "names": "熊国龙、席春燕、夏琼丽、唐瑞波", "std": 30.0, "stdCap": 90.0, "note": "本店不收件，只承接卫星店/他店送来的衣物生产", "region": "成都", "type": "④承接单元·不收件只生产", "nature": "承接单元(洗护中心)", "key": "洗护中心", "satCount": 11.0, "satNames": "大魔方店、复地金融岛店、锦城大道店、金融城店、半岛城邦店、通盈街店、锦湖林语店、丽都店、天府长城店、南城都汇店、紫荆店"}, {"name": "重庆超级店", "dept": "重庆", "cat": "工厂", "equipCap": 1834.0, "ppl": null, "names": null, "std": 60.0, "stdCap": null, "note": "无人员名单，标准产能留空 本店不收件，只承接卫星店/他店送来的衣物生产", "region": "重庆", "type": "④承接单元·不收件只生产", "nature": "承接单元(待补人员·实际有人)", "key": "重庆超级店", "satCount": 12.0, "satNames": "天湖美镇店、果塘路店、江北嘴店、棕榈泉店、黄泥磅店、水晶郦城店、万科城店、重庆一中院店、重庆检察一分院店、渝中法院店、重庆五中院店、重庆高院店"}], "stores": [{"no": 1.0, "name": "大魔方店", "type": "卫星店", "equip": "无", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 2.0, "name": "复地金融岛店", "type": "卫星店", "equip": "无", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 3.0, "name": "润富国际店", "type": "卫星店", "equip": "无", "owner": "第七分店", "recvOwner": "第七分店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 4.0, "name": "锦城大道店", "type": "卫星店", "equip": "有", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "是", "note": null}, {"no": 5.0, "name": "高攀路店", "type": "生产门店", "equip": "有", "owner": "高攀路店", "recvOwner": "高攀路店", "inTable": "是", "note": null}, {"no": 6.0, "name": "金融城店", "type": "卫星店", "equip": "有", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "是", "note": null}, {"no": 7.0, "name": "香月湖店", "type": "卫星店", "equip": "无", "owner": "大源店", "recvOwner": "大源店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 8.0, "name": "世豪店", "type": "卫星店", "equip": "无", "owner": "天府二街店", "recvOwner": "天府二街店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 9.0, "name": "城南店", "type": "生产门店", "equip": "有", "owner": "城南店", "recvOwner": "城南店", "inTable": "是", "note": null}, {"no": 10.0, "name": "半岛城邦店", "type": "卫星店", "equip": "无", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 11.0, "name": "晶蓝半岛店", "type": "生产门店", "equip": "有", "owner": "晶蓝半岛店", "recvOwner": "晶蓝半岛店", "inTable": "是", "note": null}, {"no": 12.0, "name": "大源店", "type": "生产门店", "equip": "有", "owner": "大源店", "recvOwner": "大源店", "inTable": "是", "note": null}, {"no": 13.0, "name": "怡心湖中心店", "type": "生产门店", "equip": "有", "owner": "怡心湖中心店", "recvOwner": "怡心湖中心店", "inTable": "是", "note": "产能表原名「怡心胡店」，本次统一改名"}, {"no": 14.0, "name": "世纪城店", "type": "生产门店", "equip": "有", "owner": "世纪城店", "recvOwner": "世纪城店", "inTable": "是", "note": null}, {"no": 15.0, "name": "盛和路店", "type": "卫星店", "equip": "有", "owner": "新希望路店", "recvOwner": "新希望路店", "inTable": "是", "note": null}, {"no": 16.0, "name": "中海锦城店", "type": "卫星店", "equip": "无", "owner": "西派城店", "recvOwner": "西派城店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 17.0, "name": "鹭岛店", "type": "生产门店", "equip": "有", "owner": "鹭岛店", "recvOwner": "鹭岛店", "inTable": "是", "note": null}, {"no": 18.0, "name": "西派城店", "type": "生产门店", "equip": "有", "owner": "西派城店", "recvOwner": "西派城店", "inTable": "是", "note": null}, {"no": 19.0, "name": "西派国樾店", "type": "卫星店", "equip": "无", "owner": "怡心湖中心店", "recvOwner": "怡心湖中心店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 20.0, "name": "通盈街店", "type": "卫星店", "equip": "无", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 21.0, "name": "牡丹街店", "type": "卫星店", "equip": "无", "owner": "晶蓝半岛店", "recvOwner": "晶蓝半岛店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 22.0, "name": "麓镇店", "type": "生产门店", "equip": "有", "owner": "麓镇店", "recvOwner": "麓镇店", "inTable": "是", "note": null}, {"no": 23.0, "name": "金沙店", "type": "生产门店", "equip": "有", "owner": "金沙店", "recvOwner": "金沙店", "inTable": "是", "note": null}, {"no": 24.0, "name": "新希望路店", "type": "生产门店", "equip": "有", "owner": "新希望路店", "recvOwner": "新希望路店", "inTable": "是", "note": null}, {"no": 25.0, "name": "天府一街店", "type": "生产门店", "equip": "有", "owner": "天府一街店", "recvOwner": "天府一街店", "inTable": "是", "note": null}, {"no": 26.0, "name": "锦湖林语店", "type": "卫星店", "equip": "无", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 27.0, "name": "丽都店", "type": "卫星店", "equip": "有", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "是", "note": null}, {"no": 28.0, "name": "天府长城店", "type": "卫星店", "equip": "有", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "是", "note": null}, {"no": 29.0, "name": "麓山大道店", "type": "卫星店", "equip": "无", "owner": "麓镇店", "recvOwner": "麓镇店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 30.0, "name": "塔子山店", "type": "卫星店", "equip": "无", "owner": "晶蓝半岛店", "recvOwner": "晶蓝半岛店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 31.0, "name": "杉板桥店", "type": "生产门店", "equip": "有", "owner": "杉板桥店", "recvOwner": "杉板桥店", "inTable": "是", "note": null}, {"no": 32.0, "name": "三千城店", "type": "卫星店", "equip": "无", "owner": "杉板桥店", "recvOwner": "杉板桥店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 34.0, "name": "天府未来城店", "type": "卫星店", "equip": "无", "owner": "怡心湖中心店", "recvOwner": "怡心湖中心店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 35.0, "name": "秦皇寺店", "type": "卫星店", "equip": "无", "owner": "怡心湖中心店", "recvOwner": "怡心湖中心店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 36.0, "name": "雅居乐店", "type": "卫星店", "equip": "无", "owner": "麓镇店", "recvOwner": "麓镇店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 37.0, "name": "华宇广场店", "type": "卫星店", "equip": "无", "owner": "攀成钢店", "recvOwner": "攀成钢店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 38.0, "name": "南城都汇店", "type": "卫星店", "equip": "无", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 39.0, "name": "麓湖天荟店", "type": "卫星店", "equip": "无", "owner": "怡心湖中心店", "recvOwner": "怡心湖中心店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 40.0, "name": "1678湖滨城店", "type": "卫星店", "equip": "无", "owner": "1678麓湖店", "recvOwner": "1678麓湖店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 41.0, "name": "广汇店", "type": "卫星店", "equip": "无", "owner": "怡心湖中心店", "recvOwner": "怡心湖中心店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 42.0, "name": "1678浔岭店", "type": "卫星店", "equip": "无", "owner": "1678麓湖店", "recvOwner": "1678麓湖店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 43.0, "name": "1678五彩林堤店", "type": "卫星店", "equip": "无", "owner": "1678麓湖店", "recvOwner": "1678麓湖店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 44.0, "name": "中海天府里店", "type": "卫星店", "equip": "无", "owner": "麓镇店", "recvOwner": "麓镇店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 45.0, "name": "紫荆店", "type": "卫星店", "equip": "有", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "是", "note": null}, {"no": 46.0, "name": "东苑店", "type": "卫星店", "equip": "无", "owner": "新希望路店", "recvOwner": "新希望路店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 47.0, "name": "天府五街店", "type": "生产门店", "equip": "有", "owner": "天府五街店", "recvOwner": "天府五街店", "inTable": "是", "note": null}, {"no": 48.0, "name": "东湖店", "type": "卫星店", "equip": "有", "owner": "高攀路店", "recvOwner": "高攀路店", "inTable": "是", "note": null}, {"no": 49.0, "name": "天府二街店", "type": "生产门店", "equip": "有", "owner": "天府二街店", "recvOwner": "天府二街店", "inTable": "是", "note": null}, {"no": 50.0, "name": "二十四城店", "type": "卫星店", "equip": "有", "owner": "杉板桥店", "recvOwner": "杉板桥店", "inTable": "是", "note": null}, {"no": 51.0, "name": "浣花溪店", "type": "生产门店", "equip": "有", "owner": "浣花溪店", "recvOwner": "浣花溪店", "inTable": "是", "note": null}, {"no": 52.0, "name": "攀成钢店", "type": "生产门店", "equip": "有", "owner": "攀成钢店", "recvOwner": "攀成钢店", "inTable": "是", "note": null}, {"no": 53.0, "name": "第七分店", "type": "生产门店", "equip": "有", "owner": "第七分店", "recvOwner": "第七分店", "inTable": "是", "note": null}, {"no": 54.0, "name": "天府三街店", "type": "卫星店", "equip": "无", "owner": "天府二街店", "recvOwner": "天府二街店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 55.0, "name": "九号公馆店", "type": "卫星店", "equip": "无", "owner": "第七分店", "recvOwner": "第七分店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 57.0, "name": "建发鹭洲店", "type": "卫星店", "equip": "无", "owner": "天府二街店", "recvOwner": "天府二街店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 58.0, "name": "天府大悦城店", "type": "卫星店", "equip": "无", "owner": "麓镇店", "recvOwner": "麓镇店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 59.0, "name": "熙悦府店", "type": "卫星店", "equip": "无", "owner": "天府五街店", "recvOwner": "天府五街店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 60.0, "name": "天府四街店", "type": "卫星店", "equip": "无", "owner": "天府二街店", "recvOwner": "天府二街店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 61.0, "name": "皇经楼店", "type": "卫星店", "equip": "无", "owner": "攀成钢店", "recvOwner": "攀成钢店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 62.0, "name": "世茂52店", "type": "卫星店", "equip": "无", "owner": "晶蓝半岛店", "recvOwner": "晶蓝半岛店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 63.0, "name": "雍湖湾店", "type": "卫星店", "equip": "无", "owner": "大源店", "recvOwner": "大源店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 64.0, "name": "1678in99店", "type": "卫星店", "equip": "无", "owner": "1678麓湖店", "recvOwner": "1678麓湖店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 65.0, "name": "1678麓湖店", "type": "生产门店", "equip": "有", "owner": "1678麓湖店", "recvOwner": "1678麓湖店", "inTable": "是", "note": null}, {"no": 66.0, "name": "1678沄洲店", "type": "卫星店", "equip": "无", "owner": "1678麓湖店", "recvOwner": "1678麓湖店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 67.0, "name": "1678汀院店", "type": "卫星店", "equip": "无", "owner": "1678麓湖店", "recvOwner": "1678麓湖店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 68.0, "name": "天湖美镇店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 69.0, "name": "果塘路店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 70.0, "name": "江北嘴店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 71.0, "name": "重庆超级店", "type": "洗护中心", "equip": "有", "owner": "重庆超级店", "recvOwner": "洗护中心", "inTable": "是", "note": null}, {"no": 72.0, "name": "棕榈泉店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 73.0, "name": "黄泥磅店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 74.0, "name": "水晶郦城店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 75.0, "name": "万科城店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 76.0, "name": "地铁大厦店", "type": "卫星店", "equip": "无", "owner": "天府一街店", "recvOwner": "天府一街店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 77.0, "name": "重庆一中院店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 78.0, "name": "重庆检察一分院店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 79.0, "name": "渝中法院店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 80.0, "name": "重庆五中院店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 81.0, "name": "重庆高院店", "type": "卫星店", "equip": "无", "owner": "重庆超级店", "recvOwner": "重庆超级店", "inTable": "否", "note": "无生产设备，收件归集到承接方；本店不生产"}, {"no": 82.0, "name": "洗护中心", "type": "洗护中心", "equip": "有", "owner": "洗护中心", "recvOwner": "洗护中心", "inTable": "否", "note": "产能表拆分为「织物组-标洗」「织物组-奢洗」两行"}], "equip_total": 10346, "std_total": 4840, "equip": [["紫荆店", "紫荆店", "绿洲", "干洗机（14KG）", "14", "1", "0.8", "11.2", "0.6", "18", "7", "126", "干洗", "计入设备产能"], ["紫荆店", "紫荆店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["紫荆店", "紫荆店", null, "烘干机", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["丽都店", "丽都店", "绿洲", "干洗机（14KG）", "14", "1", "0.8", "11.2", "0.6", "18", "7", "126", "干洗", "计入设备产能"], ["丽都店", "丽都店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["丽都店", "丽都店", null, "烘干机", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["金沙店", "金沙店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["金沙店", "金沙店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["金沙店", "金沙店", null, "烘干机", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["西派城店", "西派城店", "绿洲", "干洗机（14KG）", "14", "1", "0.8", "11.2", "0.6", "18", "7", "126", "干洗", "计入设备产能"], ["西派城店", "西派城店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["西派城店", "西派城店", null, "烘干机", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["浣花溪店", "浣花溪店", "绿洲", "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["浣花溪店", "浣花溪店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["浣花溪店", "浣花溪店", null, "烘干机", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["鹭岛店", "鹭岛店", "绿洲", "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["鹭岛店", "鹭岛店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["鹭岛店", "鹭岛店", null, "烘干机", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["盛和路店", "盛和路店", "绿洲", "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["盛和路店", "盛和路店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["盛和路店", "盛和路店", null, "烘干机", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["新希望路店", "新希望路店", "绿洲", "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["新希望路店", "新希望路店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["新希望路店", "新希望路店", null, "烘干机（15KG）", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["高攀路店", "高攀路店", "绿洲", "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["高攀路店", "高攀路店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["高攀路店", "高攀路店", null, "烘干机（25KG）", "25", "1", "0.7", "17.5", "1", "17", "7", "119", "辅助(不计产能)", "不计入(辅助)"], ["东湖店", "东湖店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["东湖店", "东湖店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["东湖店", "东湖店", null, "烘干机（15KG）", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["晶蓝半岛店", "晶蓝半岛店", "绿洲", "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["晶蓝半岛店", "晶蓝半岛店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["晶蓝半岛店", "晶蓝半岛店", null, "烘干机（15KG）", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["二十四城店", "二十四城店", "绿洲", "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["二十四城店", "二十四城店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["二十四城店", "二十四城店", null, "烘干机（15KG）", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["攀成钢店", "攀成钢店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["攀成钢店", "攀成钢店", null, "水洗机（25KG）", "25", "1", "0.8", "20", "0.9", "22", "7", "154", "水洗/湿洗", "计入设备产能"], ["攀成钢店", "攀成钢店", null, "烘干机（25KG）", "25", "1", "0.7", "17.5", "1", "17", "7", "119", "辅助(不计产能)", "不计入(辅助)"], ["杉板桥店", "杉板桥店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["杉板桥店", "杉板桥店", null, "水洗机（25KG）", "25", "1", "0.8", "20", "0.9", "22", "7", "154", "水洗/湿洗", "计入设备产能"], ["杉板桥店", "杉板桥店", null, "烘干机（25KG）", "25", "1", "0.7", "17.5", "1", "17", "7", "119", "辅助(不计产能)", "不计入(辅助)"], ["天府长城店", "天府长城店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["天府长城店", "天府长城店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["天府长城店", "天府长城店", null, "烘干机（15KG）", "15", "2", "0.7", "10.5", "1", "10", "7", "140", "辅助(不计产能)", "不计入(辅助)"], ["第七分店", "第七分店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["第七分店", "第七分店", null, "水洗机（25KG）", "25", "1", "0.8", "20", "0.9", "22", "7", "154", "水洗/湿洗", "计入设备产能"], ["第七分店", "第七分店", null, "烘干机（25KG）", "25", "1", "0.7", "17.5", "1", "17", "7", "119", "辅助(不计产能)", "不计入(辅助)"], ["金融城店", "金融城店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["金融城店", "金融城店", null, "石油干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["金融城店", "金融城店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["金融城店", "金融城店", null, "水洗机（25KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["金融城店", "金融城店", null, "烘干机（15KG）", "15", "2", "0.7", "10.5", "1", "10", "7", "140", "辅助(不计产能)", "不计入(辅助)"], ["锦城大道店", "锦城大道店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["锦城大道店", "锦城大道店", null, "水洗机（25KG）", "25", "1", "0.8", "20", "0.9", "22", "7", "154", "水洗/湿洗", "计入设备产能"], ["锦城大道店", "锦城大道店", null, "烘干机（25KG）", "25", "1", "0.7", "17.5", "1", "17", "7", "119", "辅助(不计产能)", "不计入(辅助)"], ["城南店", "城南店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["城南店", "城南店", null, "湿洗机（20KG）", "20", "1", "0.8", "16", "0.9", "17", "7", "119", "水洗/湿洗", "计入设备产能"], ["城南店", "城南店", null, "烘干机（15KG）", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["天府一街店", "天府一街店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["天府一街店", "天府一街店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["天府一街店", "天府一街店", null, "湿洗机（20KG）", "20", "1", "0.8", "16", "0.9", "17", "7", "119", "水洗/湿洗", "计入设备产能"], ["天府一街店", "天府一街店", null, "烘干机（25KG）", "25", "2", "0.7", "17.5", "1", "17", "7", "238", "辅助(不计产能)", "不计入(辅助)"], ["天府二街店", "天府二街店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["天府二街店", "天府二街店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["天府二街店", "天府二街店", null, "烘干机（15KG）", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["天府五街店", "天府五街店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["天府五街店", "天府五街店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["天府五街店", "天府五街店", null, "烘干机（15KG）", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["大源店", "大源店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["大源店", "大源店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["大源店", "大源店", null, "烘干机（15KG）", "15", "1", "0.7", "10.5", "1", "10", "7", "70", "辅助(不计产能)", "不计入(辅助)"], ["世纪城店", "世纪城店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["世纪城店", "世纪城店", null, "水洗机（15KG）", "15", "1", "0.8", "12", "0.9", "13", "7", "91", "水洗/湿洗", "计入设备产能"], ["世纪城店", "世纪城店", null, "湿洗机（20KG）", "20", "1", "0.8", "16", "0.9", "17", "7", "119", "水洗/湿洗", "计入设备产能"], ["世纪城店", "世纪城店", null, "烘干机（15KG）", "15", "2", "0.7", "10.5", "1", "10", "7", "140", "辅助(不计产能)", "不计入(辅助)"], ["怡心胡店", "怡心胡店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["怡心胡店", "怡心胡店", null, "水洗机（15KG）", "15", "2", "0.8", "12", "0.9", "13", "7", "182", "水洗/湿洗", "计入设备产能"], ["怡心胡店", "怡心胡店", null, "烘干机（15KG）", "15", "2", "0.7", "10.5", "1", "10", "7", "140", "辅助(不计产能)", "不计入(辅助)"], ["麓镇店", "麓镇店", null, "干洗机（15KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["麓镇店", "麓镇店", null, "水洗机（15KG）", "15", "2", "0.8", "12", "0.9", "13", "7", "182", "水洗/湿洗", "计入设备产能"], ["麓镇店", "麓镇店", null, "烘干机（15KG）", "15", "2", "0.7", "10.5", "1", "10", "7", "140", "辅助(不计产能)", "不计入(辅助)"], ["1678麓湖店", "1678麓湖店", null, "多溶剂干洗机（8KG）", "8", "1", "0.8", "6.4", "0.6", "10", "7", "70", "干洗", "计入设备产能"], ["1678麓湖店", "1678麓湖店", null, "干洗机（13KG）", "15", "1", "0.8", "12", "0.6", "20", "7", "140", "干洗", "计入设备产能"], ["1678麓湖店", "1678麓湖店", null, "水洗机（25KG）", "25", "1", "0.8", "20", "0.9", "22", "7", "154", "水洗/湿洗", "计入设备产能"], ["1678麓湖店", "1678麓湖店", null, "烘干机（25KG）", "25", "2", "0.7", "17.5", "1", "17", "7", "238", "辅助(不计产能)", "不计入(辅助)"], ["1678麓湖店", "1678麓湖店", null, "湿洗机（20KG）", "20", "1", "0.8", "16", "0.9", "17", "7", "119", "水洗/湿洗", "计入设备产能"], ["重庆超级店", "重庆超级店", "绿洲", "干洗机（25KG）", "25", "1", "0.8", "20", "0.6", "33", "7", "231", "干洗", "计入设备产能"], ["重庆超级店", "重庆超级店", "美的", "干洗机（40KG）", "40", "1", "0.8", "32", "0.6", "53", "7", "371", "干洗", "计入设备产能"], ["重庆超级店", "重庆超级店", "尤萨", "干洗机（8KG）", "8", "1", "0.8", "6.4", "0.6", "10", "7", "70", "干洗", "计入设备产能"], ["重庆超级店", "重庆超级店", "绿洲", "水洗机（40KG）", "40", "3", "0.8", "32", "0.9", "35", "7", "735", "水洗/湿洗", "计入设备产能"], ["重庆超级店", "重庆超级店", "绿洲", "水洗机（25KG）", "25", "2", "0.8", "20", "0.9", "22", "7", "308", "水洗/湿洗", "计入设备产能"], ["重庆超级店", "重庆超级店", "绿洲", "水洗机（20KG）", "20", "1", "0.8", "16", "0.9", "17", "7", "119", "水洗/湿洗", "计入设备产能"], ["重庆超级店", "重庆超级店", "速比坤", "烘干机（25KG）", "25", "2", "0.7", "17.5", "1", "17", "7", "238", "辅助(不计产能)", "不计入(辅助)"], ["重庆超级店", "重庆超级店", "绿洲", "烘干机（50KG）", "50", "2", "0.7", "35", "1", "35", "7", "490", "辅助(不计产能)", "不计入(辅助)"], ["重庆超级店", "重庆超级店", "航星", "烘干机（50KG）", "50", "2", "0.7", "35", "1", "35", "7", "490", "辅助(不计产能)", "不计入(辅助)"], ["织物组-标洗", "洗护中心", "德国博威", "干洗机", "18", "1", "0.8", "14.4", "0.6", "24", "7", "168", "干洗", "计入设备产能"], ["织物组-标洗", "洗护中心", "德国博威", "多溶剂干洗机", "18", "1", "0.8", "14.4", "0.6", "24", "7", "168", "干洗", "计入设备产能"], ["织物组-标洗", "洗护中心", "尤萨", "多溶剂干洗机", "8", "1", "0.8", "6.4", "0.6", "10", "7", "70", "干洗", "计入设备产能"], ["织物组-标洗", "洗护中心", "绿洲", "水洗机", "40", "2", "0.8", "32", "0.9", "35", "7", "490", "水洗/湿洗", "计入设备产能"], ["织物组-标洗", "洗护中心", "绿洲", "水洗机", "20", "2", "0.8", "16", "0.9", "17", "7", "238", "水洗/湿洗", "计入设备产能"], ["织物组-标洗", "洗护中心", "绿洲", "烘干机", "25", "1", "0.7", "17.5", "1", "17", "7", "119", "辅助(不计产能)", "不计入(辅助)"], ["织物组-标洗", "洗护中心", "绿洲", "烘干机", "50", "2", "0.7", "35", "1", "35", "7", "490", "辅助(不计产能)", "不计入(辅助)"]], "people": [["金沙店", "金沙店", "徐波", "熟练", "初学者", "熟练", "熟练", "1", "60"], ["金沙店", "金沙店", "赵英", "熟练", "熟练", "一般", "一般", "1", "60"], ["金沙店", "金沙店", "邹开", "熟练", "熟练", "一般", "一般", "0.5", "30"], ["西派城店", "西派城店", "王芹勇", "初学者", "熟练", "一般", "初学者", "1", "60"], ["西派城店", "西派城店", "卢玮", "未学", "未学", "未学", "一般", "1", "60"], ["西派城店", "西派城店", "李恩柱", "熟练", "熟练", "熟练", "一般", "1", "60"], ["浣花溪店", "浣花溪店", "卿三碧", "熟练", "熟练", "熟练", "一般", "1", "60"], ["浣花溪店", "浣花溪店", "王元利", "熟练", "熟练", "一般", "初学者", "1", "60"], ["浣花溪店", "浣花溪店", "李家豪", "熟练", "一般", "熟练", "熟练", "0.5", "30"], ["鹭岛店", "鹭岛店", "李雪琼", "熟练", "初学者", "一般", "熟练", "1", "60"], ["鹭岛店", "鹭岛店", "彭春琼", "熟练", "熟练", "熟练", "一般", "1", "60"], ["鹭岛店", "鹭岛店", "宋兵", "熟练", "熟练", "熟练", "一般", "1", "60"], ["新希望路店", "新希望路店", "杨晓燕", "熟练", "熟练", "熟练", "一般", "1", "60"], ["新希望路店", "新希望路店", "史德勇", "熟练", "熟练", "熟练", "一般", "1", "60"], ["新希望路店", "新希望路店", "罗桂兰", null, null, null, null, "1", "60"], ["新希望路店", "新希望路店", "唐成林", null, null, null, null, "1", "60"], ["高攀路店", "高攀路店", "杨强碧", "熟练", "熟练", "一般", "初学者", "1", "60"], ["高攀路店", "高攀路店", "刘斗芬", "熟练", "熟练", "一般", "熟练", "1", "60"], ["高攀路店", "高攀路店", "胡相云", "初学者", "初学者", "熟练", "初学者", "1", "60"], ["高攀路店", "高攀路店", "张佳菊", "熟练", "一般", "一般", "熟练", "1", "60"], ["晶蓝半岛店", "晶蓝半岛店", "姜桃兰", "初学者", "初学者", "一般", "熟练", "1", "60"], ["晶蓝半岛店", "晶蓝半岛店", "田云秀", "熟练", "熟练", "初学者", "初学者", "1", "60"], ["晶蓝半岛店", "晶蓝半岛店", "朱林合", "熟练", "一般", "熟练", "初学者", "1", "60"], ["晶蓝半岛店", "晶蓝半岛店", "王霖", "熟练", "熟练", "熟练", "一般", "1", "60"], ["攀成钢店", "攀成钢店", "张甾平", "熟练", "熟练", "熟练", "熟练", "1", "60"], ["攀成钢店", "攀成钢店", "罗直霞", "熟练", "熟练", "一般", "协助", "1", "60"], ["攀成钢店", "攀成钢店", "张炼", "熟练", "熟练", "熟练", "熟练", "1", "60"], ["攀成钢店", "攀成钢店", "周丽娟", "初学者", "初学者", "初学者", "熟练", "0", "0"], ["杉板桥店", "杉板桥店", "徐秀蓉", "一般", "一般", "一般", "熟练", "1", "60"], ["杉板桥店", "杉板桥店", "陈建国", null, "熟练", "一般", "初学者", "1", "60"], ["杉板桥店", "杉板桥店", "王久涛", "一般", "初学者", "一般", "一般", "1", "60"], ["杉板桥店", "杉板桥店", "杨华森", "一般", "初学者", "熟练", "初学者", "1", "60"], ["第七分店", "第七分店", "肖明", "熟练", "初学者", "熟练", "一般", "1", "60"], ["第七分店", "第七分店", "方邦芝", "一般", "熟练", "一般", "熟练", "1", "60"], ["第七分店", "第七分店", "余元琼", "一般", "熟练", "一般", "初学者", "1", "60"], ["第七分店", "第七分店", "赵雪梅", "一般", "一般", "熟练", "熟练", "1", "60"], ["第七分店", "第七分店", "罗素碧", "熟练", "一般", "熟练", "熟练", "1", "60"], ["城南店", "城南店", "邱江", "熟练", "熟练", "熟练", "初学者", "1", "60"], ["城南店", "城南店", "卢昌飞", "熟练", "初学者", "熟练", "初学者", "1", "60"], ["城南店", "城南店", "卿小梅", "一般", "熟练", "一般", "一般", "1", "60"], ["城南店", "城南店", "吴丹丹", "初学者", "熟练", "初学者", "熟练", "1", "60"], ["天府一街店", "天府一街店", "朱贤琼", "熟练", "熟练", "熟练", "熟练", "1", "60"], ["天府一街店", "天府一街店", "邓奇", "熟练", "熟练", "熟练", "初学者", "1", "60"], ["天府一街店", "天府一街店", "何飞宏", "熟练", "一般", "熟练", "熟练", "1", "60"], ["天府二街店", "天府二街店", "曹礼萍", "熟练", "一般", "熟练", "熟练", "1", "60"], ["天府二街店", "天府二街店", "张绍云", "熟练", "熟练", "熟练", "一般", "1", "60"], ["天府二街店", "天府二街店", "段夕茂", "一般", "熟练", "一般", "一般", "1", "60"], ["天府五街店", "天府五街店", "朱倪", "熟练", "一般", "熟练", "一般", "1", "60"], ["天府五街店", "天府五街店", "李晓鸿", null, "熟练", "熟练", "熟练", "1", "60"], ["天府五街店", "天府五街店", "周坤江（店长）", "熟练", "熟练", "熟练", "熟练", "1", "60"], ["大源店", "大源店", "袁大友", "一般", "一般", "熟练", "初学者", "1", "60"], ["大源店", "大源店", "张平", "一般", "熟练", "一般", "熟练", "1", "60"], ["大源店", "大源店", "熊平", "初学者", "初学者", "初学者", "熟练", "1", "60"], ["世纪城店", "世纪城店", "曾宝君", "熟练", "初学者", "熟练", "一般", "0.5", "30"], ["世纪城店", "世纪城店", "张禄美", "熟练", "熟练", "熟练", "一般", "1", "60"], ["世纪城店", "世纪城店", "王娟", "初学者", "熟练", "初学者", "熟练", "1", "60"], ["怡心胡店", "怡心胡店", "全洪平", "熟练", "熟练", "熟练", "一般", "1", "60"], ["怡心胡店", "怡心胡店", "左雪蓉", "熟练", "熟练", "熟练", "熟练", "0.5", "30"], ["怡心胡店", "怡心胡店", "王晓梅", "熟练", "熟练", "熟练", "一般", "1", "60"], ["麓镇店", "麓镇店", "成蓉", "熟练", "初学者", "熟练", "熟练", "1", "60"], ["麓镇店", "麓镇店", "江新鹏", "熟练", "熟练", "熟练", "一般", "1", "60"], ["麓镇店", "麓镇店", "谢应莲", "熟练", "熟练", "熟练", "一般", "1", "60"], ["麓镇店", "麓镇店", "熊刚均", "熟练", "一般", "熟练", "一般", "1", "60"], ["1678麓湖店", "1678麓湖店", "王敏", "熟练", "熟练", "熟练", "一般", "1", "60"], ["1678麓湖店", "1678麓湖店", "赵波", "熟练", "熟练", "熟练", "熟练", "1", "60"], ["1678麓湖店", "1678麓湖店", "李川", "初学者", "熟练", "初学者", "初学者", "1", "60"], ["1678麓湖店", "1678麓湖店", "李雪", "熟练", "熟练", "熟练", "熟练", "1", "60"], ["织物组-标洗", "洗护中心", "张甾艳", "熟练", "熟练", "熟练", "熟练", "1", "70"], ["织物组-标洗", "洗护中心", "邓英", "熟练", "熟练", "初学", "一般", "1", "70"], ["织物组-标洗", "洗护中心", "明世琼", "初学者", "初学者", "熟练", "一般", "1", "70"], ["织物组-标洗", "洗护中心", "张晓梅", "一般", "熟练", "一般", "一般", "1", "70"], ["织物组-标洗", "洗护中心", "罗再生", "熟练", "熟练", "熟练", "一般", "1", "70"], ["织物组-标洗", "洗护中心", "罗松涛", "熟练", "熟练", "熟练", "一般", "1", "70"], ["织物组-标洗", "洗护中心", "皮跃蓉", "初学者", "熟练", "初学者", "初学者", "1", "70"], ["织物组-标洗", "洗护中心", "蒲芙蓉", "熟练", "一般", "熟练", "熟练", "1", "70"], ["织物组-标洗", "洗护中心", "应少帅", "初学者", "初学者", "一般", "初学者", "1", "70"], ["织物组-标洗", "洗护中心", "李秋香", "初学者", "初学者", "一般", "熟练", "1", "70"], ["织物组-标洗", "洗护中心", "李红霞", "初学者", "熟练", "初学者", "熟练", "1", "70"], ["织物组-标洗", "洗护中心", "辜苏兰", "初学者", "熟练", "初学者", "初学者", "1", "70"], ["织物组-标洗", "洗护中心", "韩万夫", "一般", "初学者", "熟练", "初学者", "1", "70"], ["织物组-奢洗", "洗护中心", "熊国龙", "熟练", "初学", "熟练", "熟练", "1", "30"], ["织物组-奢洗", "洗护中心", "席春燕", "一般", "熟练", "初学者", "熟练", "1", "30"], ["织物组-奢洗", "洗护中心", "夏琼丽", "初学者", "熟练", "一般", "熟练", "1", "30"], ["织物组-奢洗", "洗护中心", "唐瑞波", "熟练", "熟练", "熟练", "熟练", "0", "0"]], "regions": {"成都": {"equipCap": 8512, "stdCap": 4840, "n": 29}, "重庆": {"equipCap": 1834, "stdCap": 0, "n": 1}}, "store_count": 80, "sat_count": 59};
+const rootEl=()=>document.getElementById('capRoot');
+function capEl(id){const r=rootEl();return r?r.querySelector('#'+id):null}
+function capQ(q){const r=rootEl();return r?r.querySelectorAll(q):[]}
+const TXT='#303133',FAINT='rgba(96,98,102,.42)',GRID='rgba(0,0,0,.10)';
+const DATA2='#79bbff',HERO='#409eff',FAINTDATA='#c6e2ff',CAT4=['#409eff','#79bbff','#c6e2ff','#ecf5ff'];
+const WARN='#f56c6c',OK='#13deb9';
+const NS='http://www.w3.org/2000/svg';
+const el=(p,t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n};
+const txt=(p,a,s)=>{const n=el(p,'text',a);n.textContent=s==null?'':String(s);n.setAttribute('fill',a.fill||TXT);return n};
+const tip=(n,s)=>{const t=document.createElementNS(NS,'title');t.textContent=s;n.appendChild(t);return n};
+const rnd=(i,k)=>Math.abs(((i*73856093)^(k*19349663))%1000)/1000;
+const fmt=(n,d=0)=>Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const QKEY='capacity_load_v4';
+let scope='all',storeType='all',store=load();
+function load(){try{return JSON.parse(localStorage.getItem(QKEY))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem(QKEY,JSON.stringify(store))}catch(e){}}
+function toast(m){const t=capEl('capToast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1900)}
+function unitsInScope(){return scope==='all'?DATA.units:DATA.units.filter(u=>u.region===scope)}
+function storeByName(n){return DATA.stores.find(x=>x.name===n)}
+function recvOf(n){const v=store['S_'+n];return (v!==undefined&&v!=='')?Number(v):0}
+// 单元实际产能：所有门店（卫星店+生产门店）按「收件归属单元」自动归集，无需手填承接量
+function actualCapOf(u){
+  if(u.type.slice(0,1)==='③')return 0; // 卫星店不在本店生产
+  const key=(u.name==='织物组-奢洗')?'__none__':u.key; // 奢洗不重复归集
+  // 按归属归集全部门店收件；门店清单里本店行也按归属计入（生产门店归属自己）
+  // ④承接单元（洗护中心/重庆超级店）自身不对外收件，绝不参与归集，避免自收自产重复计数
+  return DATA.stores.filter(x=>x.type!=='洗护中心'&&x.recvOwner===key).reduce((a,x)=>a+recvOf(x.name),0);
+}
+function summary(){
+  const U=unitsInScope(),equipCap=U.reduce((a,u)=>a+(u.equipCap||0),0),stdCap=U.reduce((a,u)=>a+(u.stdCap||0),0);
+  // ④承接单元不收件：任何口径下都排除洗护中心/重庆超级店自身的填报行
+  const S=DATA.stores.filter(x=>x.type!=='洗护中心').filter(x=>scope==='all'||(()=>{
+    const u=U.find(y=>y.name===x.recvOwner||y.key===x.recvOwner);return !!u})());
+  const recv=S.reduce((a,x)=>a+recvOf(x.name),0);
+  const actualCap=U.reduce((a,u)=>a+actualCapOf(u),0);
+  const actualCapStd=U.filter(u=>u.stdCap!=null).reduce((a,u)=>a+actualCapOf(u),0);
+  const filled=S.filter(x=>store['S_'+x.name]!==undefined&&store['S_'+x.name]!=='').length;
+  const sat=U.filter(u=>u.type.slice(0,1)==='③').length;
+  const withAct=U.filter(u=>u.stdCap!=null).length;
+  return {equipCap,stdCap,recv,actualCap,actualCapStd,filled,storeN:S.length,sat,withAct,
+    rateStd:stdCap>0?actualCapStd/stdCap:null,rateEquip:equipCap>0?actualCap/equipCap:null};
+}
+function setScope(s){scope=s;capQ('#scope button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));renderAll()}
+function setStoreType(t){storeType=t;capQ('#storeScope button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderStores()}
+function storeTypeName(x){return x.type}
+function renderStores(){
+  // ④承接单元（洗护中心 / 重庆超级店）不对外收件、不参与填报；仅 78 家收件门店
+  // 按类型聚合排序：生产门店 → 卫星店，同类连续展示，每类只出现一个分组标题
+  const order=['生产门店','卫星店'],oi=t=>{const i=order.indexOf(t);return i<0?order.length:i};
+  const S=DATA.stores.filter(x=>x.type!=='洗护中心'&&(storeType==='all'||storeTypeName(x)===storeType))
+                     .slice().sort((a,b)=>oi(storeTypeName(a))-oi(storeTypeName(b)));
+  const tb=capEl('stbody');let h='',last='';
+  S.forEach(x=>{
+    const tn=storeTypeName(x);
+    if(storeType==='all'&&tn!==last){h+=`<tr class="cat-row"><td colspan="8">${tn} · ${S.filter(y=>storeTypeName(y)===tn).length} 家</td></tr>`;last=tn}
+    const v=store['S_'+x.name],cls=x.type==='生产门店'?'st-actualCap':(x.type==='洗护中心'?'st-center':(x.equip==='有'?'st-sat':'st-sat0'));
+    h+=`<tr><td>${x.no||''}</td><td class="nm">${x.name}</td><td><span class="tag ${cls}">${x.type}</span></td>
+      <td>${x.equip}</td><td>${x.owner||'—'}</td><td>${x.recvOwner}</td>
+      <td><input class="qty" type="number" min="0" step="1" placeholder="—" value="${v!==undefined?v:''}" data-k="${x.name}" oninput="CAP.onStoreQty(this)"></td>
+      <td>${x.inTable==='是'?'<span class="idle">是</span>':'<span class="na">否</span>'}</td></tr>`;
+  });
+  tb.innerHTML=h;
+  capEl('spg').textContent=`${S.filter(x=>store['S_'+x.name]!==undefined&&store['S_'+x.name]!=='').length} / ${S.length}`;
+  const sum=S.reduce((a,x)=>a+recvOf(x.name),0);
+  capEl('stfoot').innerHTML=`<tr class="sub-row"><td class="nm" colspan="6">${storeType==='all'?'全部门店合计':storeType+' 小计'}</td><td>${fmt(sum)}</td><td>${S.length} 家</td></tr>`;
+}
+function onStoreQty(inp){const k='S_'+inp.dataset.k;if(inp.value==='')delete store[k];else store[k]=inp.value;save();renderAll();renderStores()}
+function renderKPI(){
+  const s=summary();
+  const cards=[
+    {t:'设备产能',v:fmt(s.equipCap),u:'件/日 · 设备维度',c:'design'},
+    {t:'标准产能',v:fmt(s.stdCap),u:'件/日 · 人员维度',c:''},
+    {t:'门店收件量',v:fmt(s.recv),u:`件/日 · ${s.filled}/${s.storeN} 门店填报`,c:'filled'},
+    {t:'实际产能',v:fmt(s.actualCap),u:`件/日 · 含归集 · 成都 ${fmt(s.actualCapStd)}`,c:''},
+    {t:'剩余产能',v:s.stdCap?fmt(s.stdCap-s.actualCapStd):'—',u:'件/日 · 标准−实际',c:''},
+    {t:'卫星店',v:String(s.sat),u:'家 · 有设备无人员',c:'design'},
+    {t:'产能冗余',v:fmt(s.equipCap-s.stdCap),u:'件/日 · 设备−标准',c:''}
+  ];
+  capEl('kpis').innerHTML=cards.map(c=>`<div class="kpi pop ${c.c}"><div class="t">${c.t}</div><div class="v">${c.v}</div><div class="u">${c.u}</div></div>`).join('');
+  const setBar=(bar,pct,pid,color,gid)=>{const P=s[pid];capEl(bar).style.width=P==null?'0%':Math.min(P*100,100)+'%';capEl(bar).style.background=color;
+    const e=capEl(pct);e.textContent=P==null?'—':(P*100).toFixed(1)+'%';e.style.color=P==null?FAINT:(P>1?WARN:(P>=.7?OK:HERO));
+    if(gid){const g=capEl(gid);g.className='lv '+gradeCls(P);g.textContent=gradeText(P,s.stdCap>0)}};
+  setBar('barA','pctA','rateStd',OK,'gradeA');setBar('barD','pctD','rateEquip',DATA2);
+  capEl('pg').textContent=`${s.filled} / ${s.withAct}`;
+}
+function gradeCls(r){if(r==null)return 'lv-low';return r>=1.2?'lv-over':(r>=.95?'lv-full':(r>=.7?'lv-mid':'lv-low'))}
+function gradeText(r,hasStd){if(!hasStd)return'无标准产能';if(r==null)return'待填报';return r>=1.2?'超负荷':(r>=.95?'满负荷':(r>=.7?'中负荷':'低负荷'))}
+function gradeOf(r,hasStd){return `<span class="lv ${gradeCls(r)}">${gradeText(r,hasStd)}</span>`}
+function tagType(t,outQty){
+  const k=t.slice(0,1);
+  if(k==='①')return (outQty>0)?'<span class="tag t-mult">②自收+承接</span>':'<span class="tag t-self">①自收自产</span>';
+  if(k==='②')return '<span class="tag t-mult">②自收+承接</span>';
+  if(k==='③')return '<span class="tag t-idle">③卫星店</span>';
+  return '<span class="tag t-center">④承接生产</span>';
+}
+function unitRow(u){
+    const hasAct=u.stdCap!=null,k=u.type.slice(0,1);
+    const rqv=recvOf(u.name);
+    const key=(u.name==='织物组-奢洗')?'__none__':u.key;
+    const outQty=k==='③'?0:DATA.stores.filter(x=>x.type!=='生产门店'&&x.type!=='洗护中心'&&x.recvOwner===key).reduce((a,x)=>a+recvOf(x.name),0);
+    const actualCap=k==='③'?null:actualCapOf(u);
+    const idle=(hasAct&&actualCap!=null)?u.stdCap-actualCap:null;
+    const rateStd=(hasAct&&actualCap!=null&&u.stdCap>0)?actualCap/u.stdCap:null;
+    const rateEquip=(u.equipCap!=null&&u.equipCap>0&&actualCap!=null)?actualCap/u.equipCap:null;
+    const cl=x=>x==null?'rate':(x>1?'rate over':(x>=.7?'rate good':'rate'));
+    const tx=x=>x==null?'—':(x*100).toFixed(1)+'%';
+    const nat=u.nature&&u.nature.indexOf('卫星店')>=0?'<span class="nat-idle">卫星店(有设备无人员)</span>'
+      :u.nature&&u.nature.indexOf('待补人员')>=0?'<span class="nat-cq">待补人员(实际有人)</span>'
+      :u.nature&&u.nature.indexOf('承接单元')>=0?'<span class="nat-cq">承接单元</span>':'生产单元';
+    return `<tr><td class="nm">${u.name}</td><td><span class="tag ${u.region==='成都'?'t-cd':'t-cq'}">${u.region}</span></td>
+      <td>${tagType(u.type,outQty)}</td><td>${nat}</td>
+      <td>${u.equipCap!=null?fmt(u.equipCap):'<span class="na">并入洗护</span>'}</td>
+      <td>${hasAct?fmt(u.stdCap):'<span class="na">留空</span>'}</td>
+      <td>${(hasAct&&u.equipCap!=null)?fmt(u.equipCap-u.stdCap):'<span class="na">—</span>'}</td>
+      <td>${k==='④'?'<span class="na">不收件</span>':(rqv||!storeByName(u.name)?`<span class="recvcell">${fmt(rqv)}</span>`:'<span class="na">—</span>')}</td>
+      <td>${actualCap!=null?`<b>${fmt(actualCap)}</b>`:'<span class="na">外发</span>'}</td>
+      <td>${idle!=null?`<span class="idle">${fmt(idle)}</span>`:`<span class="na">—</span>`}</td>
+      <td><span class="${cl(rateStd)}">${tx(rateStd)}</span></td><td><span class="${cl(rateEquip)}">${tx(rateEquip)}</span></td><td>${gradeOf(rateStd,hasAct)}</td></tr>`;
+}
+function grpName(u){
+  const k=u.type.slice(0,1);
+  if(k==='④'){
+    if(scope==='重庆')return '洗护中心 / 承接单元（重庆超级店）';
+    if(scope==='成都')return '洗护中心 / 承接单元（成都洗护中心）';
+    return '洗护中心 / 承接单元（成都洗护中心 + 重庆超级店）';
+  }
+  return '生产门店（自收自产 / 自收+承接）';
+}
+function renderTable(){
+  const U=unitsInScope(),tb=capEl('tbody'),sb=capEl('satbody');
+  const prod=U.filter(u=>u.type.slice(0,1)!=='③'), sat=U.filter(u=>u.type.slice(0,1)==='③');
+  // 用户指定顺序：①洗护中心/承接单元 在前，②生产门店 在后（同类内保持原顺序）
+  prod.sort((x,y)=>(x.type.slice(0,1)==='④'?0:1)-(y.type.slice(0,1)==='④'?0:1));
+  let h='',lastG='';
+  prod.forEach(u=>{
+    const g=grpName(u);
+    if(g!==lastG){h+=`<tr class="cat-row"><td colspan="13">${g} · ${prod.filter(y=>grpName(y)===g).length} 个单元</td></tr>`;lastG=g}
+    h+=unitRow(u);
+  });
+  tb.innerHTML=h;
+  if(sb) sb.innerHTML=sat.map(unitRow).join('');
+  const sf=capEl('satFold'); if(sf) sf.style.display=sat.length?'':'none';
+  const s=summary();
+
+  capEl('tfoot').innerHTML=`<tr class="sub-row"><td class="nm" colspan="4">${scope==='all'?'全公司合计':scope+'区域小计'}</td>
+    <td>${fmt(s.equipCap)}</td><td>${s.stdCap?fmt(s.stdCap):'<span class="na">—</span>'}</td><td>${fmt(s.equipCap-s.stdCap)}</td>
+    <td>${fmt(s.recv)}</td><td>${fmt(s.actualCap)}</td>
+    <td>${s.stdCap?fmt(s.stdCap-s.actualCapStd):'<span class="na">—</span>'}</td>
+    <td>${s.rateStd==null?'—':(s.rateStd*100).toFixed(1)+'%'}${scope==='all'?'<span class="na"> ·成都</span>':''}</td><td>${s.rateEquip==null?'—':(s.rateEquip*100).toFixed(1)+'%'}</td><td>${gradeOf(s.rateStd,s.stdCap>0)}</td></tr>`;
+}
+function onQty(inp){const k=inp.dataset.k+'_'+inp.dataset.f;if(inp.value==='')delete store[k];else store[k]=inp.value;save();renderAll()}
+function clearAll(){store={};save();renderAll();renderStores();toast('已清空全部填报')}
+function loadDemo(){
+  DATA.stores.filter(x=>x.type!=='洗护中心').forEach((x,i)=>{ // 承接单元不收件，不生成示例填报
+    const base=x.type==='卫星店'?55:110;
+    store['S_'+x.name]=Math.round(base*(0.5+0.9*rnd(i,13)));
+  });save();renderAll();toast('已填入示例收件量（78家收件门店，可清空）')
+}
+function exportCSV(){
+  const rows=[['【生产单元产能负荷】'],['生产单元','地理分区','单元类型','单元性质','设备产能','标准产能','承接卫星店数','本店收件','外店归集量','实际产能','剩余产能','实际产能负荷','设备产能负荷','负荷情况']];
+  unitsInScope().forEach(u=>{
+    const has=u.stdCap!=null,k=u.type.slice(0,1);
+    const actualCap=k==='③'?'':actualCapOf(u),own=recvOf(u.name);
+    const sat=k==='③'?0:DATA.stores.filter(x=>x.type==='卫星店'&&x.recvOwner===(u.name==='织物组-奢洗'?'__none__':u.key)).reduce((a,x)=>a+recvOf(x.name),0);
+    rows.push([u.name,u.region,u.type,u.nature,u.equipCap!=null?u.equipCap:'',u.stdCap!=null?u.stdCap:'',u.satCount||0,own,sat,actualCap,
+      (has&&actualCap!=='')?u.stdCap-actualCap:'',(has&&actualCap!==''&&u.stdCap>0)?(actualCap/u.stdCap*100).toFixed(1)+'%':'',(u.equipCap&&actualCap!=='')?(actualCap/u.equipCap*100).toFixed(1)+'%':'',gradeText(has&&actualCap!==''?actualCap/u.stdCap:null,has)])});
+  rows.push([]);rows.push(['【收件门店填报 · 78家（承接单元不收件，不在此列）】'],['序号','门店名称','门店类型','是否有生产设备','生产归属','收件归属单元','实际日收件量']);
+  DATA.stores.filter(x=>x.type!=='洗护中心').forEach(x=>rows.push([x.no,x.name,x.type,x.equip,x.owner,x.recvOwner,store['S_'+x.name]!==undefined?store['S_'+x.name]:'']));
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='产能负荷填报_'+(scope==='all'?'全公司':scope)+'_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast('已导出 CSV（含生产单元+78家收件门店）');
+}
+function drawC1(){
+  const host=capEl('c1');host.innerHTML='';host.setAttribute('viewBox','0 0 600 360');const W=600,H=360,s=host;
+  const regs=['成都','重庆'].map(r=>({k:r,std:(DATA.regions[r]?DATA.regions[r].stdCap:0)||0,
+    act:DATA.units.filter(u=>u.region===r&&u.type.slice(0,1)!=='③').reduce((a,u)=>a+actualCapOf(u),0)}));
+  const box={x:92,y:44,w:440,h:228},mx=Math.max(1,...regs.flatMap(g=>[g.std,g.act]))*1.15;
+  for(let i=0;i<=4;i++){const xx=box.x+(i/4)*box.w;el(s,'line',{x1:xx,y1:box.y,x2:xx,y2:box.y+box.h,stroke:GRID,'stroke-width':.6});txt(s,{x:xx,y:box.y+box.h+14,'text-anchor':'middle','font-size':6.5,fill:FAINT},fmt(mx*i/4))}
+  const rh=box.h/regs.length;
+  regs.forEach((g,i)=>{
+    const cy=box.y+rh*i;
+    txt(s,{x:box.x-10,y:cy+rh/2+3,'text-anchor':'end','font-size':8,fill:TXT},g.k);
+    [{k:'标准',v:g.std,c:DATA2},{k:'实际',v:g.act,c:HERO}].forEach((b,j)=>{
+      const by=cy+18+j*34,bw=(b.v/mx)*box.w;
+      txt(s,{x:box.x-4,y:by+8,'text-anchor':'end','font-size':7,fill:'#5A6A85'},b.k);
+      if(b.v>0){const r=el(s,'rect',{x:box.x,y:by,width:bw,height:17,fill:b.c,rx:2});tip(r,`${g.k} ${b.k}产能 ${fmt(b.v)} 件/日`);
+        txt(s,{x:box.x+bw+6,y:by+12,'font-size':8,fill:b.c,'font-weight':800},fmt(b.v))}
+      else txt(s,{x:box.x+6,y:by+12,'font-size':8,fill:'#5A6A85'},'— 无标准产能（人员未填）');
+    });
+  });
+  txt(s,{x:W/2,y:16,'text-anchor':'middle','font-size':7,fill:FAINT},'单位：件 / 日 · 浅蓝标准产能 · 深蓝实际产能 · 分区独立不混算');
+}
+function drawC2(){
+  const host=capEl('c2');host.innerHTML='';host.setAttribute('viewBox','0 0 600 360');const W=600,H=360,s=host;
+  const defs=[{k:'超负荷',c:WARN},{k:'满负荷',c:HERO},{k:'中负荷',c:DATA2},{k:'低负荷',c:FAINTDATA},{k:'待填报',c:'#B8C4D8'},{k:'无标准产能',c:'#E3E8F0'}];
+  const groups=defs.map(d=>({...d,v:0}));
+  unitsInScope().filter(u=>u.type.slice(0,1)!=='③').forEach(u=>{
+    const hasStd=u.stdCap!=null&&u.stdCap>0,r=hasStd?actualCapOf(u)/u.stdCap:null;
+    const t=gradeText(r,hasStd),g=groups.find(x=>x.k===t)||groups.find(x=>x.k==='待填报');g.v++;
+  });
+  const total=groups.reduce((a,b)=>a+b.v,0)||1,cx=W/2,cy=H/2-4,R=104;
+  for(let i=0;i<60;i++){const ang=(i/60)*360-90,rad=ang*Math.PI/180,L=i%5===0;el(s,'line',{x1:cx+Math.cos(rad)*(R+12),y1:cy+Math.sin(rad)*(R+12),x2:cx+Math.cos(rad)*(R+(L?22:17)),y2:cy+Math.sin(rad)*(R+(L?22:17)),stroke:L?FAINT:GRID,'stroke-width':L?1.2:.6})}
+  let acc=-90;
+  groups.filter(g=>g.v>0).forEach(g=>{const sweep=(g.v/total)*360,a0=acc*Math.PI/180,a1=(acc+sweep)*Math.PI/180,large=sweep>180?1:0;
+    const d=`M ${cx} ${cy} L ${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A ${R} ${R} 0 ${large} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} Z`;
+    const p=el(s,'path',{d:d,fill:g.c,opacity:.92});tip(p,`${g.k} ${g.v} 个单元 · ${(g.v/total*100).toFixed(1)}%`);
+    const mid=(a0+a1)/2,rr=R*.62,light=(g.c===FAINTDATA||g.c==='#B8C4D8'||g.c==='#E3E8F0');
+    txt(s,{x:cx+Math.cos(mid)*rr,y:cy+Math.sin(mid)*rr+3,'text-anchor':'middle','font-size':10,fill:light?TXT:'#fff','font-weight':800},String(g.v));acc+=sweep});
+  txt(s,{x:cx,y:cy-2,'text-anchor':'middle','font-size':15,fill:HERO,'font-weight':800},String(total));
+  txt(s,{x:cx,y:cy+14,'text-anchor':'middle','font-size':8,fill:FAINT},'生产单元 · 个');
+  capEl('leg2').innerHTML=groups.filter(g=>g.v>0).map(g=>`<span><i class="sq" style="background:${g.c}"></i>${g.k} ${g.v} 个</span>`).join('');
+}
+function drawC3(){
+  const host=capEl('c3');host.innerHTML='';const W=1200,s=host;
+  const rows=unitsInScope().filter(u=>u.stdCap>0&&u.type.slice(0,1)!=='③'&&actualCapOf(u)>0)
+    .map(u=>{const q=actualCapOf(u);return{name:u.name,rate:q/u.stdCap,q:q,d:u.stdCap}}).sort((a,b)=>b.rate-a.rate);
+  // 画布高度按实际行数自适应，条形铺满容器，无大片留白
+  const cols=2,perCol=Math.max(1,Math.ceil(rows.length/cols)),rh=30,top=34,bottom=46;
+  const H=Math.max(210,top+perCol*rh+bottom);
+  host.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(!rows.length){txt(s,{x:W/2,y:H/2,'text-anchor':'middle','font-size':16,fill:FAINT},'尚未填报——在下方「全部门店收件填报」区填入门店收件量后，这里将显示各单元实际产能负荷排行');return}
+  const cw=W/cols-20,labelW=132,barW=cw-labelW-88;
+  rows.forEach((r,i)=>{const ci=Math.floor(i/perCol),ri=i%perCol,bx=ci*cw+10,by=top+ri*rh;
+    txt(s,{x:bx+labelW-10,y:by+13,'text-anchor':'end','font-size':10.5,fill:TXT},r.name);
+    el(s,'rect',{x:bx+labelW,y:by+2,width:barW,height:17,fill:'rgba(8,31,92,.08)',rx:3});
+    const bw=Math.min(barW,(r.rate/1.3)*barW),col=r.rate>=1.2?WARN:(r.rate>=.95?HERO:(r.rate>=.7?DATA2:FAINTDATA));
+    const b=el(s,'rect',{x:bx+labelW,y:by+2,width:bw,height:17,fill:col,rx:3});tip(b,`${r.name} 实际产能 ${fmt(r.q)} ÷ 标准产能 ${fmt(r.d)} = ${(r.rate*100).toFixed(1)}%（${gradeText(r.rate,true)}）`);
+    txt(s,{x:bx+labelW+barW+8,y:by+15,'font-size':11,fill:col,'font-weight':800},(r.rate*100).toFixed(0)+'%')});
+  txt(s,{x:W/2,y:H-12,'text-anchor':'middle','font-size':10,fill:FAINT},'红棕 超负荷 ≥120% · 深蓝 满负荷 95%~120% · 中蓝 中负荷 70%~95% · 浅蓝 低负荷 <70%');
+}
+function renderDetails(){
+  capEl('eqn').textContent='共 '+DATA.equip.length+' 行';capEl('pen').textContent='共 '+DATA.people.length+' 行';
+  capEl('eqb').innerHTML=DATA.equip.map(r=>{if(r.length<14)r=r.concat(Array(14-r.length).fill(null));
+    return `<tr><td class="l">${r[0]||''}</td><td class="l">${r[2]||'—'}</td><td class="l">${r[3]||''}</td><td>${r[4]??''}</td><td>${r[5]??''}</td><td>${r[6]??''}</td><td>${r[9]??''}</td><td>${r[11]??''}</td><td>${r[12]||''}</td></tr>`}).join('');
+  capEl('peb').innerHTML=DATA.people.map(r=>{if(r.length<9)r=r.concat(Array(9-r.length).fill(null));const sk=v=>v?`<span class="skill s-${v}">${v}</span>`:'<span class="na">—</span>';
+    return `<tr><td class="l">${r[0]||''}</td><td class="l">${r[2]||''}</td><td>${sk(r[3])}</td><td>${sk(r[4])}</td><td>${sk(r[5])}</td><td>${sk(r[6])}</td><td>${r[7]??''}</td><td>${r[8]??''}</td></tr>`}).join('');
+}
+function renderAll(){renderKPI();renderTable();renderStores();drawC1();drawC2();drawC3()}
+function mount(){renderDetails();renderAll();}
+const CAP_API={mount:mount,setScope:setScope,setStoreType:setStoreType,onStoreQty:onStoreQty,clearAll:clearAll,loadDemo:loadDemo,exportCSV:exportCSV};
+try{document.documentElement.dataset.capReady='1';if(location.hash.indexOf('capacity')>=0){setTimeout(mount,0);}}catch(e){}
+return CAP_API;
+})();
+
+</script>
 </body>
 </html>
