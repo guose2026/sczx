@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:32:00.004Z",
+  "updatedAt": "2026-11-29T16:32:07.423Z",
   "list": [
     {
       "id": 1,
@@ -834,12 +834,12 @@
       "unit": "fabricStd",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "刘艳林",
       "dueDate": "2026-11-13",
       "note": "解决一台",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:32:05.466Z"
     },
     {
       "id": 64,
