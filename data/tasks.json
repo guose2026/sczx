@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:34:23.450Z",
+  "updatedAt": "2026-11-29T16:34:28.175Z",
   "list": [
     {
       "id": 1,
@@ -232,12 +232,12 @@
       "unit": "fabricStd",
       "period": "today",
       "priority": "mid",
-      "status": "doing",
+      "status": "done",
       "owner": "曾青林/谢贤平/刘艳林",
       "dueDate": "2026-11-26",
       "note": "跟进中",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:34:25.575Z"
     },
     {
       "id": 20,
