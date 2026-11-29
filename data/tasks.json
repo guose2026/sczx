@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:31:55.788Z",
+  "updatedAt": "2026-11-29T16:32:00.004Z",
   "list": [
     {
       "id": 1,
@@ -792,12 +792,12 @@
       "unit": "leatherQc",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "杨德惠",
       "dueDate": "2026-11-03",
       "note": "",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:31:56.538Z"
     },
     {
       "id": 61,
