@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T15:53:48.639Z",
+  "updatedAt": "2026-11-29T15:55:15.336Z",
   "list": [
     {
       "id": 1,
@@ -610,12 +610,12 @@
       "unit": "techDept",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "",
       "dueDate": "2026-11-20",
       "note": "1、梳理完过往的产品研发进度（后半部分被界面遮挡，待确认）",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T15:55:14.098Z"
     },
     {
       "id": 48,
