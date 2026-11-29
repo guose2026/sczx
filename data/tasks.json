@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:32:07.423Z",
+  "updatedAt": "2026-11-29T16:34:02.762Z",
   "list": [
     {
       "id": 1,
@@ -848,12 +848,12 @@
       "unit": "center",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "刘艳林",
       "dueDate": "2026-11-13",
       "note": "11.13已提交需求；11.17开始处理；11.26开始测试，品控岗位反馈有提速",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:34:01.907Z"
     },
     {
       "id": 66,
