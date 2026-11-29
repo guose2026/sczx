@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:34:28.175Z",
+  "updatedAt": "2026-11-29T16:34:39.987Z",
   "list": [
     {
       "id": 1,
@@ -428,12 +428,12 @@
       "unit": "center",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "刘艳林/谢贤平",
       "dueDate": "2026-11-30",
       "note": "各板块持续跟进",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:34:36.663Z"
     },
     {
       "id": 34,
