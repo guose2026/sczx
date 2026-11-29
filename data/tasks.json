@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:31:37.617Z",
+  "updatedAt": "2026-11-29T16:31:42.273Z",
   "list": [
     {
       "id": 1,
@@ -722,12 +722,12 @@
       "unit": "center",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "数字信息部",
       "dueDate": "2026-11-03",
       "note": "",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:31:39.408Z"
     },
     {
       "id": 56,
