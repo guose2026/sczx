@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:34:57.848Z",
+  "updatedAt": "2026-11-29T16:35:03.460Z",
   "list": [
     {
       "id": 1,
@@ -540,12 +540,12 @@
       "unit": "center",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "",
       "dueDate": "2026-11-09",
       "note": "11月6日内部会议商议共识，11月9日月会向公司汇报后定调五项职能：生产交付（质量/时效/产能）、技术兜底（产品研发/工艺迭代/工序改良）、专业赋能（面向门店一线提供专业知识）",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:35:00.680Z"
     },
     {
       "id": 42,
