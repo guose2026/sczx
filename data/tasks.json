@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:23:55.957Z",
+  "updatedAt": "2026-11-29T16:31:17.697Z",
   "list": [
     {
       "id": 1,
@@ -1016,12 +1016,12 @@
       "unit": "center",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "谢贤平、刘艳林",
       "dueDate": "2026-11-01",
       "note": "",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:31:15.178Z"
     },
     {
       "id": 1795967198496,
