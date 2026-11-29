@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T14:19:59.061Z",
+  "updatedAt": "2026-11-29T15:31:46.225Z",
   "list": [
     {
       "id": 1,
@@ -11,19 +11,9 @@
       "status": "done",
       "owner": "杨海林",
       "dueDate": "2026-11-13",
-      "note": "联合各片区经理"
-    },
-    {
-      "id": 2,
-      "title": "洗料化料迭代与改进计划；研发室盘点：团队能力、精力、成果、正在进行的单品、卡点、解决方案、产品进度等",
-      "duty": "tech",
-      "unit": "techDept",
-      "period": "today",
-      "priority": "high",
-      "status": "done",
-      "owner": "曾青林/李志江",
-      "dueDate": "2026-11-15",
-      "note": "持续进行"
+      "note": "联合各片区经理",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 3,
@@ -35,7 +25,9 @@
       "status": "done",
       "owner": "杨海林",
       "dueDate": "2026-11-15",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 4,
@@ -47,7 +39,9 @@
       "status": "done",
       "owner": "曾青林",
       "dueDate": "2026-11-17",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 5,
@@ -59,7 +53,9 @@
       "status": "done",
       "owner": "杨海林",
       "dueDate": "2026-11-17",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 6,
@@ -71,7 +67,9 @@
       "status": "done",
       "owner": "刘艳林",
       "dueDate": "2026-11-17",
-      "note": "11-17在运营生产协调群已同步相关要求给黎一繁总和周英总"
+      "note": "11-17在运营生产协调群已同步相关要求给黎一繁总和周英总",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 7,
@@ -83,7 +81,9 @@
       "status": "done",
       "owner": "刘艳林/曾青林",
       "dueDate": "2026-11-18",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 8,
@@ -95,7 +95,9 @@
       "status": "done",
       "owner": "曾青林/刘艳林",
       "dueDate": "2026-11-19",
-      "note": "正在做规划初版，25号初版完成"
+      "note": "正在做规划初版，25号初版完成",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 9,
@@ -107,7 +109,9 @@
       "status": "done",
       "owner": "杨海林",
       "dueDate": "2026-11-19",
-      "note": "19日中午"
+      "note": "19日中午",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 10,
@@ -119,19 +123,9 @@
       "status": "done",
       "owner": "刘艳林",
       "dueDate": "2026-11-19",
-      "note": ""
-    },
-    {
-      "id": 11,
-      "title": "与李成亮确定生产上架率计算规则（上架时按日期还是按准确时间点）",
-      "duty": "delivery",
-      "unit": "center",
-      "period": "today",
-      "priority": "mid",
-      "status": "doing",
-      "owner": "",
-      "dueDate": "2026-11-20",
-      "note": "跟进中"
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 12,
@@ -143,7 +137,9 @@
       "status": "done",
       "owner": "",
       "dueDate": "2026-11-20",
-      "note": "跟进中"
+      "note": "跟进中",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 13,
@@ -155,7 +151,9 @@
       "status": "done",
       "owner": "",
       "dueDate": "2026-11-20",
-      "note": "跟进中"
+      "note": "跟进中",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 14,
@@ -167,7 +165,9 @@
       "status": "todo",
       "owner": "刘艳林/谢贤平",
       "dueDate": "2026-11-19",
-      "note": "薪酬绩效，制度定版，SOP延后一天，11月26日跟进"
+      "note": "薪酬绩效，制度定版，SOP延后一天，11月26日跟进",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 15,
@@ -179,7 +179,9 @@
       "status": "done",
       "owner": "曾青林",
       "dueDate": "2026-11-19",
-      "note": "已提醒，待进一步跟进"
+      "note": "已提醒，待进一步跟进",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 16,
@@ -191,7 +193,9 @@
       "status": "doing",
       "owner": "刘艳林/曾青林/杨彩凌等",
       "dueDate": "2026-11-20",
-      "note": "跟进中"
+      "note": "跟进中",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 17,
@@ -203,7 +207,9 @@
       "status": "done",
       "owner": "刘艳林/曾青林/杨彩凌等",
       "dueDate": "2026-11-20",
-      "note": "11.25已经提交给数据中台"
+      "note": "11.25已经提交给数据中台",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 18,
@@ -215,7 +221,9 @@
       "status": "done",
       "owner": "谢贤平",
       "dueDate": "2026-11-25",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 19,
@@ -227,7 +235,9 @@
       "status": "doing",
       "owner": "曾青林/谢贤平/刘艳林",
       "dueDate": "2026-11-26",
-      "note": "跟进中"
+      "note": "跟进中",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 20,
@@ -239,7 +249,9 @@
       "status": "done",
       "owner": "曾青林",
       "dueDate": "2026-11-26",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 21,
@@ -251,7 +263,9 @@
       "status": "done",
       "owner": "杨德惠",
       "dueDate": "2026-11-26",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 22,
@@ -263,7 +277,9 @@
       "status": "done",
       "owner": "杨海林",
       "dueDate": "2026-11-26",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 23,
@@ -275,7 +291,9 @@
       "status": "done",
       "owner": "杨海林",
       "dueDate": "2026-11-26",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 24,
@@ -287,7 +305,9 @@
       "status": "done",
       "owner": "杨海林",
       "dueDate": "2026-11-26",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 25,
@@ -299,7 +319,9 @@
       "status": "todo",
       "owner": "谢贤平",
       "dueDate": "2026-11-27",
-      "note": "衣物板块测试提前，友友测试延后"
+      "note": "衣物板块测试提前，友友测试延后",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 26,
@@ -311,7 +333,9 @@
       "status": "todo",
       "owner": "谢贤平",
       "dueDate": "2026-11-27",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 27,
@@ -323,7 +347,9 @@
       "status": "todo",
       "owner": "谢贤平/杨海林",
       "dueDate": "2026-11-29",
-      "note": "初版设备产能盘点已完成，需要完善人效产能"
+      "note": "初版设备产能盘点已完成，需要完善人效产能",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 28,
@@ -335,7 +361,9 @@
       "status": "todo",
       "owner": "杨海林/谢贤平",
       "dueDate": "2026-11-29",
-      "note": "有机器初版，人效产能待预估，和上面的全公司产能一起出"
+      "note": "有机器初版，人效产能待预估，和上面的全公司产能一起出",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 29,
@@ -347,7 +375,9 @@
       "status": "done",
       "owner": "曾青林",
       "dueDate": "2026-11-29",
-      "note": "周会会议确认了测算逻辑"
+      "note": "周会会议确认了测算逻辑",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 30,
@@ -359,7 +389,9 @@
       "status": "done",
       "owner": "谢贤平/刘艳林",
       "dueDate": "2026-11-30",
-      "note": "各软件、工具升级"
+      "note": "各软件、工具升级",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 31,
@@ -371,7 +403,9 @@
       "status": "todo",
       "owner": "刘艳林",
       "dueDate": "2026-11-30",
-      "note": "每日巡检"
+      "note": "每日巡检",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 32,
@@ -383,7 +417,9 @@
       "status": "todo",
       "owner": "刘艳林/谢贤平",
       "dueDate": "2026-11-30",
-      "note": "各板块持续跟进"
+      "note": "各板块持续跟进",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 33,
@@ -395,7 +431,9 @@
       "status": "todo",
       "owner": "刘艳林/谢贤平",
       "dueDate": "2026-11-30",
-      "note": "各板块持续跟进"
+      "note": "各板块持续跟进",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 34,
@@ -407,7 +445,9 @@
       "status": "done",
       "owner": "刘艳林",
       "dueDate": "2026-11-30",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 35,
@@ -419,7 +459,9 @@
       "status": "todo",
       "owner": "杨德惠",
       "dueDate": "2026-11-30",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 36,
@@ -431,7 +473,9 @@
       "status": "todo",
       "owner": "谢贤平/刘艳林",
       "dueDate": "2026-12-31",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 37,
@@ -443,7 +487,9 @@
       "status": "todo",
       "owner": "刘艳林/谢贤平",
       "dueDate": "2026-12-31",
-      "note": "各版块持续推进"
+      "note": "各版块持续推进",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 38,
@@ -455,7 +501,9 @@
       "status": "todo",
       "owner": "曾青林",
       "dueDate": "",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 39,
@@ -467,7 +515,9 @@
       "status": "done",
       "owner": "曾青林",
       "dueDate": "",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 40,
@@ -479,7 +529,9 @@
       "status": "todo",
       "owner": "曾青林",
       "dueDate": "",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 41,
@@ -491,7 +543,9 @@
       "status": "todo",
       "owner": "",
       "dueDate": "2026-11-09",
-      "note": "11月6日内部会议商议共识，11月9日月会向公司汇报后定调五项职能：生产交付（质量/时效/产能）、技术兜底（产品研发/工艺迭代/工序改良）、专业赋能（面向门店一线提供专业知识）"
+      "note": "11月6日内部会议商议共识，11月9日月会向公司汇报后定调五项职能：生产交付（质量/时效/产能）、技术兜底（产品研发/工艺迭代/工序改良）、专业赋能（面向门店一线提供专业知识）",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 42,
@@ -503,7 +557,9 @@
       "status": "todo",
       "owner": "",
       "dueDate": "",
-      "note": "1、将6S管理要求纳入早会；2、完成4个库房的整理"
+      "note": "1、将6S管理要求纳入早会；2、完成4个库房的整理",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 43,
@@ -515,19 +571,9 @@
       "status": "todo",
       "owner": "",
       "dueDate": "",
-      "note": "在各类会议上与管理团队和全员共识生产中心倡导的专业、服务意识、团队协作"
-    },
-    {
-      "id": 44,
-      "title": "盘点全公司产能",
-      "duty": "delivery",
-      "unit": "center",
-      "period": "today",
-      "priority": "mid",
-      "status": "todo",
-      "owner": "",
-      "dueDate": "2026-11-30",
-      "note": ""
+      "note": "在各类会议上与管理团队和全员共识生产中心倡导的专业、服务意识、团队协作",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 45,
@@ -539,7 +585,9 @@
       "status": "todo",
       "owner": "",
       "dueDate": "2026-11-30",
-      "note": "1、水洗区吊杆安装完成；2、申请采购晾衣杆（水洗机区域双排定制）；3、完成鞋奢洗工位电源安装；4、申请采购工作手机（织物组1台、友友3台，未完成项待确认）"
+      "note": "1、水洗区吊杆安装完成；2、申请采购晾衣杆（水洗机区域双排定制）；3、完成鞋奢洗工位电源安装；4、申请采购工作手机（织物组1台、友友3台，未完成项待确认）",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 46,
@@ -551,7 +599,9 @@
       "status": "todo",
       "owner": "",
       "dueDate": "",
-      "note": "1、联合数字信息部调整云隐系统上架时出合格检即点即出，实现即时确认；2、有线扫码枪升级为无线扫码枪；3、调整友友品控区域门店标识牌张贴位置，便于快速识别"
+      "note": "1、联合数字信息部调整云隐系统上架时出合格检即点即出，实现即时确认；2、有线扫码枪升级为无线扫码枪；3、调整友友品控区域门店标识牌张贴位置，便于快速识别",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 47,
@@ -563,7 +613,9 @@
       "status": "todo",
       "owner": "",
       "dueDate": "2026-11-20",
-      "note": "1、梳理完过往的产品研发进度（后半部分被界面遮挡，待确认）"
+      "note": "1、梳理完过往的产品研发进度（后半部分被界面遮挡，待确认）",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 48,
@@ -575,7 +627,9 @@
       "status": "todo",
       "owner": "谢贤平",
       "dueDate": "2026-11-03",
-      "note": "11.3和强哥面谈，已建群并联系设备供应商"
+      "note": "11.3和强哥面谈，已建群并联系设备供应商",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 49,
@@ -587,7 +641,9 @@
       "status": "done",
       "owner": "谭飞",
       "dueDate": "2026-11-02",
-      "note": "11.2面谈实地了解，已建群跟进；11.17施工改造"
+      "note": "11.2面谈实地了解，已建群跟进；11.17施工改造",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 50,
@@ -599,7 +655,9 @@
       "status": "todo",
       "owner": "谭飞",
       "dueDate": "2026-11-03",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 51,
@@ -611,7 +669,9 @@
       "status": "todo",
       "owner": "谭飞",
       "dueDate": "2026-11-03",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 52,
@@ -623,7 +683,9 @@
       "status": "todo",
       "owner": "",
       "dueDate": "2026-11-03",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 53,
@@ -635,7 +697,9 @@
       "status": "todo",
       "owner": "采购",
       "dueDate": "2026-11-03",
-      "note": "已和新采购李雪建立联系做了催促"
+      "note": "已和新采购李雪建立联系做了催促",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 54,
@@ -647,7 +711,9 @@
       "status": "todo",
       "owner": "采购",
       "dueDate": "2026-11-03",
-      "note": "需要时可从去生产的门店（紫荆店）调拨"
+      "note": "需要时可从去生产的门店（紫荆店）调拨",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 55,
@@ -659,7 +725,9 @@
       "status": "todo",
       "owner": "数字信息部",
       "dueDate": "2026-11-03",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 56,
@@ -671,7 +739,9 @@
       "status": "done",
       "owner": "采购",
       "dueDate": "2026-11-03",
-      "note": "暂时采用采购提醒+杨德惠关注的方式临时解决"
+      "note": "暂时采用采购提醒+杨德惠关注的方式临时解决",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 57,
@@ -683,7 +753,9 @@
       "status": "todo",
       "owner": "运营",
       "dueDate": "2026-11-03",
-      "note": "11.17发出调整建议"
+      "note": "11.17发出调整建议",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 58,
@@ -695,7 +767,9 @@
       "status": "todo",
       "owner": "采购",
       "dueDate": "2026-11-03",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 59,
@@ -707,7 +781,9 @@
       "status": "done",
       "owner": "杨海林、杨德惠",
       "dueDate": "2026-11-03",
-      "note": "惠惠承诺本周四11.5之内完成整理"
+      "note": "惠惠承诺本周四11.5之内完成整理",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 60,
@@ -719,7 +795,9 @@
       "status": "todo",
       "owner": "杨德惠",
       "dueDate": "2026-11-03",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 61,
@@ -731,7 +809,9 @@
       "status": "todo",
       "owner": "刘艳林",
       "dueDate": "2026-11-03",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 62,
@@ -743,7 +823,9 @@
       "status": "todo",
       "owner": "谢贤平",
       "dueDate": "2026-11-13",
-      "note": "邀请周英总11月19号一起实地调研"
+      "note": "邀请周英总11月19号一起实地调研",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 63,
@@ -755,7 +837,9 @@
       "status": "todo",
       "owner": "刘艳林",
       "dueDate": "2026-11-13",
-      "note": "解决一台"
+      "note": "解决一台",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 64,
@@ -767,19 +851,9 @@
       "status": "todo",
       "owner": "刘艳林",
       "dueDate": "2026-11-13",
-      "note": "11.13已提交需求；11.17开始处理；11.26开始测试，品控岗位反馈有提速"
-    },
-    {
-      "id": 65,
-      "title": "全公司产能的盘点及建档，月底前完成",
-      "duty": "delivery",
-      "unit": "center",
-      "period": "today",
-      "priority": "mid",
-      "status": "todo",
-      "owner": "谢贤平、刘艳林",
-      "dueDate": "2026-11-01",
-      "note": ""
+      "note": "11.13已提交需求；11.17开始处理；11.26开始测试，品控岗位反馈有提速",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 66,
@@ -791,7 +865,9 @@
       "status": "done",
       "owner": "刘艳林",
       "dueDate": "2026-11-10",
-      "note": "11.13已完成"
+      "note": "11.13已完成",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 67,
@@ -803,7 +879,9 @@
       "status": "todo",
       "owner": "刘艳林、杨海林",
       "dueDate": "2026-11-22",
-      "note": "双排杆还没有做来，其他的完成了"
+      "note": "双排杆还没有做来，其他的完成了",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 68,
@@ -815,7 +893,9 @@
       "status": "done",
       "owner": "刘艳林",
       "dueDate": "2026-11-24",
-      "note": "11.24已经完成"
+      "note": "11.24已经完成",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 69,
@@ -827,7 +907,9 @@
       "status": "done",
       "owner": "杨海林",
       "dueDate": "2026-11-22",
-      "note": "11.24开始执行，自23号门店收件的奢洗全部配单发回"
+      "note": "11.24开始执行，自23号门店收件的奢洗全部配单发回",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 70,
@@ -839,7 +921,9 @@
       "status": "todo",
       "owner": "刘艳林",
       "dueDate": "2026-11-24",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 71,
@@ -851,7 +935,9 @@
       "status": "todo",
       "owner": "刘艳林、李志江",
       "dueDate": "2026-11-24",
-      "note": "共享表格建立，补充内容中"
+      "note": "共享表格建立，补充内容中",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 72,
@@ -863,7 +949,9 @@
       "status": "todo",
       "owner": "",
       "dueDate": "2026-11-24",
-      "note": ""
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     },
     {
       "id": 73,
@@ -875,7 +963,79 @@
       "status": "done",
       "owner": "刘艳林、杨德惠",
       "dueDate": "2026-11-25",
-      "note": "当日即开始使用"
+      "note": "当日即开始使用",
+      "createdAt": null,
+      "doneAt": null
+    },
+    {
+      "id": 1795880726427,
+      "createdAt": "2026-11-28T15:45:26.253Z",
+      "doneAt": null,
+      "title": "完成重庆公司的事故救治表格的设计更新",
+      "duty": "tech",
+      "unit": "cq",
+      "period": "today",
+      "priority": "mid",
+      "owner": "刘艳林",
+      "dueDate": "2026-11-30",
+      "status": "doing",
+      "note": ""
+    },
+    {
+      "id": 2,
+      "title": "洗料化料迭代与改进计划；研发室盘点：团队能力、精力、成果、正在进行的单品、卡点、解决方案、产品进度等",
+      "duty": "tech",
+      "unit": "techDept",
+      "period": "today",
+      "priority": "high",
+      "status": "done",
+      "owner": "曾青林/李志江",
+      "dueDate": "2026-11-15",
+      "note": "持续进行",
+      "createdAt": null,
+      "doneAt": null
+    },
+    {
+      "id": 11,
+      "title": "与李成亮确定生产上架率计算规则（上架时按日期还是按准确时间点）",
+      "duty": "delivery",
+      "unit": "center",
+      "period": "today",
+      "priority": "mid",
+      "status": "doing",
+      "owner": "",
+      "dueDate": "2026-11-20",
+      "note": "跟进中",
+      "createdAt": null,
+      "doneAt": null
+    },
+    {
+      "id": 44,
+      "title": "盘点全公司产能",
+      "duty": "delivery",
+      "unit": "center",
+      "period": "today",
+      "priority": "mid",
+      "status": "todo",
+      "owner": "",
+      "dueDate": "2026-11-30",
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
+    },
+    {
+      "id": 65,
+      "title": "全公司产能的盘点及建档，月底前完成",
+      "duty": "delivery",
+      "unit": "center",
+      "period": "today",
+      "priority": "mid",
+      "status": "todo",
+      "owner": "谢贤平、刘艳林",
+      "dueDate": "2026-11-01",
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
     }
   ]
 }
