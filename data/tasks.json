@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T15:50:29.530Z",
+  "updatedAt": "2026-11-29T15:53:48.639Z",
   "list": [
     {
       "id": 1,
@@ -652,7 +652,7 @@
       "unit": "fabricStd",
       "period": "today",
       "priority": "mid",
-      "status": "doing",
+      "status": "todo",
       "owner": "谭飞",
       "dueDate": "2026-11-03",
       "note": "",
@@ -666,7 +666,7 @@
       "unit": "leatherQc",
       "period": "today",
       "priority": "mid",
-      "status": "doing",
+      "status": "todo",
       "owner": "谭飞",
       "dueDate": "2026-11-03",
       "note": "",
@@ -694,7 +694,7 @@
       "unit": "leatherQc",
       "period": "today",
       "priority": "mid",
-      "status": "doing",
+      "status": "todo",
       "owner": "采购",
       "dueDate": "2026-11-03",
       "note": "已和新采购李雪建立联系做了催促",
@@ -750,12 +750,12 @@
       "unit": "fabricStd",
       "period": "today",
       "priority": "mid",
-      "status": "done",
+      "status": "todo",
       "owner": "运营",
       "dueDate": "2026-11-03",
       "note": "11.17发出调整建议",
       "createdAt": null,
-      "doneAt": "2026-11-29T15:50:26.703Z"
+      "doneAt": null
     },
     {
       "id": 58,
@@ -792,12 +792,12 @@
       "unit": "leatherQc",
       "period": "today",
       "priority": "mid",
-      "status": "done",
+      "status": "todo",
       "owner": "杨德惠",
       "dueDate": "2026-11-03",
       "note": "",
       "createdAt": null,
-      "doneAt": "2026-11-29T15:49:33.007Z"
+      "doneAt": null
     },
     {
       "id": 61,
@@ -834,12 +834,12 @@
       "unit": "fabricStd",
       "period": "today",
       "priority": "mid",
-      "status": "done",
+      "status": "todo",
       "owner": "刘艳林",
       "dueDate": "2026-11-13",
       "note": "解决一台",
       "createdAt": null,
-      "doneAt": "2026-11-29T15:49:36.578Z"
+      "doneAt": null
     },
     {
       "id": 64,
@@ -876,12 +876,12 @@
       "unit": "techDept",
       "period": "today",
       "priority": "mid",
-      "status": "done",
+      "status": "todo",
       "owner": "刘艳林、杨海林",
       "dueDate": "2026-11-22",
       "note": "双排杆还没有做来，其他的完成了",
       "createdAt": null,
-      "doneAt": "2026-11-29T15:49:44.470Z"
+      "doneAt": null
     },
     {
       "id": 68,
@@ -1010,32 +1010,18 @@
       "doneAt": null
     },
     {
-      "id": 44,
-      "title": "盘点全公司产能",
-      "duty": "delivery",
-      "unit": "center",
-      "period": "today",
-      "priority": "mid",
-      "status": "todo",
-      "owner": "",
-      "dueDate": "2026-11-30",
-      "note": "",
-      "createdAt": null,
-      "doneAt": null
-    },
-    {
       "id": 65,
       "title": "全公司产能的盘点及建档，月底前完成",
       "duty": "delivery",
       "unit": "center",
       "period": "today",
       "priority": "mid",
-      "status": "done",
+      "status": "todo",
       "owner": "谢贤平、刘艳林",
       "dueDate": "2026-11-01",
       "note": "",
       "createdAt": null,
-      "doneAt": "2026-11-29T15:49:55.007Z"
+      "doneAt": null
     },
     {
       "id": 1795967198496,
@@ -1078,6 +1064,34 @@
       "dueDate": "2026-11-30",
       "status": "todo",
       "note": "对接数据中台"
+    },
+    {
+      "id": 44,
+      "title": "盘点全公司产能",
+      "duty": "delivery",
+      "unit": "center",
+      "period": "today",
+      "priority": "mid",
+      "status": "todo",
+      "owner": "",
+      "dueDate": "2026-11-30",
+      "note": "",
+      "createdAt": null,
+      "doneAt": null
+    },
+    {
+      "id": 1795967620829,
+      "createdAt": "2026-11-29T15:53:40.794Z",
+      "doneAt": null,
+      "title": "部门周会",
+      "duty": "mgmt",
+      "unit": "center",
+      "period": "week",
+      "priority": "high",
+      "owner": "谢贤平、刘艳林",
+      "dueDate": "2026-11-30",
+      "status": "todo",
+      "note": "生产安全、五项职能、友友的生产秩序恢复（问题鞋子的登记和同步）、与运营的同步、表扬曾老师、海林、德惠的抢险和整理"
     }
   ]
 }
