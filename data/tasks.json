@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:34:17.854Z",
+  "updatedAt": "2026-11-29T16:34:23.450Z",
   "list": [
     {
       "id": 1,
@@ -932,12 +932,12 @@
       "unit": "techDept",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "刘艳林、李志江",
       "dueDate": "2026-11-24",
       "note": "共享表格建立，补充内容中",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:34:22.254Z"
     },
     {
       "id": 72,
