@@ -1514,7 +1514,6 @@ function renderKPI(){
     {t:'门店收件量',v:fmt(s.recv),u:`件/日 · ${s.filled}/${s.storeN} 门店填报`,c:'filled'},
     {t:'实际产能',v:fmt(s.actualCap),u:`件/日 · 含归集 · 成都 ${fmt(s.actualCapStd)}`,c:''},
     {t:'剩余产能',v:s.stdCap?fmt(s.stdCap-s.actualCapStd):'—',u:'件/日 · 标准−实际',c:''},
-    {t:'卫星店',v:String(s.sat),u:'家 · 有设备无人员',c:'design'},
     {t:'产能冗余',v:fmt(s.equipCap-s.stdCap),u:'件/日 · 设备−标准',c:''}
   ];
   capEl('kpis').innerHTML=cards.map(c=>`<div class="kpi pop ${c.c}"><div class="t">${c.t}</div><div class="v">${c.v}</div><div class="u">${c.u}</div></div>`).join('');
