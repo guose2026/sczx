@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:21:50.434Z",
+  "updatedAt": "2026-11-29T16:22:53.997Z",
   "list": [
     {
       "id": 1,
@@ -624,7 +624,7 @@
       "unit": "leatherQc",
       "period": "today",
       "priority": "mid",
-      "status": "doing",
+      "status": "todo",
       "owner": "谢贤平",
       "dueDate": "2026-11-03",
       "note": "11.3和强哥面谈，已建群并联系设备供应商",
