@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:34:02.762Z",
+  "updatedAt": "2026-11-29T16:34:08.392Z",
   "list": [
     {
       "id": 1,
@@ -162,12 +162,12 @@
       "unit": "leatherQc",
       "period": "today",
       "priority": "high",
-      "status": "todo",
+      "status": "done",
       "owner": "刘艳林/谢贤平",
       "dueDate": "2026-11-19",
       "note": "薪酬绩效，制度定版，SOP延后一天，11月26日跟进",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:34:07.402Z"
     },
     {
       "id": 15,
