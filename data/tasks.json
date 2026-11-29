@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:34:08.392Z",
+  "updatedAt": "2026-11-29T16:34:17.854Z",
   "list": [
     {
       "id": 1,
@@ -876,12 +876,12 @@
       "unit": "techDept",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "刘艳林、杨海林",
       "dueDate": "2026-11-22",
       "note": "双排杆还没有做来，其他的完成了",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:34:16.270Z"
     },
     {
       "id": 68,
