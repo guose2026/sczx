@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:31:22.137Z",
+  "updatedAt": "2026-11-29T16:31:32.136Z",
   "list": [
     {
       "id": 1,
@@ -666,7 +666,7 @@
       "unit": "leatherQc",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "doing",
       "owner": "谭飞",
       "dueDate": "2026-11-03",
       "note": "",
