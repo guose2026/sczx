@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:35:03.460Z",
+  "updatedAt": "2026-11-29T16:55:02.874Z",
   "list": [
     {
       "id": 1,
@@ -344,12 +344,12 @@
       "unit": "center",
       "period": "today",
       "priority": "high",
-      "status": "todo",
+      "status": "done",
       "owner": "谢贤平/杨海林",
       "dueDate": "2026-11-29",
       "note": "初版设备产能盘点已完成，需要完善人效产能",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:55:01.551Z"
     },
     {
       "id": 28,
