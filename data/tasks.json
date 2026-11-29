@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:31:51.676Z",
+  "updatedAt": "2026-11-29T16:31:55.788Z",
   "list": [
     {
       "id": 1,
@@ -750,12 +750,12 @@
       "unit": "fabricStd",
       "period": "today",
       "priority": "mid",
-      "status": "todo",
+      "status": "done",
       "owner": "运营",
       "dueDate": "2026-11-03",
       "note": "11.17发出调整建议",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-29T16:31:51.946Z"
     },
     {
       "id": 58,
