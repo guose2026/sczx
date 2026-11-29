@@ -513,6 +513,11 @@ function mergeById(local, remote){
   local.forEach(x=>map.set(x.id,x));
   return [...map.values()];
 }
+function mergePull(local, remote){
+  const map=new Map((local||[]).map(x=>[x.id,x]));
+  (remote||[]).forEach(x=>map.set(x.id,x));
+  return [...map.values()];
+}
 async function persistRemote(kind){
   if(!ghToken) return;
   const path=GH_FILE[kind]; const arr=kind==='tasks'?tasks:cases;
@@ -542,8 +547,8 @@ async function syncFromRepo(){
   ghStatus='connecting'; renderGhStatus();
   try{
     const [t,c]=await Promise.all([ghGet(GH_FILE.tasks).catch(()=>null), ghGet(GH_FILE.cases).catch(()=>null)]);
-    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=t.data.list; normalizeTasks(); saveLocal(); }
-    if(c&&c.data&&Array.isArray(c.data.list)){ cases=c.data.list; saveLocal(); }
+    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list); normalizeTasks(); saveLocal(); }
+    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list); saveLocal(); }
     ghStatus='ok';
   }catch(e){ ghStatus='error'; console.warn('repo load failed', e); }
   renderGhStatus();
