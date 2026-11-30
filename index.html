@@ -518,81 +518,94 @@ const CASE_CATS = {tool:{name:'工具创造'},process:{name:'工序迭代'},rd:{
 
 /* ================= 真实工作事项（源自企业微信三张表格：四季度待办 / 月度计划 / 待解决事项） ================= */
 const DEFAULT_TASKS = [
-{id:1,title:"生产人员、设备盘点（含重庆）",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"\u6768\u6d77\u6797",dueDate:"2026-11-13",note:"\u8054\u5408\u5404\u7247\u533a\u7ecf\u7406"},
-  {id:2,title:"洗料化料迭代与改进计划；研发室盘点：团队能力、精力、成果、正在进行的单品、卡点、解决方案、产品进度等",duty:"tech",unit:"techDept",period:"today",priority:"high",status:"done",owner:"\u66fe\u9752\u6797/\u674e\u5fd7\u6c5f",dueDate:"2026-11-15",note:"\u6301\u7eed\u8fdb\u884c"},
-  {id:3,title:"织物板块更衣室整理",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"\u6768\u6d77\u6797",dueDate:"2026-11-15",note:""},
-  {id:4,title:"救治提成比例设计（管理人员、登记人员、团建费用等提成比例）出初版，会议商定后按流程走公函",duty:"mgmt",unit:"techDept",period:"today",priority:"high",status:"done",owner:"\u66fe\u9752\u6797",dueDate:"2026-11-17",note:""},
-  {id:5,title:"奢洗衣物发送规则执行（生产中心奢洗回票，洗好打勾确认）",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"\u6768\u6d77\u6797",dueDate:"2026-11-17",note:""},
-  {id:6,title:"与运营中心沟通：瑕疵一对一沟通避免信息遗漏，门店找件必须在大群一一回复",duty:"delivery",unit:"audit",period:"today",priority:"high",status:"done",owner:"\u5218\u8273\u6797",dueDate:"2026-11-17",note:"11-17\u5728\u8fd0\u8425\u751f\u4ea7\u534f\u8c03\u7fa4\u5df2\u540c\u6b65\u76f8\u5173\u8981\u6c42\u7ed9\u9ece\u4e00\u7e41\u603b\u548c\u5468\u82f1\u603b"},
-  {id:7,title:"研发组专题会议",duty:"tech",unit:"techDept",period:"today",priority:"high",status:"done",owner:"\u5218\u8273\u6797/\u66fe\u9752\u6797",dueDate:"2026-11-18",note:""},
-  {id:8,title:"研发化料规划、洗洁精品产品研发情况汇报报告（名称明确、配方公开、进度进程规划、使用规划、生产批次等）",duty:"tech",unit:"techDept",period:"today",priority:"high",status:"done",owner:"\u66fe\u9752\u6797/\u5218\u8273\u6797",dueDate:"2026-11-19",note:"\u6b63\u5728\u505a\u89c4\u5212\u521d\u7248\uff0c25\u53f7\u521d\u7248\u5b8c\u6210"},
-  {id:9,title:"应少帅伙伴带教跟进（现状盘点、带教方案、时间规划）",duty:"empower",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"\u6768\u6d77\u6797",dueDate:"2026-11-19",note:"19\u65e5\u4e2d\u5348"},
-  {id:10,title:"救治智能表格设计",duty:"tech",unit:"techDept",period:"today",priority:"mid",status:"done",owner:"\u5218\u8273\u6797",dueDate:"2026-11-19",note:""},
-  {id:11,title:"与李成亮确定生产上架率计算规则（上架时按日期还是按准确时间点）",duty:"delivery",unit:"center",period:"today",priority:"mid",status:"doing",owner:"",dueDate:"2026-11-20",note:"\u8ddf\u8fdb\u4e2d"},
-  {id:12,title:"与李成亮明确救治、缝补等洗不物品（需粘毛去球包装）是否计入织物组生产件数，政策统一、全公司落实",duty:"mgmt",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"",dueDate:"2026-11-20",note:"\u8ddf\u8fdb\u4e2d"},
-  {id:13,title:"织物创意修复组收到的衣服到生产中心点移交（先与数字信息部确认，后与曾青林同步）",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"",dueDate:"2026-11-20",note:"\u8ddf\u8fdb\u4e2d"},
-  {id:14,title:"友友制度sop定版（尽量今天定版）",duty:"mgmt",unit:"leatherQc",period:"today",priority:"high",status:"todo",owner:"\u5218\u8273\u6797/\u8c22\u8d24\u5e73",dueDate:"2026-11-19",note:"\u85aa\u916c\u7ee9\u6548\uff0c\u5236\u5ea6\u5b9a\u7248\uff0cSOP\u5ef6\u540e\u4e00\u5929\uff0c11\u670826\u65e5\u8ddf\u8fdb"},
-  {id:15,title:"救治中心提成分配方案共识，走公函",duty:"mgmt",unit:"techDept",period:"today",priority:"high",status:"done",owner:"\u66fe\u9752\u6797",dueDate:"2026-11-19",note:"\u5df2\u63d0\u9192\uff0c\u5f85\u8fdb\u4e00\u6b65\u8ddf\u8fdb"},
-  {id:16,title:"各版块绩效考核表核对与优化，各版块负责人发表汇总后定版",duty:"mgmt",unit:"center",period:"today",priority:"high",status:"doing",owner:"\u5218\u8273\u6797/\u66fe\u9752\u6797/\u6768\u5f69\u51cc\u7b49",dueDate:"2026-11-20",note:"\u8ddf\u8fdb\u4e2d"},
-  {id:17,title:"生产和管理数据需求收集（与李成亮沟通，要求数据中台统计；各版块负责人收集汇总）",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"done",owner:"\u5218\u8273\u6797/\u66fe\u9752\u6797/\u6768\u5f69\u51cc\u7b49",dueDate:"2026-11-20",note:"11.25\u5df2\u7ecf\u63d0\u4ea4\u7ed9\u6570\u636e\u4e2d\u53f0"},
-  {id:18,title:"人才培养需要进行各版块能力盘点（专业能力、带教能力等）",duty:"talent",unit:"center",period:"today",priority:"high",status:"done",owner:"\u8c22\u8d24\u5e73",dueDate:"2026-11-25",note:""},
-  {id:19,title:"6S持续加强，休息室库房整理",duty:"mgmt",unit:"fabricStd",period:"today",priority:"mid",status:"doing",owner:"\u66fe\u9752\u6797/\u8c22\u8d24\u5e73/\u5218\u8273\u6797",dueDate:"2026-11-26",note:"\u8ddf\u8fdb\u4e2d"},
-  {id:20,title:"找袁太军聊透，定休假还是继续上班",duty:"talent",unit:"center",period:"today",priority:"high",status:"done",owner:"\u66fe\u9752\u6797",dueDate:"2026-11-26",note:""},
-  {id:21,title:"品控表格每天填在岗人数",duty:"delivery",unit:"leatherQc",period:"today",priority:"high",status:"done",owner:"\u6768\u5fb7\u60e0",dueDate:"2026-11-26",note:""},
-  {id:22,title:"天府长城等团单四件套单打钉签，群里通报",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"\u6768\u6d77\u6797",dueDate:"2026-11-26",note:""},
-  {id:23,title:"裤子异味问题回复运营中心",duty:"delivery",unit:"audit",period:"today",priority:"high",status:"done",owner:"\u6768\u6d77\u6797",dueDate:"2026-11-26",note:""},
-  {id:24,title:"奢洗时效规范：23号起奢洗全部洗完再派单回门店",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"\u6768\u6d77\u6797",dueDate:"2026-11-26",note:""},
-  {id:25,title:"洗鞋设备产能测试",duty:"delivery",unit:"leatherQc",period:"today",priority:"high",status:"todo",owner:"\u8c22\u8d24\u5e73",dueDate:"2026-11-27",note:"\u8863\u7269\u677f\u5757\u6d4b\u8bd5\u63d0\u524d\uff0c\u53cb\u53cb\u6d4b\u8bd5\u5ef6\u540e"},
-  {id:26,title:"生产中心师资库建立（岗位梳理、人才盘点、能力盘点）",duty:"talent",unit:"center",period:"today",priority:"mid",status:"todo",owner:"\u8c22\u8d24\u5e73",dueDate:"2026-11-27",note:""},
-  {id:27,title:"产能盘点完善：进行综合产能盘点，切合实际、可落地 + 友友产能盘点",duty:"delivery",unit:"center",period:"today",priority:"high",status:"todo",owner:"\u8c22\u8d24\u5e73/\u6768\u6d77\u6797",dueDate:"2026-11-29",note:"\u521d\u7248\u8bbe\u5907\u4ea7\u80fd\u76d8\u70b9\u5df2\u5b8c\u6210\uff0c\u9700\u8981\u5b8c\u5584\u4eba\u6548\u4ea7\u80fd"},
-  {id:28,title:"标洗、奢洗时效跑通数据测试，做出结论后讨论人员安排调整",duty:"delivery",unit:"center",period:"today",priority:"high",status:"todo",owner:"\u6768\u6d77\u6797/\u8c22\u8d24\u5e73",dueDate:"2026-11-29",note:"\u6709\u673a\u5668\u521d\u7248\uff0c\u4eba\u6548\u4ea7\u80fd\u5f85\u9884\u4f30\uff0c\u548c\u4e0a\u9762\u7684\u5168\u516c\u53f8\u4ea7\u80fd\u4e00\u8d77\u51fa"},
-  {id:29,title:"产能测算逻辑和参数把关",duty:"tech",unit:"techDept",period:"today",priority:"high",status:"done",owner:"\u66fe\u9752\u6797",dueDate:"2026-11-29",note:"\u5468\u4f1a\u4f1a\u8bae\u786e\u8ba4\u4e86\u6d4b\u7b97\u903b\u8f91"},
-  {id:30,title:"软件提升",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"done",owner:"\u8c22\u8d24\u5e73/\u5218\u8273\u6797",dueDate:"2026-11-30",note:"\u5404\u8f6f\u4ef6\u3001\u5de5\u5177\u5347\u7ea7"},
-  {id:31,title:"每日巡检制度",duty:"mgmt",unit:"audit",period:"today",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797",dueDate:"2026-11-30",note:"\u6bcf\u65e5\u5de1\u68c0"},
-  {id:32,title:"各板块制度SOP进行规范梳理",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797/\u8c22\u8d24\u5e73",dueDate:"2026-11-30",note:"\u5404\u677f\u5757\u6301\u7eed\u8ddf\u8fdb"},
-  {id:33,title:"共识会议管理方案",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797/\u8c22\u8d24\u5e73",dueDate:"2026-11-30",note:"\u5404\u677f\u5757\u6301\u7eed\u8ddf\u8fdb"},
-  {id:34,title:"蒲公英学院沟通课件问题",duty:"empower",unit:"center",period:"today",priority:"mid",status:"done",owner:"\u5218\u8273\u6797",dueDate:"2026-11-30",note:""},
-  {id:35,title:"皮革手工项目收件盘点（线上表格同步）",duty:"delivery",unit:"leatherQc",period:"today",priority:"high",status:"todo",owner:"\u6768\u5fb7\u60e0",dueDate:"2026-11-30",note:""},
-  {id:36,title:"厂区装修补齐",duty:"delivery",unit:"fabricStd",period:"quarter",priority:"mid",status:"todo",owner:"\u8c22\u8d24\u5e73/\u5218\u8273\u6797",dueDate:"2026-12-31",note:""},
-  {id:37,title:"各版块业务数字化管理推动",duty:"mgmt",unit:"center",period:"quarter",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797/\u8c22\u8d24\u5e73",dueDate:"2026-12-31",note:"\u5404\u7248\u5757\u6301\u7eed\u63a8\u8fdb"},
-  {id:38,title:"救治登记表数据盘点补录；救治类型统一四个字",duty:"tech",unit:"techDept",period:"long",priority:"high",status:"todo",owner:"\u66fe\u9752\u6797",dueDate:"",note:""},
-  {id:39,title:"产品研发一览表优化（节点、命名把关）",duty:"tech",unit:"techDept",period:"long",priority:"high",status:"done",owner:"\u66fe\u9752\u6797",dueDate:"",note:""},
-  {id:40,title:"去油王、洗鞋粉成本测算；用量费用记进产品档案",duty:"tech",unit:"techDept",period:"long",priority:"mid",status:"todo",owner:"\u66fe\u9752\u6797",dueDate:"",note:""},
-  {id:41,title:"和团队共识别新的生产中心的职能职责及定位",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"todo",owner:"",dueDate:"2026-11-09",note:"11\u67086\u65e5\u5185\u90e8\u4f1a\u8bae\u5546\u8bae\u5171\u8bc6\uff0c11\u67089\u65e5\u6708\u4f1a\u5411\u516c\u53f8\u6c47\u62a5\u540e\u5b9a\u8c03\u4e94\u9879\u804c\u80fd\uff1a\u751f\u4ea7\u4ea4\u4ed8\uff08\u8d28\u91cf/\u65f6\u6548/\u4ea7\u80fd\uff09\u3001\u6280\u672f\u515c\u5e95\uff08\u4ea7\u54c1\u7814\u53d1/\u5de5\u827a\u8fed\u4ee3/\u5de5\u5e8f\u6539\u826f\uff09\u3001\u4e13\u4e1a\u8d4b\u80fd\uff08\u9762\u5411\u95e8\u5e97\u4e00\u7ebf\u63d0\u4f9b\u4e13\u4e1a\u77e5\u8bc6\uff09"},
-  {id:42,title:"6S管理的升级强化",duty:"mgmt",unit:"fabricStd",period:"long",priority:"mid",status:"todo",owner:"",dueDate:"",note:"1\u3001\u5c066S\u7ba1\u7406\u8981\u6c42\u7eb3\u5165\u65e9\u4f1a\uff1b2\u3001\u5b8c\u62104\u4e2a\u5e93\u623f\u7684\u6574\u7406"},
-  {id:43,title:"通过周会和早会整肃并强化管理团队的思想共识",duty:"mgmt",unit:"center",period:"long",priority:"mid",status:"todo",owner:"",dueDate:"",note:"\u5728\u5404\u7c7b\u4f1a\u8bae\u4e0a\u4e0e\u7ba1\u7406\u56e2\u961f\u548c\u5168\u5458\u5171\u8bc6\u751f\u4ea7\u4e2d\u5fc3\u5021\u5bfc\u7684\u4e13\u4e1a\u3001\u670d\u52a1\u610f\u8bc6\u3001\u56e2\u961f\u534f\u4f5c"},
-  {id:44,title:"盘点全公司产能",duty:"delivery",unit:"center",period:"today",priority:"mid",status:"todo",owner:"",dueDate:"2026-11-30",note:""},
-  {id:45,title:"优化生产厂区的设施设备",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"todo",owner:"",dueDate:"2026-11-30",note:"1\u3001\u6c34\u6d17\u533a\u540a\u6746\u5b89\u88c5\u5b8c\u6210\uff1b2\u3001\u7533\u8bf7\u91c7\u8d2d\u667e\u8863\u6746\uff08\u6c34\u6d17\u673a\u533a\u57df\u53cc\u6392\u5b9a\u5236\uff09\uff1b3\u3001\u5b8c\u6210\u978b\u5962\u6d17\u5de5\u4f4d\u7535\u6e90\u5b89\u88c5\uff1b4\u3001\u7533\u8bf7\u91c7\u8d2d\u5de5\u4f5c\u624b\u673a\uff08\u7ec7\u7269\u7ec41\u53f0\u3001\u53cb\u53cb3\u53f0\uff0c\u672a\u5b8c\u6210\u9879\u5f85\u786e\u8ba4\uff09"},
-  {id:46,title:"优化生产工艺和工序",duty:"tech",unit:"techDept",period:"long",priority:"mid",status:"todo",owner:"",dueDate:"",note:"1\u3001\u8054\u5408\u6570\u5b57\u4fe1\u606f\u90e8\u8c03\u6574\u4e91\u9690\u7cfb\u7edf\u4e0a\u67b6\u65f6\u51fa\u5408\u683c\u68c0\u5373\u70b9\u5373\u51fa\uff0c\u5b9e\u73b0\u5373\u65f6\u786e\u8ba4\uff1b2\u3001\u6709\u7ebf\u626b\u7801\u67aa\u5347\u7ea7\u4e3a\u65e0\u7ebf\u626b\u7801\u67aa\uff1b3\u3001\u8c03\u6574\u53cb\u53cb\u54c1\u63a7\u533a\u57df\u95e8\u5e97\u6807\u8bc6\u724c\u5f20\u8d34\u4f4d\u7f6e\uff0c\u4fbf\u4e8e\u5feb\u901f\u8bc6\u522b"},
-  {id:47,title:"梳理研发室工作",duty:"tech",unit:"techDept",period:"today",priority:"mid",status:"todo",owner:"",dueDate:"2026-11-20",note:"1\u3001\u68b3\u7406\u5b8c\u8fc7\u5f80\u7684\u4ea7\u54c1\u7814\u53d1\u8fdb\u5ea6\uff08\u540e\u534a\u90e8\u5206\u88ab\u754c\u9762\u906e\u6321\uff0c\u5f85\u786e\u8ba4\uff09"},
-  {id:48,title:"烘房的门锁",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"\u8c22\u8d24\u5e73",dueDate:"2026-11-03",note:"11.3\u548c\u5f3a\u54e5\u9762\u8c08\uff0c\u5df2\u5efa\u7fa4\u5e76\u8054\u7cfb\u8bbe\u5907\u4f9b\u5e94\u5546"},
-  {id:49,title:"奢洗工位的电源问题",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"done",owner:"\u8c2d\u98de",dueDate:"2026-11-02",note:"11.2\u9762\u8c08\u5b9e\u5730\u4e86\u89e3\uff0c\u5df2\u5efa\u7fa4\u8ddf\u8fdb\uff1b11.17\u65bd\u5de5\u6539\u9020"},
-  {id:50,title:"电箱、水表箱的装饰板",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"todo",owner:"\u8c2d\u98de",dueDate:"2026-11-03",note:""},
-  {id:51,title:"奢洗区洗衣机做橱柜",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"\u8c2d\u98de",dueDate:"2026-11-03",note:""},
-  {id:52,title:"品控桌下方的封板",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"",dueDate:"2026-11-03",note:""},
-  {id:53,title:"采购工作手机3台",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"\u91c7\u8d2d",dueDate:"2026-11-03",note:"\u5df2\u548c\u65b0\u91c7\u8d2d\u674e\u96ea\u5efa\u7acb\u8054\u7cfb\u505a\u4e86\u50ac\u4fc3"},
-  {id:54,title:"采购洗衣机",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"\u91c7\u8d2d",dueDate:"2026-11-03",note:"\u9700\u8981\u65f6\u53ef\u4ece\u53bb\u751f\u4ea7\u7684\u95e8\u5e97\uff08\u7d2b\u8346\u5e97\uff09\u8c03\u62e8"},
-  {id:55,title:"新系统无法改价导致的结算问题",duty:"tech",unit:"center",period:"today",priority:"mid",status:"todo",owner:"\u6570\u5b57\u4fe1\u606f\u90e8",dueDate:"2026-11-03",note:""},
-  {id:56,title:"采购物资不能直接留惠惠的信息",duty:"mgmt",unit:"leatherQc",period:"today",priority:"mid",status:"done",owner:"\u91c7\u8d2d",dueDate:"2026-11-03",note:"\u6682\u65f6\u91c7\u7528\u91c7\u8d2d\u63d0\u9192+\u6768\u5fb7\u60e0\u5173\u6ce8\u7684\u65b9\u5f0f\u4e34\u65f6\u89e3\u51b3"},
-  {id:57,title:"不同门店用彩色标签",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"todo",owner:"\u8fd0\u8425",dueDate:"2026-11-03",note:"11.17\u53d1\u51fa\u8c03\u6574\u5efa\u8bae"},
-  {id:58,title:"鞋运输周转袋的染色",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"\u91c7\u8d2d",dueDate:"2026-11-03",note:""},
-  {id:59,title:"库房的整理",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"\u6768\u6d77\u6797\u3001\u6768\u5fb7\u60e0",dueDate:"2026-11-03",note:"\u60e0\u60e0\u627f\u8bfa\u672c\u5468\u56db11.5\u4e4b\u5185\u5b8c\u6210\u6574\u7406"},
-  {id:60,title:"洗鞋工位的修缮",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"\u6768\u5fb7\u60e0",dueDate:"2026-11-03",note:""},
-  {id:61,title:"生产中心的管理制度的综合",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797",dueDate:"2026-11-03",note:""},
-  {id:62,title:"高发鞋带容易错和丢的问题",duty:"tech",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"\u8c22\u8d24\u5e73",dueDate:"2026-11-13",note:"\u9080\u8bf7\u5468\u82f1\u603b11\u670819\u53f7\u4e00\u8d77\u5b9e\u5730\u8c03\u7814"},
-  {id:63,title:"2台工作手机",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797",dueDate:"2026-11-13",note:"\u89e3\u51b3\u4e00\u53f0"},
-  {id:64,title:"各生产工位扫码的问题，添加瑕疵出签等系统功能的迭代",duty:"tech",unit:"center",period:"today",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797",dueDate:"2026-11-13",note:"11.13\u5df2\u63d0\u4ea4\u9700\u6c42\uff1b11.17\u5f00\u59cb\u5904\u7406\uff1b11.26\u5f00\u59cb\u6d4b\u8bd5\uff0c\u54c1\u63a7\u5c97\u4f4d\u53cd\u9988\u6709\u63d0\u901f"},
-  {id:65,title:"全公司产能的盘点及建档，月底前完成",duty:"delivery",unit:"center",period:"today",priority:"mid",status:"todo",owner:"\u8c22\u8d24\u5e73\u3001\u5218\u8273\u6797",dueDate:"2026-11-01",note:""},
-  {id:66,title:"调整大源和金融城片区的奢洗到生产中心",duty:"delivery",unit:"audit",period:"today",priority:"mid",status:"done",owner:"\u5218\u8273\u6797",dueDate:"2026-11-10",note:"11.13\u5df2\u5b8c\u6210"},
-  {id:67,title:"水洗台区域和技术部增加顶部吊杆；干洗机区域增加双排晾衣杆",duty:"delivery",unit:"techDept",period:"today",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797\u3001\u6768\u6d77\u6797",dueDate:"2026-11-22",note:"\u53cc\u6392\u6746\u8fd8\u6ca1\u6709\u505a\u6765\uff0c\u5176\u4ed6\u7684\u5b8c\u6210\u4e86"},
-  {id:68,title:"给数据中台提交生产中心的数据需求",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"done",owner:"\u5218\u8273\u6797",dueDate:"2026-11-24",note:"11.24\u5df2\u7ecf\u5b8c\u6210"},
-  {id:69,title:"奢洗衣物全部配单",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"\u6768\u6d77\u6797",dueDate:"2026-11-22",note:"11.24\u5f00\u59cb\u6267\u884c\uff0c\u81ea23\u53f7\u95e8\u5e97\u6536\u4ef6\u7684\u5962\u6d17\u5168\u90e8\u914d\u5355\u53d1\u56de"},
-  {id:70,title:"技术主管的岗位职责",duty:"mgmt",unit:"techDept",period:"today",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797",dueDate:"2026-11-24",note:""},
-  {id:71,title:"产品研发的相关流程梳理和表格建立",duty:"tech",unit:"techDept",period:"today",priority:"mid",status:"todo",owner:"\u5218\u8273\u6797\u3001\u674e\u5fd7\u6c5f",dueDate:"2026-11-24",note:"\u5171\u4eab\u8868\u683c\u5efa\u7acb\uff0c\u8865\u5145\u5185\u5bb9\u4e2d"},
-  {id:72,title:"洗鞋用的化料的原材料采购",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"",dueDate:"2026-11-24",note:""},
-  {id:73,title:"品控的共享表格使用",duty:"mgmt",unit:"leatherQc",period:"today",priority:"mid",status:"done",owner:"\u5218\u8273\u6797\u3001\u6768\u5fb7\u60e0",dueDate:"2026-11-25",note:"\u5f53\u65e5\u5373\u5f00\u59cb\u4f7f\u7528"}
+  {id:1,title:"生产人员、设备盘点（含重庆）",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"杨海林",dueDate:"2026-11-13",note:"联合各片区经理",createdAt:null,doneAt:null},
+  {id:3,title:"织物板块更衣室整理",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"杨海林",dueDate:"2026-11-15",note:"",createdAt:null,doneAt:null},
+  {id:4,title:"救治提成比例设计（管理人员、登记人员、团建费用等提成比例）出初版，会议商定后按流程走公函",duty:"mgmt",unit:"techDept",period:"today",priority:"high",status:"done",owner:"曾青林",dueDate:"2026-11-17",note:"",createdAt:null,doneAt:null},
+  {id:5,title:"奢洗衣物发送规则执行（生产中心奢洗回票，洗好打勾确认）",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"杨海林",dueDate:"2026-11-17",note:"",createdAt:null,doneAt:null},
+  {id:6,title:"与运营中心沟通：瑕疵一对一沟通避免信息遗漏，门店找件必须在大群一一回复",duty:"delivery",unit:"audit",period:"today",priority:"high",status:"done",owner:"刘艳林",dueDate:"2026-11-17",note:"11-17在运营生产协调群已同步相关要求给黎一繁总和周英总",createdAt:null,doneAt:null},
+  {id:7,title:"研发组专题会议",duty:"tech",unit:"techDept",period:"today",priority:"high",status:"done",owner:"刘艳林/曾青林",dueDate:"2026-11-18",note:"",createdAt:null,doneAt:null},
+  {id:8,title:"研发化料规划、洗洁精品产品研发情况汇报报告（名称明确、配方公开、进度进程规划、使用规划、生产批次等）",duty:"tech",unit:"techDept",period:"today",priority:"high",status:"done",owner:"曾青林/刘艳林",dueDate:"2026-11-19",note:"正在做规划初版，25号初版完成",createdAt:null,doneAt:null},
+  {id:9,title:"应少帅伙伴带教跟进（现状盘点、带教方案、时间规划）",duty:"empower",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"杨海林",dueDate:"2026-11-19",note:"19日中午",createdAt:null,doneAt:null},
+  {id:10,title:"救治智能表格设计",duty:"tech",unit:"techDept",period:"today",priority:"mid",status:"done",owner:"刘艳林",dueDate:"2026-11-19",note:"",createdAt:null,doneAt:null},
+  {id:12,title:"与李成亮明确救治、缝补等洗不物品（需粘毛去球包装）是否计入织物组生产件数，政策统一、全公司落实",duty:"mgmt",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"",dueDate:"2026-11-20",note:"跟进中",createdAt:null,doneAt:null},
+  {id:13,title:"织物创意修复组收到的衣服到生产中心点移交（先与数字信息部确认，后与曾青林同步）",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"",dueDate:"2026-11-20",note:"跟进中",createdAt:null,doneAt:null},
+  {id:14,title:"友友制度sop定版（尽量今天定版）",duty:"mgmt",unit:"leatherQc",period:"today",priority:"high",status:"done",owner:"刘艳林/谢贤平",dueDate:"2026-11-19",note:"薪酬绩效，制度定版，SOP延后一天，11月26日跟进",createdAt:null,doneAt:"2026-11-29T16:34:07.402Z"},
+  {id:15,title:"救治中心提成分配方案共识，走公函",duty:"mgmt",unit:"techDept",period:"today",priority:"high",status:"done",owner:"曾青林",dueDate:"2026-11-19",note:"已提醒，待进一步跟进",createdAt:null,doneAt:null},
+  {id:16,title:"各版块绩效考核表核对与优化，各版块负责人发表汇总后定版",duty:"mgmt",unit:"center",period:"today",priority:"high",status:"doing",owner:"刘艳林/曾青林/杨彩凌等",dueDate:"2026-11-20",note:"跟进中",createdAt:null,doneAt:null},
+  {id:17,title:"生产和管理数据需求收集（与李成亮沟通，要求数据中台统计；各版块负责人收集汇总）",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"done",owner:"刘艳林/曾青林/杨彩凌等",dueDate:"2026-11-20",note:"11.25已经提交给数据中台",createdAt:null,doneAt:null},
+  {id:18,title:"人才培养需要进行各版块能力盘点（专业能力、带教能力等）",duty:"talent",unit:"center",period:"today",priority:"high",status:"done",owner:"谢贤平",dueDate:"2026-11-25",note:"",createdAt:null,doneAt:null},
+  {id:19,title:"6S持续加强，休息室库房整理",duty:"mgmt",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"曾青林/谢贤平/刘艳林",dueDate:"2026-11-26",note:"跟进中",createdAt:null,doneAt:"2026-11-29T16:34:25.575Z"},
+  {id:20,title:"找袁太军聊透，定休假还是继续上班",duty:"talent",unit:"center",period:"today",priority:"high",status:"done",owner:"曾青林",dueDate:"2026-11-26",note:"",createdAt:null,doneAt:null},
+  {id:21,title:"品控表格每天填在岗人数",duty:"delivery",unit:"leatherQc",period:"today",priority:"high",status:"done",owner:"杨德惠",dueDate:"2026-11-26",note:"",createdAt:null,doneAt:null},
+  {id:22,title:"天府长城等团单四件套单打钉签，群里通报",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"杨海林",dueDate:"2026-11-26",note:"",createdAt:null,doneAt:null},
+  {id:23,title:"裤子异味问题回复运营中心",duty:"delivery",unit:"audit",period:"today",priority:"high",status:"done",owner:"杨海林",dueDate:"2026-11-26",note:"",createdAt:null,doneAt:null},
+  {id:24,title:"奢洗时效规范：23号起奢洗全部洗完再派单回门店",duty:"delivery",unit:"fabricStd",period:"today",priority:"high",status:"done",owner:"杨海林",dueDate:"2026-11-26",note:"",createdAt:null,doneAt:null},
+  {id:25,title:"洗鞋设备产能测试",duty:"delivery",unit:"leatherQc",period:"today",priority:"high",status:"todo",owner:"谢贤平",dueDate:"2026-11-27",note:"衣物板块测试提前，友友测试延后",createdAt:null,doneAt:null},
+  {id:26,title:"生产中心师资库建立（岗位梳理、人才盘点、能力盘点）",duty:"talent",unit:"center",period:"today",priority:"mid",status:"todo",owner:"谢贤平",dueDate:"2026-11-27",note:"",createdAt:null,doneAt:null},
+  {id:27,title:"产能盘点完善：进行综合产能盘点，切合实际、可落地 + 友友产能盘点",duty:"delivery",unit:"center",period:"today",priority:"high",status:"done",owner:"谢贤平/杨海林",dueDate:"2026-11-29",note:"初版设备产能盘点已完成，需要完善人效产能",createdAt:null,doneAt:"2026-11-29T16:55:01.551Z"},
+  {id:28,title:"标洗、奢洗时效跑通数据测试，做出结论后讨论人员安排调整",duty:"delivery",unit:"center",period:"today",priority:"high",status:"todo",owner:"杨海林/谢贤平",dueDate:"2026-11-29",note:"有机器初版，人效产能待预估，和上面的全公司产能一起出",createdAt:null,doneAt:null},
+  {id:29,title:"产能测算逻辑和参数把关",duty:"tech",unit:"techDept",period:"today",priority:"high",status:"done",owner:"曾青林",dueDate:"2026-11-29",note:"周会会议确认了测算逻辑",createdAt:null,doneAt:null},
+  {id:30,title:"软件提升",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"done",owner:"谢贤平/刘艳林",dueDate:"2026-11-30",note:"各软件、工具升级",createdAt:null,doneAt:null},
+  {id:31,title:"每日巡检制度",duty:"mgmt",unit:"audit",period:"today",priority:"mid",status:"todo",owner:"刘艳林",dueDate:"2026-11-30",note:"每日巡检",createdAt:null,doneAt:null},
+  {id:32,title:"各板块制度SOP进行规范梳理",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"todo",owner:"刘艳林/谢贤平",dueDate:"2026-11-30",note:"各板块持续跟进",createdAt:null,doneAt:null},
+  {id:33,title:"共识会议管理方案",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"done",owner:"刘艳林/谢贤平",dueDate:"2026-11-30",note:"各板块持续跟进",createdAt:null,doneAt:"2026-11-29T16:34:36.663Z"},
+  {id:34,title:"蒲公英学院沟通课件问题",duty:"empower",unit:"center",period:"today",priority:"mid",status:"done",owner:"刘艳林",dueDate:"2026-11-30",note:"",createdAt:null,doneAt:null},
+  {id:35,title:"皮革手工项目收件盘点（线上表格同步）",duty:"delivery",unit:"leatherQc",period:"today",priority:"high",status:"todo",owner:"杨德惠",dueDate:"2026-11-30",note:"",createdAt:null,doneAt:null},
+  {id:36,title:"厂区装修补齐",duty:"delivery",unit:"fabricStd",period:"quarter",priority:"mid",status:"todo",owner:"谢贤平/刘艳林",dueDate:"2026-12-31",note:"",createdAt:null,doneAt:null},
+  {id:37,title:"各版块业务数字化管理推动",duty:"mgmt",unit:"center",period:"quarter",priority:"mid",status:"todo",owner:"刘艳林/谢贤平",dueDate:"2026-12-31",note:"各版块持续推进",createdAt:null,doneAt:null},
+  {id:38,title:"救治登记表数据盘点补录；救治类型统一四个字",duty:"tech",unit:"techDept",period:"long",priority:"high",status:"todo",owner:"曾青林",dueDate:"",note:"",createdAt:null,doneAt:null},
+  {id:39,title:"产品研发一览表优化（节点、命名把关）",duty:"tech",unit:"techDept",period:"long",priority:"high",status:"done",owner:"曾青林",dueDate:"",note:"",createdAt:null,doneAt:null},
+  {id:40,title:"去油王、洗鞋粉成本测算；用量费用记进产品档案",duty:"tech",unit:"techDept",period:"long",priority:"mid",status:"todo",owner:"曾青林",dueDate:"",note:"",createdAt:null,doneAt:null},
+  {id:41,title:"和团队共识别新的生产中心的职能职责及定位",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"done",owner:"",dueDate:"2026-11-09",note:"11月6日内部会议商议共识，11月9日月会向公司汇报后定调五项职能：生产交付（质量/时效/产能）、技术兜底（产品研发/工艺迭代/工序改良）、专业赋能（面向门店一线提供专业知识）",createdAt:null,doneAt:"2026-11-29T16:35:00.680Z"},
+  {id:42,title:"6S管理的升级强化",duty:"mgmt",unit:"fabricStd",period:"long",priority:"mid",status:"todo",owner:"",dueDate:"",note:"1、将6S管理要求纳入早会；2、完成4个库房的整理",createdAt:null,doneAt:null},
+  {id:43,title:"通过周会和早会整肃并强化管理团队的思想共识",duty:"mgmt",unit:"center",period:"long",priority:"mid",status:"todo",owner:"",dueDate:"",note:"在各类会议上与管理团队和全员共识生产中心倡导的专业、服务意识、团队协作",createdAt:null,doneAt:null},
+  {id:45,title:"优化生产厂区的设施设备",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"doing",owner:"",dueDate:"2026-11-30",note:"1、水洗区吊杆安装完成；2、申请采购晾衣杆（水洗机区域双排定制）；3、完成鞋奢洗工位电源安装；4、申请采购工作手机（织物组1台、友友3台，未完成项待确认）",createdAt:null,doneAt:null},
+  {id:46,title:"优化生产工艺和工序",duty:"tech",unit:"techDept",period:"long",priority:"mid",status:"todo",owner:"",dueDate:"",note:"1、联合数字信息部调整云隐系统上架时出合格检即点即出，实现即时确认；2、有线扫码枪升级为无线扫码枪；3、调整友友品控区域门店标识牌张贴位置，便于快速识别",createdAt:null,doneAt:null},
+  {id:47,title:"梳理研发室工作",duty:"tech",unit:"techDept",period:"today",priority:"mid",status:"done",owner:"",dueDate:"2026-11-20",note:"1、梳理完过往的产品研发进度（后半部分被界面遮挡，待确认）",createdAt:null,doneAt:"2026-11-29T15:55:14.098Z"},
+  {id:48,title:"烘房的门锁",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"doing",owner:"谢贤平",dueDate:"2026-11-03",note:"11.3和强哥面谈，已建群并联系设备供应商",createdAt:null,doneAt:null},
+  {id:49,title:"奢洗工位的电源问题",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"done",owner:"谭飞",dueDate:"2026-11-02",note:"11.2面谈实地了解，已建群跟进；11.17施工改造",createdAt:null,doneAt:null},
+  {id:50,title:"电箱、水表箱的装饰板",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"doing",owner:"谭飞",dueDate:"2026-11-03",note:"",createdAt:null,doneAt:null},
+  {id:51,title:"奢洗区洗衣机做橱柜",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"doing",owner:"谭飞",dueDate:"2026-11-03",note:"",createdAt:null,doneAt:null},
+  {id:52,title:"品控桌下方的封板",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"",dueDate:"2026-11-03",note:"",createdAt:null,doneAt:null},
+  {id:53,title:"采购工作手机3台",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"done",owner:"采购",dueDate:"2026-11-03",note:"已和新采购李雪建立联系做了催促",createdAt:null,doneAt:"2026-11-29T16:31:36.586Z"},
+  {id:54,title:"采购洗衣机",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"done",owner:"采购",dueDate:"2026-11-03",note:"需要时可从去生产的门店（紫荆店）调拨",createdAt:null,doneAt:"2026-11-29T15:49:25.032Z"},
+  {id:55,title:"新系统无法改价导致的结算问题",duty:"tech",unit:"center",period:"today",priority:"mid",status:"done",owner:"数字信息部",dueDate:"2026-11-03",note:"",createdAt:null,doneAt:"2026-11-29T16:31:39.408Z"},
+  {id:56,title:"采购物资不能直接留惠惠的信息",duty:"mgmt",unit:"leatherQc",period:"today",priority:"mid",status:"done",owner:"采购",dueDate:"2026-11-03",note:"暂时采用采购提醒+杨德惠关注的方式临时解决",createdAt:null,doneAt:null},
+  {id:57,title:"不同门店用彩色标签",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"运营",dueDate:"2026-11-03",note:"11.17发出调整建议",createdAt:null,doneAt:"2026-11-29T16:31:51.946Z"},
+  {id:58,title:"鞋运输周转袋的染色",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"采购",dueDate:"2026-11-03",note:"",createdAt:null,doneAt:null},
+  {id:59,title:"库房的整理",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"杨海林、杨德惠",dueDate:"2026-11-03",note:"惠惠承诺本周四11.5之内完成整理",createdAt:null,doneAt:null},
+  {id:60,title:"洗鞋工位的修缮",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"done",owner:"杨德惠",dueDate:"2026-11-03",note:"",createdAt:null,doneAt:"2026-11-29T16:31:56.538Z"},
+  {id:61,title:"生产中心的管理制度的综合",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"todo",owner:"刘艳林",dueDate:"2026-11-03",note:"",createdAt:null,doneAt:null},
+  {id:62,title:"高发鞋带容易错和丢的问题",duty:"tech",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"谢贤平",dueDate:"2026-11-13",note:"邀请周英总11月19号一起实地调研",createdAt:null,doneAt:null},
+  {id:63,title:"2台工作手机",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"刘艳林",dueDate:"2026-11-13",note:"解决一台",createdAt:null,doneAt:"2026-11-29T16:32:05.466Z"},
+  {id:64,title:"各生产工位扫码的问题，添加瑕疵出签等系统功能的迭代",duty:"tech",unit:"center",period:"today",priority:"mid",status:"done",owner:"刘艳林",dueDate:"2026-11-13",note:"11.13已提交需求；11.17开始处理；11.26开始测试，品控岗位反馈有提速",createdAt:null,doneAt:"2026-11-29T16:34:01.907Z"},
+  {id:66,title:"调整大源和金融城片区的奢洗到生产中心",duty:"delivery",unit:"audit",period:"today",priority:"mid",status:"done",owner:"刘艳林",dueDate:"2026-11-10",note:"11.13已完成",createdAt:null,doneAt:null},
+  {id:67,title:"水洗台区域和技术部增加顶部吊杆；干洗机区域增加双排晾衣杆",duty:"delivery",unit:"techDept",period:"today",priority:"mid",status:"done",owner:"刘艳林、杨海林",dueDate:"2026-11-22",note:"双排杆还没有做来，其他的完成了",createdAt:null,doneAt:"2026-11-29T16:34:16.270Z"},
+  {id:68,title:"给数据中台提交生产中心的数据需求",duty:"mgmt",unit:"center",period:"today",priority:"mid",status:"done",owner:"刘艳林",dueDate:"2026-11-24",note:"11.24已经完成",createdAt:null,doneAt:null},
+  {id:69,title:"奢洗衣物全部配单",duty:"delivery",unit:"fabricStd",period:"today",priority:"mid",status:"done",owner:"杨海林",dueDate:"2026-11-22",note:"11.24开始执行，自23号门店收件的奢洗全部配单发回",createdAt:null,doneAt:null},
+  {id:70,title:"技术主管的岗位职责",duty:"mgmt",unit:"techDept",period:"today",priority:"mid",status:"todo",owner:"刘艳林",dueDate:"2026-11-24",note:"",createdAt:null,doneAt:null},
+  {id:71,title:"产品研发的相关流程梳理和表格建立",duty:"tech",unit:"techDept",period:"today",priority:"mid",status:"done",owner:"刘艳林、李志江",dueDate:"2026-11-24",note:"共享表格建立，补充内容中",createdAt:null,doneAt:"2026-11-29T16:34:22.254Z"},
+  {id:72,title:"洗鞋用的化料的原材料采购",duty:"delivery",unit:"leatherQc",period:"today",priority:"mid",status:"todo",owner:"",dueDate:"2026-11-24",note:"",createdAt:null,doneAt:null},
+  {id:73,title:"品控的共享表格使用",duty:"mgmt",unit:"leatherQc",period:"today",priority:"mid",status:"done",owner:"刘艳林、杨德惠",dueDate:"2026-11-25",note:"当日即开始使用",createdAt:null,doneAt:null},
+  {id:1795880726427,title:"完成重庆公司的事故救治表格的设计更新",duty:"tech",unit:"cq",period:"today",priority:"mid",status:"doing",owner:"刘艳林",dueDate:"2026-11-30",note:"",createdAt:"2026-11-28T15:45:26.253Z",doneAt:null},
+  {id:2,title:"洗料化料迭代与改进计划；研发室盘点：团队能力、精力、成果、正在进行的单品、卡点、解决方案、产品进度等",duty:"tech",unit:"techDept",period:"today",priority:"high",status:"done",owner:"曾青林/李志江",dueDate:"2026-11-15",note:"持续进行",createdAt:null,doneAt:null},
+  {id:11,title:"与李成亮确定生产上架率计算规则（上架时按日期还是按准确时间点）",duty:"delivery",unit:"center",period:"today",priority:"mid",status:"doing",owner:"",dueDate:"2026-11-20",note:"跟进中",createdAt:null,doneAt:null},
+  {id:65,title:"全公司产能的盘点及建档，月底前完成",duty:"delivery",unit:"center",period:"today",priority:"mid",status:"done",owner:"谢贤平、刘艳林",dueDate:"2026-11-01",note:"",createdAt:null,doneAt:"2026-11-29T16:31:15.178Z"},
+  {id:1795967198496,title:"各板块加强生产安全的管理",duty:"delivery",unit:"center",period:"week",priority:"high",status:"todo",owner:"刘艳林",dueDate:"2026-11-30",note:"每日结束生产的群内安全汇报，涉及水、电、气、门窗",createdAt:"2026-11-29T15:46:37.801Z",doneAt:null},
+  {id:1795967275326,title:"扫码测试相关系统功能的迭代",duty:"delivery",unit:"leatherQc",period:"week",priority:"high",status:"todo",owner:"刘艳林",dueDate:"2026-11-30",note:"对接数字信息部",createdAt:"2026-11-29T15:47:54.626Z",doneAt:null},
+  {id:1795967333260,title:"生产管理数据及看板的呈现",duty:"mgmt",unit:"center",period:"week",priority:"high",status:"todo",owner:"刘艳林",dueDate:"2026-11-30",note:"对接数据中台",createdAt:"2026-11-29T15:48:52.326Z",doneAt:null},
+  {id:44,title:"盘点全公司产能",duty:"delivery",unit:"center",period:"today",priority:"mid",status:"todo",owner:"",dueDate:"2026-11-30",note:"",createdAt:null,doneAt:null},
+  {id:1795967620829,title:"部门周会",duty:"mgmt",unit:"center",period:"week",priority:"high",status:"todo",owner:"谢贤平、刘艳林",dueDate:"2026-11-30",note:"生产安全、五项职能、友友的生产秩序恢复（问题鞋子的登记和同步）、与运营的同步、表扬曾老师、海林、德惠的抢险和整理",createdAt:"2026-11-29T15:53:40.794Z",doneAt:null}
 ];
-const DEFAULT_CASES = [];
+const DEFAULT_CASES = [
+  {id:1795882370452,title:"产品研发的全生命周期管理表单",cat:"tool",date:"2026-11-25",desc:""},
+  {id:1795882409349,title:"友友品控组生产共享报表",cat:"tool",date:"2026-11-23",desc:""},
+  {id:1795882461142,title:"技术部事故救治登记表",cat:"tool",date:"2026-11-20",desc:"实现技术救治工作的一表管理"},
+  {id:1795882531251,title:"友友薪酬、绩效、提成、激励制度",cat:"method",date:"2026-11-27",desc:"将友友伙伴相关制度汇编至一个制度里面，实现管理提效"},
+  {id:1795882642439,title:"织物中心无号签衣物登记认领表",cat:"tool",date:"2026-11-23",desc:"实现掉签的衣物查找即时化，不再依赖于门店和生产中心的瞬时响应"},
+  {id:1795882711482,title:"合格证即扫即出",cat:"process",date:"2026-11-20",desc:"扫码即出合格证，减少一次核对环节，提升生产效率"},
+  {id:1795882776693,title:"创建生产中心工作台",cat:"tool",date:"2026-11-29",desc:"将生产中心的全部工作集中管理，实现管理提效"}
+];
 
 /* ================= 状态持久化 ================= */
 const TKEY='guose_prod_tasks_v2', CKEY='guose_prod_cases_v2';
@@ -628,7 +641,7 @@ function saveAll(kind){
 }
 
 /* ================= GitHub 仓库同步 ================= */
-function ghHeaders(){ return {Authorization:'token '+ghToken, 'User-Agent':'sczx-workbench', Accept:'application/vnd.github+json'}; }
+function ghHeaders(){ const h={'User-Agent':'sczx-workbench',Accept:'application/vnd.github+json'}; if(ghToken) h.Authorization='token '+ghToken; return h; }
 function ghDecode(s){ return JSON.parse(decodeURIComponent(escape(atob(s)))); }
 
 async function ghGet(path){
@@ -691,14 +704,14 @@ async function doPersist(kind){
   }
 }
 async function syncFromRepo(){
-  if(!ghToken){ ghStatus='off'; renderGhStatus(); return; }
-  ghStatus='connecting'; renderGhStatus();
+  if(ghToken){ ghStatus='connecting'; } else { ghStatus='off'; }
+  renderGhStatus();
   try{
     const [t,c]=await Promise.all([ghGet(GH_FILE.tasks).catch(()=>null), ghGet(GH_FILE.cases).catch(()=>null)]);
     if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list,dirty.tasks); normalizeTasks(); saveLocal(); }
     if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list,dirty.cases); saveLocal(); }
-    ghStatus='ok';
-  }catch(e){ ghStatus='error'; console.warn('repo load failed', e); }
+    if(ghToken) ghStatus='ok';
+  }catch(e){ if(ghToken) ghStatus='error'; console.warn('repo load failed', e); }
   renderGhStatus();
 }
 function openGhModal(){ document.getElementById('ghTokenInput').value=ghToken; renderGhStatus(); document.getElementById('ghMask').classList.add('show'); }
