@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T03:33:53.865Z",
+  "updatedAt": "2026-11-30T03:34:05.926Z",
   "list": [
     {
       "id": 1,
@@ -1002,12 +1002,12 @@
       "unit": "center",
       "period": "today",
       "priority": "mid",
-      "status": "doing",
+      "status": "done",
       "owner": "",
       "dueDate": "2026-11-20",
       "note": "跟进中",
       "createdAt": null,
-      "doneAt": null
+      "doneAt": "2026-11-30T03:34:04.776Z"
     },
     {
       "id": 65,
