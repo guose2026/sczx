@@ -143,10 +143,10 @@
   .status-btns{display:flex;gap:4px}
   .status-btns button{font-size:11px;padding:3px 9px;border-radius:8px;color:var(--ink-3);border:1px solid var(--line)}
   .status-btns button.on.todo{background:#f5f7fa;color:var(--ink-2);border-color:var(--line)}
-  .status-btns button.on.doing{background:#ecf5ff;color:var(--doing);border-color:#c6e2ff}
-  .status-btns button.on.done{background:#e8f8f3;color:var(--done);border-color:#b7ebd8}
+  .status-btns button.on.doing{background:#add4ff;color:var(--doing);border-color:#c6e2ff}
+  .status-btns button.on.done{background:#baeadb;color:var(--done);border-color:#b7ebd8}
   .del{color:var(--ink-3);font-size:13px;padding:2px 6px;border-radius:6px}
-  .del:hover{color:#ff4d4f;background:#fef0f0}
+  .del:hover{color:#ff4d4f;background:#fab4b4}
 
   /* ===== 高级感数据表 ===== */
   .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
@@ -160,12 +160,12 @@
   .data-table tbody tr{transition:background .15s}
   .data-table tbody tr:hover{background:#f5f7fa}
   /* 行状态底色：进行中蓝 / 已完成青 / 逾期红，待办保持白底 */
-  .data-table tbody tr.row-doing{background:#ecf5ff}
-  .data-table tbody tr.row-doing:hover{background:#d9ecff}
-  .data-table tbody tr.row-done{background:#e8f8f3}
-  .data-table tbody tr.row-done:hover{background:#d3f2e6}
-  .data-table tbody tr.row-overdue{background:#fef0f0}
-  .data-table tbody tr.row-overdue:hover{background:#fde2e2}
+  .data-table tbody tr.row-doing{background:#add4ff}
+  .data-table tbody tr.row-doing:hover{background:#a0cfff}
+  .data-table tbody tr.row-done{background:#baeadb}
+  .data-table tbody tr.row-done:hover{background:#abe6cf}
+  .data-table tbody tr.row-overdue{background:#fab4b4}
+  .data-table tbody tr.row-overdue:hover{background:#f9aaaa}
   .t-row-done{opacity:.9}
   .t-row-done .t-title{text-decoration:line-through}
   .t-title{font-weight:600;color:var(--ink);line-height:1.45;white-space:normal;word-break:break-word}
@@ -185,13 +185,13 @@
   .t-prio{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
   .t-due{font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
   .t-status-select{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-family:inherit;white-space:nowrap;cursor:pointer}
-  .t-status-select.st-doing{color:var(--doing);border-color:#c6e2ff;background:#ecf5ff}
-  .t-status-select.st-done{color:var(--done);border-color:#b7ebd8;background:#e8f8f3}
+  .t-status-select.st-doing{color:var(--doing);border-color:#c6e2ff;background:#add4ff}
+  .t-status-select.st-done{color:var(--done);border-color:#b7ebd8;background:#baeadb}
   .t-status-select:focus{outline:none;border-color:var(--doing)}
   .t-ops{display:flex;gap:6px;justify-content:flex-end}
   .op-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;transition:all .15s;cursor:pointer}
-  .op-edit:hover{color:var(--doing);border-color:#c6e2ff;background:#ecf5ff}
-  .op-del:hover{color:#ff4d4f;border-color:#fbc4c4;background:#fef0f0}
+  .op-edit:hover{color:var(--doing);border-color:#c6e2ff;background:#add4ff}
+  .op-del:hover{color:#ff4d4f;border-color:#fbc4c4;background:#fab4b4}
   .table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
   .tf-count{font-size:12.5px;color:var(--ink-2)}
   .tf-count b{color:var(--ink)}
