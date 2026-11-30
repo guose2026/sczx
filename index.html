@@ -708,8 +708,8 @@ async function syncFromRepo(){
   renderGhStatus();
   try{
     const [t,c]=await Promise.all([ghGet(GH_FILE.tasks).catch(()=>null), ghGet(GH_FILE.cases).catch(()=>null)]);
-    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list,dirty.tasks); normalizeTasks(); saveLocal(); }
-    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list,dirty.cases); saveLocal(); }
+    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list,true); normalizeTasks(); saveLocal(); }
+    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list,true); saveLocal(); }
     if(ghToken) ghStatus='ok';
   }catch(e){ if(ghToken) ghStatus='error'; console.warn('repo load failed', e); }
   renderGhStatus();
