@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T03:32:01.298Z",
+  "updatedAt": "2026-11-30T03:32:15.467Z",
   "list": [
     {
       "id": 1,
@@ -626,7 +626,7 @@
       "priority": "mid",
       "status": "doing",
       "owner": "谢贤平",
-      "dueDate": "2026-11-03",
+      "dueDate": "2026-12-15",
       "note": "11.3和强哥面谈，已建群并联系设备供应商",
       "createdAt": null,
       "doneAt": null
