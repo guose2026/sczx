@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T05:19:01.051Z",
+  "updatedAt": "2026-11-30T05:19:20.078Z",
   "list": [
     {
       "id": 1,
@@ -822,7 +822,7 @@
       "priority": "mid",
       "status": "todo",
       "owner": "谢贤平",
-      "dueDate": "2026-11-13",
+      "dueDate": "2026-12-31",
       "note": "邀请周英总11月19号一起实地调研",
       "createdAt": null,
       "doneAt": null
