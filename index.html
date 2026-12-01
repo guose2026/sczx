@@ -608,11 +608,13 @@ const DEFAULT_CASES = [
 ];
 
 /* ================= 状态持久化 ================= */
-const TKEY='guose_prod_tasks_v2', CKEY='guose_prod_cases_v2';
+const TKEY='guose_prod_tasks_v2', CKEY='guose_prod_cases_v2', TDEL='guose_prod_del_tasks', CDEL='guose_prod_del_cases';
 const REPO='guose2026/sczx', BRANCH='main', GH_KEY='guose_gh_token';
 const GH_FILE={tasks:'data/tasks.json', cases:'data/cases.json'};
 let tasks = load(TKEY, DEFAULT_TASKS);
 let cases = load(CKEY, DEFAULT_CASES);
+let delTasks=new Set(load(TDEL,[]));
+let delCases=new Set(load(CDEL,[]));
 function normalizeTasks(){ tasks.forEach(t=>{ t.createdAt=t.createdAt||null; t.doneAt=t.doneAt||null; t.owner=t.owner||''; t.dueDate=t.dueDate||''; }); }
 normalizeTasks();
 let editingTaskId = null;
@@ -631,6 +633,8 @@ function load(key, def){
 function saveLocal(){
   localStorage.setItem(TKEY, JSON.stringify(tasks));
   localStorage.setItem(CKEY, JSON.stringify(cases));
+  localStorage.setItem(TDEL, JSON.stringify([...delTasks]));
+  localStorage.setItem(CDEL, JSON.stringify([...delCases]));
 }
 function saveAll(kind){
   saveLocal();
@@ -661,14 +665,18 @@ function ghPutRaw(path, list, sha, message){
     body:JSON.stringify(body)
   }).then(res=>{ if(!res.ok) throw new Error('PUT '+res.status); });
 }
-function mergeById(local, remote){
-  const map=new Map((remote||[]).map(x=>[x.id,x]));
+function mergeById(local, remote, delSet){
+  const map=new Map();
+  (remote||[]).forEach(x=>{ if(!delSet||!delSet.has(x.id)) map.set(x.id,x); });
   local.forEach(x=>map.set(x.id,x));
   return [...map.values()];
 }
-function mergePull(local, remote, localWins){
+function mergePull(local, remote, localWins, delSet){
   const map=new Map((local||[]).map(x=>[x.id,x]));
-  (remote||[]).forEach(x=>{ if(!map.has(x.id)) map.set(x.id,x); else if(!localWins) map.set(x.id,x); });
+  (remote||[]).forEach(x=>{
+    if(delSet&&delSet.has(x.id)) return;
+    if(!map.has(x.id)) map.set(x.id,x); else if(!localWins) map.set(x.id,x);
+  });
   return [...map.values()];
 }
 async function persistRemote(kind){
@@ -687,9 +695,10 @@ async function doPersist(kind){
       let fresh=null, sha=null;
       try{ fresh=await ghGet(path); if(fresh) sha=fresh.sha; }catch(e){}
       try{
-        const merged=fresh?mergeById(arr, fresh.data.list):arr;
+        const delSet=kind==='tasks'?delTasks:delCases;
+        const merged=fresh?mergeById(arr, fresh.data.list, delSet):arr;
         await ghPutRaw(path, merged, sha, `data: update ${kind}`);
-        if(kind==='tasks') tasks=merged; else cases=merged;
+        if(kind==='tasks'){ tasks=merged; delTasks=new Set(); } else { cases=merged; delCases=new Set(); }
         dirty[kind]=false; saveLocal(); ghStatus='ok';
         return;
       }catch(e){
@@ -708,8 +717,8 @@ async function syncFromRepo(){
   renderGhStatus();
   try{
     const [t,c]=await Promise.all([ghGet(GH_FILE.tasks).catch(()=>null), ghGet(GH_FILE.cases).catch(()=>null)]);
-    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list,true); normalizeTasks(); saveLocal(); }
-    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list,true); saveLocal(); }
+    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list,true,delTasks); normalizeTasks(); saveLocal(); }
+    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list,true,delCases); saveLocal(); }
     if(ghToken) ghStatus='ok';
   }catch(e){ if(ghToken) ghStatus='error'; console.warn('repo load failed', e); }
   renderGhStatus();
@@ -1290,8 +1299,8 @@ function setStatus(id,st){
   t.doneAt = st==='done' ? new Date().toISOString() : null;
   saveAll('tasks'); route();
 }
-function delTask(id){ if(!confirm('确认删除该事项？'))return; tasks=tasks.filter(x=>x.id!==id); saveAll('tasks'); route(); toast('已删除'); }
-function delCase(id){ if(!confirm('确认删除该记录？'))return; cases=cases.filter(x=>x.id!==id); saveAll('cases'); route(); toast('已删除'); }
+function delTask(id){ if(!confirm('确认删除该事项？'))return; delTasks.add(id); tasks=tasks.filter(x=>x.id!==id); saveAll('tasks'); route(); toast('已删除'); }
+function delCase(id){ if(!confirm('确认删除该记录？'))return; delCases.add(id); cases=cases.filter(x=>x.id!==id); saveAll('cases'); route(); toast('已删除'); }
 
 function fillSelects(){
   const duty=document.getElementById('fDuty'), unit=document.getElementById('fUnit'),
@@ -1338,6 +1347,7 @@ function saveTask(){
     const t=tasks.find(x=>x.id===editingTaskId);
     t.doneAt = status==='done' ? (doneAtFromForm||t.doneAt||new Date().toISOString()) : null;
     Object.assign(t,data);
+    delTasks.delete(editingTaskId);
   }else{
     const doneAt=status==='done'?(doneAtFromForm||new Date().toISOString()):null; tasks.push({id:uid(),createdAt:new Date().toISOString(),doneAt,...data});
   }
@@ -1363,6 +1373,7 @@ function saveCase(){
   if(editingCaseId){
     const c=cases.find(x=>x.id===editingCaseId);
     Object.assign(c,data);
+    delCases.delete(editingCaseId);
   }else{
     cases.push({id:uid(),...data});
   }
