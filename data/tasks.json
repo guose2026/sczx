@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T02:42:07.323Z",
+  "updatedAt": "2026-12-01T02:42:22.435Z",
   "list": [
     {
       "id": 1,
@@ -358,7 +358,7 @@
       "unit": "center",
       "period": "today",
       "priority": "high",
-      "status": "todo",
+      "status": "doing",
       "owner": "杨海林/谢贤平",
       "dueDate": "2026-11-29",
       "note": "有机器初版，人效产能待预估，和上面的全公司产能一起出",
