@@ -1045,8 +1045,8 @@ function urgencySort(a,b){
   const ra=urgencyRank(a), rb=urgencyRank(b);
   if(ra!==rb) return ra-rb;
   if(ra===4){ const da=a.doneAt||'', doneB=b.doneAt||''; return doneB.localeCompare(da); }
-  const da=a.dueDate||'9999-12-31', db=b.dueDate||'9999-12-31';
-  return da.localeCompare(doneB);
+  const da=a.dueDate||'9999-12-31', dueB=b.dueDate||'9999-12-31';
+  return da.localeCompare(dueB);
 }
 function taskCard(t){
   const p=PRIORITY[t.priority];
