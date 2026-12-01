@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T02:46:48.341Z",
+  "updatedAt": "2026-12-01T03:50:32.355Z",
   "list": [
     {
       "id": 1,
@@ -669,20 +669,6 @@
       "status": "doing",
       "owner": "谭飞",
       "dueDate": "2026-12-06",
-      "note": "",
-      "createdAt": null,
-      "doneAt": null
-    },
-    {
-      "id": 52,
-      "title": "品控桌下方的封板",
-      "duty": "delivery",
-      "unit": "leatherQc",
-      "period": "today",
-      "priority": "mid",
-      "status": "todo",
-      "owner": "",
-      "dueDate": "2026-11-03",
       "note": "",
       "createdAt": null,
       "doneAt": null
