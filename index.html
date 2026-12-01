@@ -410,10 +410,10 @@ iVBORw0KGgoAAAANSUhEUgAAAGAAAABZCAYAAADB7SFdAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
         <h1>生产中心工作台</h1>
       </div>
     </div>
-    <nav class="nav" id="nav"></nav>
-        <div class="side-foot" id="ghFoot" onclick="openGhModal()" title="点击设置仓库连接">国色生产中心©️2026</div>
+    <nav class="nav" id="nav" data-sp-bindable="database" data-sp-database-id="sY4up8Vjz5VnIlnVQzBKxZ"></nav>
+        <div class="side-foot" id="ghFoot" title="数据存于国色生产中心资料库">国色生产中心©️2026 · 资料库同步</div>
   </aside>
-  <main class="main" id="main"></main>
+  <main class="main" id="main" data-sp-bindable="database" data-sp-database-id="sY4up8Vjz5VnIlnVQzBKxZ"></main>
 </div>
 
 <!-- 任务模态 -->
@@ -460,24 +460,6 @@ iVBORw0KGgoAAAANSUhEUgAAAGAAAABZCAYAAADB7SFdAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
     <div class="modal-ops">
       <button class="btn ghost" onclick="closeCaseModal()">取消</button>
       <button class="btn" onclick="saveCase()">保存记录</button>
-    </div>
-  </div>
-</div>
-
-<!-- 仓库连接模态 -->
-<div class="mask" id="ghMask">
-  <div class="modal">
-    <h3>仓库连接（数据实时同步）</h3>
-    <div class="field">
-      <label>GitHub 访问令牌（仅保存在本机浏览器，不会写入页面或仓库）</label>
-      <input id="ghTokenInput" type="password" placeholder="粘贴仅授权本仓库读写的访问令牌">
-    </div>
-    <div class="field" id="ghStatusLine" style="margin-bottom:10px"></div>
-    <div class="gh-note">事项与沉淀保存在仓库 data/tasks.json、data/cases.json；未填令牌时仅使用本机浏览器存储，换设备或清缓存会丢失。</div>
-    <div class="modal-ops">
-      <button class="btn ghost" onclick="closeGhModal()">取消</button>
-      <button class="btn ghost" onclick="clearGhToken()">清除令牌</button>
-      <button class="btn" onclick="saveGhToken()">保存并连接</button>
     </div>
   </div>
 </div>
@@ -607,141 +589,153 @@ const DEFAULT_CASES = [
   {id:1795882776693,title:"创建生产中心工作台",cat:"tool",date:"2026-11-29",desc:"将生产中心的全部工作集中管理，实现管理提效"}
 ];
 
-/* ================= 状态持久化 ================= */
-const TKEY='guose_prod_tasks_v2', CKEY='guose_prod_cases_v2', TDEL='guose_prod_del_tasks', CDEL='guose_prod_del_cases', DKEY='guose_prod_dirty';
-const REPO='guose2026/sczx', BRANCH='main', GH_KEY='guose_gh_token';
-const GH_FILE={tasks:'data/tasks.json', cases:'data/cases.json'};
-let tasks = load(TKEY, DEFAULT_TASKS);
-let cases = load(CKEY, DEFAULT_CASES);
-let delTasks=new Set(load(TDEL,[]));
-let delCases=new Set(load(CDEL,[]));
+/* ================= 数据层：国色生产中心资料库（智能表 · 跨设备同步） ================= */
+const TASKS_DB = "sY4up8Vjz5VnIlnVQzBKxZ"; // 国色生产中心-工作事项
+const CASES_DB = "W7j7DQlADqPk6rGpW6vMhr"; // 国色生产中心-管理沉淀
+const db = (window.__SMART_PAGE__ && window.__SMART_PAGE__.database) ? window.__SMART_PAGE__.database : null;
+
+// JS 值 → 表中 select 文本
+const T_DUTY ={delivery:'生产交付',tech:'技术兜底',empower:'专业赋能',talent:'人才培养',mgmt:'管理提效'};
+const T_UNIT ={fabricStd:'织物组',fabricLux:'织物组',leatherQc:'友友',leatherShoe:'友友',leatherColor:'友友',techDept:'技术部',cq:'重庆超级店',audit:'生产门店',center:'生产中心统筹'};
+const T_PER  ={today:'今日',week:'本周',month:'本月',quarter:'季度',long:'长期'};
+const T_PR   ={high:'高',mid:'中',low:'低'};
+const T_ST   ={todo:'待办',doing:'进行中',done:'已完成'};
+const T_CAT  ={tool:'工具创造',process:'工序迭代',rd:'产品研发',method:'管理方法'};
+// 表中 select 文本 → JS 值
+const R_DUTY =inv(T_DUTY), R_UNIT =inv(T_UNIT), R_PER =inv(T_PER), R_PR =inv(T_PR), R_ST =inv(T_ST), R_CAT =inv(T_CAT);
+function inv(m){ const o={}; Object.keys(m).forEach(k=>{ o[m[k]]=k; }); return o; }
+
+const TKEY='guose_prod_tasks_v2', CKEY='guose_prod_cases_v2', FKEY='guose_prod_form_draft';
+let dataReady = false;
+let tasks = [], cases = [];
+let editingTaskId = null, editingCaseId = null, caseFilter = 'all';
+
 function normalizeTasks(){ tasks.forEach(t=>{ t.createdAt=t.createdAt||null; t.doneAt=t.doneAt||null; t.owner=t.owner||''; t.dueDate=t.dueDate||''; }); }
-normalizeTasks();
-let editingTaskId = null;
-let editingCaseId = null;
-let caseFilter = 'all';
-let ghToken=localStorage.getItem(GH_KEY)||'';
-let ghStatus=ghToken?'connecting':'off';
-let ghBusy={tasks:false,cases:false};
-let dirty=load(DKEY,{tasks:false,cases:false});
-let writeChain={tasks:Promise.resolve(),cases:Promise.resolve()};
 
-function load(key, def){
-  try{ const raw=localStorage.getItem(key); if(raw) return JSON.parse(raw); }catch(e){}
-  return JSON.parse(JSON.stringify(def));
+// 记录 → 表 properties
+function taskToProps(t){
+  const p = {
+    "工作事项":{"text": t.title||''},
+    "负责人":{"text": (t.owner||'负责人待补').trim()||'负责人待补'},
+    "职责":{"select": T_DUTY[t.duty]||'生产交付'},
+    "板块":{"select": T_UNIT[t.unit]||'织物组'},
+    "时间维度":{"select": T_PER[t.period]||'今日'},
+    "优先级":{"select": T_PR[t.priority]||'中'},
+    "状态":{"select": T_ST[t.status]||'待办'}
+  };
+  if(t.dueDate) p["计划完成时间"]={date:t.dueDate};
+  if(t.doneAt) p["实际完成时间"]={date:(/(\d{4}-\d{2}-\d{2})/.exec(String(t.doneAt))||[])[1]||String(t.doneAt).slice(0,10)};
+  if(t.note) p["补充说明"]={text:t.note};
+  return p;
 }
-function saveLocal(){
-  localStorage.setItem(TKEY, JSON.stringify(tasks));
-  localStorage.setItem(CKEY, JSON.stringify(cases));
-  localStorage.setItem(TDEL, JSON.stringify([...delTasks]));
-  localStorage.setItem(CDEL, JSON.stringify([...delCases]));
-  localStorage.setItem(DKEY, JSON.stringify(dirty));
+function propToTask(r){
+  const g=k=> (r[k]!=null && typeof r[k]==='object') ? (r[k].select||r[k].text||'') : (r[k]||'');
+  const d=k=> (r[k]!=null && typeof r[k]==='object') ? (r[k].date||'') : (r[k]||'');
+  return {
+    id:r._id, recordId:r._id, title:g('工作事项'), owner:g('负责人'),
+    duty:R_DUTY[g('职责')]||'delivery', unit:R_UNIT[g('板块')]||'fabricStd',
+    period:R_PER[g('时间维度')]||'today', priority:R_PR[g('优先级')]||'mid',
+    status:R_ST[g('状态')]||'todo', dueDate:d('计划完成时间'), doneAt:d('实际完成时间')||null,
+    note:g('补充说明'), createdAt:null
+  };
 }
-function saveAll(kind){
-  saveLocal();
-  if(ghToken){
-    if(kind){ dirty[kind]=true; persistRemote(kind); }
-    else { dirty.tasks=true; dirty.cases=true; persistRemote('tasks'); persistRemote('cases'); }
-  }
+function caseToProps(c){
+  const p={"记录标题":{"text":c.title||''},"分类":{"select":T_CAT[c.cat]||'工具创造'}};
+  if(c.date) p["记录日期"]={date:c.date};
+  if(c.desc) p["内容记录"]={text:c.desc};
+  return p;
+}
+function propToCase(r){
+  const g=k=> (r[k]!=null&&typeof r[k]==='object')?(r[k].select||r[k].text||''):(r[k]||'');
+  const d=k=> (r[k]!=null&&typeof r[k]==='object')?(r[k].date||''):(r[k]||'');
+  return {id:r._id, recordId:r._id, title:g('记录标题'), cat:R_CAT[g('分类')]||'tool', date:d('记录日期'), desc:g('内容记录')};
 }
 
-/* ================= GitHub 仓库同步 ================= */
-function ghHeaders(){ const h={'User-Agent':'sczx-workbench',Accept:'application/vnd.github+json'}; if(ghToken) h.Authorization='token '+ghToken; return h; }
-function ghDecode(s){ return JSON.parse(decodeURIComponent(escape(atob(s)))); }
-
-async function ghGet(path){
-  const res=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BRANCH}&_=${Date.now()}`,{headers:ghHeaders(),cache:'no-store'});
-  if(res.status===404) return null;
-  if(!res.ok) throw new Error('GET '+res.status);
-  const j=await res.json();
-  return {sha:j.sha, data:ghDecode(j.content)};
-}
-function ghPutRaw(path, list, sha, message){
-  const payload={updatedAt:new Date().toISOString(), list};
-  const content=btoa(unescape(encodeURIComponent(JSON.stringify(payload,null,2))));
-  const body={message, content, branch:BRANCH};
-  if(sha) body.sha=sha;
-  return fetch(`https://api.github.com/repos/${REPO}/contents/${path}`,{
-    method:'PUT', headers:{...ghHeaders(),'Content-Type':'application/json'},
-    body:JSON.stringify(body)
-  }).then(res=>{ if(!res.ok) throw new Error('PUT '+res.status); });
-}
-function mergeById(local, remote, delSet){
-  const map=new Map();
-  (remote||[]).forEach(x=>{ if(!delSet||!delSet.has(x.id)) map.set(x.id,x); });
-  local.forEach(x=>map.set(x.id,x));
-  return [...map.values()];
-}
-function mergePull(local, remote, localWins, delSet){
-  const map=new Map((local||[]).map(x=>[x.id,x]));
-  (remote||[]).forEach(x=>{
-    if(delSet&&delSet.has(x.id)) return;
-    if(!map.has(x.id)) map.set(x.id,x); else if(!localWins) map.set(x.id,x);
-  });
-  return [...map.values()];
-}
-async function persistRemote(kind){
-  if(!ghToken) return;
-  const run=writeChain[kind].then(()=>doPersist(kind),()=>doPersist(kind));
-  writeChain[kind]=run.catch(()=>{});
-  return run;
-}
-async function doPersist(kind){
-  const path=GH_FILE[kind];
-  ghBusy[kind]=true;
-  try{
-    let lastErr=null;
-    for(let attempt=0; attempt<3; attempt++){
-      const arr=kind==='tasks'?tasks:cases;
-      let fresh=null, sha=null;
-      try{ fresh=await ghGet(path); if(fresh) sha=fresh.sha; }catch(e){}
-      try{
-        const delSet=kind==='tasks'?delTasks:delCases;
-        const merged=fresh?mergeById(arr, fresh.data.list, delSet):arr;
-        await ghPutRaw(path, merged, sha, `data: update ${kind}`);
-        if(kind==='tasks'){ tasks=merged; delTasks=new Set(); } else { cases=merged; delCases=new Set(); }
-        dirty[kind]=false; saveLocal(); ghStatus='ok';
-        return;
-      }catch(e){
-        lastErr=e;
-        await new Promise(r=>setTimeout(r, 300*(attempt+1)));
-      }
+// 分页拉全量（loadAll 标准模板：hasMore/nextCursor 续翻，硬顶 100 页）
+function loadTasksAll(startCursor, acc, guard){
+  acc = acc||[]; guard = guard||0;
+  if(guard>100) return Promise.resolve(acc);
+  return db.query({databaseId:TASKS_DB, pageSize:200, startCursor:startCursor}).then(function(r){
+    acc = acc.concat(r.results||[]);
+    var next = r.nextCursor;
+    if(r.hasMore && next && next!==startCursor && (r.results||[]).length){
+      return loadTasksAll(next, acc, guard+1);
     }
-    ghStatus='error'; console.warn('repo sync failed', kind, lastErr);
-    throw lastErr;
-  }finally{
-    ghBusy[kind]=false; renderGhStatus();
+    return acc;
+  });
+}
+function loadCasesAll(startCursor, acc, guard){
+  acc = acc||[]; guard = guard||0;
+  if(guard>100) return Promise.resolve(acc);
+  return db.query({databaseId:CASES_DB, pageSize:200, startCursor:startCursor}).then(function(r){
+    acc = acc.concat(r.results||[]);
+    var next = r.nextCursor;
+    if(r.hasMore && next && next!==startCursor && (r.results||[]).length){
+      return loadCasesAll(next, acc, guard+1);
+    }
+    return acc;
+  });
+}
+
+// 从资料库加载（无 SDK 的静态托管环境降级用 localStorage + 内嵌快照）
+function bootData(){
+  if(!db){
+    tasks = load(TKEY, DEFAULT_TASKS).map(t=>(t.recordId=null,t));
+    cases = load(CKEY, DEFAULT_CASES).map(c=>(c.recordId=null,c));
+    normalizeTasks(); dataReady = true;
+    return Promise.resolve();
   }
+  return Promise.all([
+    loadTasksAll().then(rs=>{ tasks = rs.map(propToTask); }),
+    loadCasesAll().then(rs=>{ cases = rs.map(propToCase); })
+  ]).then(()=>{ normalizeTasks(); dataReady=true; }).catch(err=>{
+    console.error("[database] 加载失败，降级本地存储:", err);
+    tasks = load(TKEY, DEFAULT_TASKS).map(t=>(t.recordId=null,t));
+    cases = load(CKEY, DEFAULT_CASES).map(c=>(c.recordId=null,c));
+    normalizeTasks(); dataReady = true;
+  });
 }
-async function syncFromRepo(){
-  if(ghToken){ ghStatus='connecting'; } else { ghStatus='off'; }
-  renderGhStatus();
-  try{
-    const [t,c]=await Promise.all([ghGet(GH_FILE.tasks).catch(()=>null), ghGet(GH_FILE.cases).catch(()=>null)]);
-    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list,dirty.tasks,delTasks); normalizeTasks(); saveLocal(); }
-    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list,dirty.cases,delCases); saveLocal(); }
-    if(ghToken) ghStatus='ok';
-  }catch(e){ if(ghToken) ghStatus='error'; console.warn('repo load failed', e); }
-  renderGhStatus();
+
+// 写回资料库
+function syncTaskToDb(t){
+  if(!db) return Promise.resolve();
+  if(t.recordId){
+    return db.updateRecord({databaseId:TASKS_DB, recordId:t.recordId, properties:taskToProps(t)})
+      .catch(err=>console.error("[database] updateTask 失败:", err));
+  }
+  return db.addRecord({databaseId:TASKS_DB, properties:taskToProps(t)})
+    .then(r=>{ t.recordId = (r && (r.recordId||r._id)) || t.id; })
+    .catch(err=>console.error("[database] addTask 失败:", err));
 }
-function openGhModal(){ document.getElementById('ghTokenInput').value=ghToken; renderGhStatus(); document.getElementById('ghMask').classList.add('show'); }
-function closeGhModal(){ document.getElementById('ghMask').classList.remove('show'); }
-function clearGhToken(){ ghToken=''; localStorage.removeItem(GH_KEY); document.getElementById('ghTokenInput').value=''; renderGhStatus(); toast('已清除令牌，当前为本地模式'); }
-async function saveGhToken(){
-  const v=document.getElementById('ghTokenInput').value.trim();
-  ghToken=v;
-  if(v) localStorage.setItem(GH_KEY,v); else localStorage.removeItem(GH_KEY);
-  closeGhModal();
-  await syncFromRepo();
-  saveAll();
-  toast(ghStatus==='ok'?'已连接仓库':'仓库连接失败，已使用本地数据');
+function syncCaseToDb(c){
+  if(!db) return Promise.resolve();
+  if(c.recordId){
+    return db.updateRecord({databaseId:CASES_DB, recordId:c.recordId, properties:caseToProps(c)})
+      .catch(err=>console.error("[database] updateCase 失败:", err));
+  }
+  return db.addRecord({databaseId:CASES_DB, properties:caseToProps(c)})
+    .then(r=>{ c.recordId=(r&&(r.recordId||r._id))||c.id; })
+    .catch(err=>console.error("[database] addCase 失败:", err));
+}
+
+// 表单草稿缓存（防登录重定向丢输入）——localStorage 仅作草稿
+function load(key, def){ try{ const raw=localStorage.getItem(key); if(raw) return JSON.parse(raw); }catch(e){} return JSON.parse(JSON.stringify(def)); }
+function cacheForm(data){ try{ localStorage.setItem(FKEY, JSON.stringify({ts:Date.now(), data:data})); }catch(e){} }
+function readForm(){ try{ const raw=localStorage.getItem(FKEY); if(!raw) return null; const o=JSON.parse(raw); if(Date.now()-o.ts>43200000){ localStorage.removeItem(FKEY); return null; } return o.data; }catch(e){ return null; } }
+function clearForm(){ try{ localStorage.removeItem(FKEY); }catch(e){} }
+// saveAll 统一钩子：资料库版走 sync*ToDb；静态托管版（无 SDK）回退 localStorage 持久化
+function saveAll(kind){
+  cacheForm({kind:kind, n:(kind==='cases'?cases:tasks).length});
+  if(!db){
+    try{
+      localStorage.setItem(TKEY, JSON.stringify(tasks));
+      localStorage.setItem(CKEY, JSON.stringify(cases));
+    }catch(e){}
+  }
 }
 function renderGhStatus(){
-  const el=document.getElementById('ghStatusLine');
-  const map={off:'未连接（本地模式）',connecting:'连接中…',ok:'已连接仓库',error:'连接失败，已回退本地'};
-  if(el) el.innerHTML=`<span class="gh-dot ${ghStatus}"></span>${map[ghStatus]||''}`;
   const foot=document.getElementById('ghFoot');
-  if(foot) foot.textContent=ghStatus==='ok'?'国色生产中心 © 2026 · 已同步仓库':'国色生产中心 © 2026';
+  if(foot) foot.textContent = db ? '国色生产中心 © 2026 · 资料库已连接' : '国色生产中心 © 2026 · 本地快照';
 }
 function uid(){ return Date.now()+Math.floor(Math.random()*1000); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
@@ -820,6 +814,7 @@ function route(){
 }
 function render(v,param){
   const main=document.getElementById('main');
+  if(!dataReady){ main.innerHTML='<div class="empty" style="padding:40px;text-align:center">🔄 正在从资料库加载数据…</div>'; return; }
   if(v==='dashboard') main.innerHTML=viewDashboard();
   else if(v==='duty') main.innerHTML=viewDutyDetail(param);
   else if(v==='unit') main.innerHTML=viewUnitDetail(param);
@@ -1049,9 +1044,9 @@ function urgencyRank(t){
 function urgencySort(a,b){
   const ra=urgencyRank(a), rb=urgencyRank(b);
   if(ra!==rb) return ra-rb;
-  if(ra===4){ const da=a.doneAt||'', db=b.doneAt||''; return db.localeCompare(da); }
+  if(ra===4){ const da=a.doneAt||'', doneB=b.doneAt||''; return doneB.localeCompare(da); }
   const da=a.dueDate||'9999-12-31', db=b.dueDate||'9999-12-31';
-  return da.localeCompare(db);
+  return da.localeCompare(doneB);
 }
 function taskCard(t){
   const p=PRIORITY[t.priority];
@@ -1297,11 +1292,23 @@ function viewReport(){
 function setStatus(id,st){
   const t=tasks.find(x=>x.id===id); if(!t) return;
   t.status=st;
-  t.doneAt = st==='done' ? new Date().toISOString() : null;
-  saveAll('tasks'); route();
+  t.doneAt = st==='done' ? new Date().toISOString().slice(0,10) : null;
+  saveAll('tasks'); route(); syncTaskToDb(t);
 }
-function delTask(id){ if(!confirm('确认删除该事项？'))return; delTasks.add(id); tasks=tasks.filter(x=>x.id!==id); saveAll('tasks'); route(); toast('已删除'); }
-function delCase(id){ if(!confirm('确认删除该记录？'))return; delCases.add(id); cases=cases.filter(x=>x.id!==id); saveAll('cases'); route(); toast('已删除'); }
+function delTask(id){
+  if(!confirm('确认删除该事项？'))return;
+  const t=tasks.find(x=>x.id===id);
+  tasks=tasks.filter(x=>x.id!==id); saveAll('tasks'); route();
+  if(t && t.recordId && db) db.deleteRecord({databaseId:TASKS_DB, recordId:t.recordId}).catch(e=>console.error('[database] delTask',e));
+  toast('已删除');
+}
+function delCase(id){
+  if(!confirm('确认删除该记录？'))return;
+  const c=cases.find(x=>x.id===id);
+  cases=cases.filter(x=>x.id!==id); saveAll('cases'); route();
+  if(c && c.recordId && db) db.deleteRecord({databaseId:CASES_DB, recordId:c.recordId}).catch(e=>console.error('[database] delCase',e));
+  toast('已删除');
+}
 
 function fillSelects(){
   const duty=document.getElementById('fDuty'), unit=document.getElementById('fUnit'),
@@ -1348,11 +1355,17 @@ function saveTask(){
     const t=tasks.find(x=>x.id===editingTaskId);
     t.doneAt = status==='done' ? (doneAtFromForm||t.doneAt||new Date().toISOString()) : null;
     Object.assign(t,data);
-    delTasks.delete(editingTaskId);
-  }else{
-    const doneAt=status==='done'?(doneAtFromForm||new Date().toISOString()):null; tasks.push({id:uid(),createdAt:new Date().toISOString(),doneAt,...data});
   }
-  saveAll('tasks'); closeTaskModal(); route(); toast('已保存');
+  let target;
+  if(editingTaskId){
+    target=tasks.find(x=>x.id===editingTaskId);
+    Object.assign(target,data);
+  }else{
+    const doneAt=status==='done'?(doneAtFromForm||new Date().toISOString().slice(0,10)):null;
+    target={id:uid(), recordId:null, createdAt:new Date().toISOString(), doneAt, ...data};
+    tasks.push(target);
+  }
+  saveAll('tasks'); closeTaskModal(); route(); syncTaskToDb(target); clearForm(); toast('已保存');
 }
 
 function openCaseModal(id){
@@ -1374,11 +1387,10 @@ function saveCase(){
   if(editingCaseId){
     const c=cases.find(x=>x.id===editingCaseId);
     Object.assign(c,data);
-    delCases.delete(editingCaseId);
   }else{
-    cases.push({id:uid(),...data});
+    c={id:uid(), recordId:null, ...data}; cases.push(c);
   }
-  saveAll('cases'); closeCaseModal(); route(); toast('已保存');
+  saveAll('cases'); closeCaseModal(); route(); syncCaseToDb(c); toast('已保存');
 }
 
 /* ================= 侧边导航渲染 ================= */
@@ -1450,12 +1462,22 @@ function initMask(){
   });
 }
 window.addEventListener('hashchange',route);
-renderNav();
 initMask();
-reportText=buildReport('week');
+const draft=readForm(); if(draft){ window.__GUOSE_DRAFT__=draft; }
+// 订阅资料库变更（多端协同 / 写库成功）→ 去抖重拉
+let _updTimer=null;
+if(db && typeof db.onUpdated==='function'){
+  db.onUpdated(function(payload){
+    var ids=(payload&&payload.databaseIds)||[];
+    if(ids.indexOf(TASKS_DB)===-1 && ids.indexOf(CASES_DB)===-1) return;
+    if(_updTimer) return;
+    _updTimer=setTimeout(function(){ _updTimer=null; bootData().then(function(){ reportText=buildReport('week'); renderNav(); route(); }); },300);
+  });
+}
+renderNav(); renderGhStatus();
 if(!location.hash) location.hash='#/dashboard';
 route();
-syncFromRepo().then(()=>route());</script>
+bootData().then(function(){ reportText=buildReport('week'); renderNav(); renderGhStatus(); route(); });</script>
 <script>
 /* ===== 产能看板模块（隔离自包含，数据基准 2026-11-29） ===== */
 window.CAP=(function(){
