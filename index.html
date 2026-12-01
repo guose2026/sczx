@@ -608,7 +608,7 @@ const DEFAULT_CASES = [
 ];
 
 /* ================= 状态持久化 ================= */
-const TKEY='guose_prod_tasks_v2', CKEY='guose_prod_cases_v2', TDEL='guose_prod_del_tasks', CDEL='guose_prod_del_cases';
+const TKEY='guose_prod_tasks_v2', CKEY='guose_prod_cases_v2', TDEL='guose_prod_del_tasks', CDEL='guose_prod_del_cases', DKEY='guose_prod_dirty';
 const REPO='guose2026/sczx', BRANCH='main', GH_KEY='guose_gh_token';
 const GH_FILE={tasks:'data/tasks.json', cases:'data/cases.json'};
 let tasks = load(TKEY, DEFAULT_TASKS);
@@ -623,7 +623,7 @@ let caseFilter = 'all';
 let ghToken=localStorage.getItem(GH_KEY)||'';
 let ghStatus=ghToken?'connecting':'off';
 let ghBusy={tasks:false,cases:false};
-let dirty={tasks:false,cases:false};
+let dirty=load(DKEY,{tasks:false,cases:false});
 let writeChain={tasks:Promise.resolve(),cases:Promise.resolve()};
 
 function load(key, def){
@@ -635,6 +635,7 @@ function saveLocal(){
   localStorage.setItem(CKEY, JSON.stringify(cases));
   localStorage.setItem(TDEL, JSON.stringify([...delTasks]));
   localStorage.setItem(CDEL, JSON.stringify([...delCases]));
+  localStorage.setItem(DKEY, JSON.stringify(dirty));
 }
 function saveAll(kind){
   saveLocal();
@@ -717,8 +718,8 @@ async function syncFromRepo(){
   renderGhStatus();
   try{
     const [t,c]=await Promise.all([ghGet(GH_FILE.tasks).catch(()=>null), ghGet(GH_FILE.cases).catch(()=>null)]);
-    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list,true,delTasks); normalizeTasks(); saveLocal(); }
-    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list,true,delCases); saveLocal(); }
+    if(t&&t.data&&Array.isArray(t.data.list)){ tasks=mergePull(tasks,t.data.list,dirty.tasks,delTasks); normalizeTasks(); saveLocal(); }
+    if(c&&c.data&&Array.isArray(c.data.list)){ cases=mergePull(cases,c.data.list,dirty.cases,delCases); saveLocal(); }
     if(ghToken) ghStatus='ok';
   }catch(e){ if(ghToken) ghStatus='error'; console.warn('repo load failed', e); }
   renderGhStatus();
